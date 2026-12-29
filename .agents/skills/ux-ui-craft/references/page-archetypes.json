@@ -1,0 +1,945 @@
+{
+  "version": "4.5.0",
+  "note": "10 pure, non-business-specific full-page composition blueprints uniting Visual Direction (recipe + 5-axis personality + color direction + photo art direction), Ordered Design-Point Slots, Anti-Clash Rules, and Gate B2 Verification Checklists. Zero source code, zero brand/industry nouns, zero literal hex codes.",
+  "assemblyLaws": [
+    "Polarity Breathing: alternate canvas, subtle surface, and at most one inverse dark band across the vertical scroll so adjacent sections never flatten into a single monotonous slab.",
+    "Rhythm Contrast: never place two identical layout grammars (e.g., two 3-column card grids or two centered text stacks) back-to-back.",
+    "Single Accent & Voice: keep one hero accent hue, one ink temperature, and one typographic voice across all assembled slots; remap every card into host project tokens.",
+    "Motion Budget: max 1 authored signature interaction + max 1 continuous ambient loop per page; surround dynamic sections with calm static anchors.",
+    "Visual + Structural Parity: lock photography optics, tonal polarity, and color temperature to the host recipe — never paste mismatched HDR stock photos or un-remapped card colors."
+  ],
+  "archetypes": [
+    {
+      "id": "swiss-archive-showcase",
+      "name": "冷峻瑞士展陈与作品档案",
+      "surfaces": ["experience", "persuade", "read"],
+      "mood": "冷峻、精准、高留白、建筑级网格秩序，适合设计系统、作品档案、策展与研发项目站",
+      "recommendedRecipe": "swiss-architectural",
+      "personalityAxes": {
+        "polarity": "cool architectural light canvas + optional single dark archive footer",
+        "density": 2,
+        "variance": 4,
+        "radius": "sharp (2–6px)",
+        "accent": "single technical accent for active markers and primary CTA only"
+      },
+      "colorDirection": {
+        "canvas": "高明度冷建筑微染白（L ≥ 97.5%，色相倾向 < 2%），拒绝发灰中明度底板",
+        "ink": "冷靛石墨主墨阶梯，所有次级文字、编号与 1px 发丝线均由主墨透明推导",
+        "accent": "单一冷调技术强调色（深钴 / 松青 / 纯炭黑单色），零竞争辅助蓝",
+        "statusPresentation": "无框 6px 圆点 + 等宽短标签，禁用彩色圆角胶囊墙",
+        "softMixCeiling": "亮色 ≤ 10% / 暗色 ≤ 15%"
+      },
+      "photoDirection": {
+        "mode": "curated-editorial",
+        "register": "Spatial / Editorial",
+        "optics": "中画幅 80mm f/2.8 或 35mm 纪实定焦，克制景深与自然微颗粒",
+        "lighting": "阴天北窗漫射侧光，杜绝双色轮廓光与 HDR 高微反差",
+        "polarityLock": "同色温低饱和中性影调，边缘预留 35–45% 干净负空间",
+        "avoid": "高饱和糖水图、对称摆拍满桌工具、伪文字 UI 截图"
+      },
+      "polarityRhythm": "高明度微偏冷画布 → 极细发丝排印索引 → 透视展陈云 → 细读检视 → 暗景建筑发丝页脚",
+      "motionBudget": {
+        "authoredMax": 1,
+        "continuousLoopMax": 1,
+        "signature": "首屏 4 列竖幅对向巡展（悬停即停，全页唯一循环） + 静止态网格细读"
+      },
+      "compositionRules": [
+        "首屏巡展是全页唯一常驻循环动效；进入第二章起所有模块保持静止或仅按需响应用户交互。",
+        "相邻两章之间只通过大尺度留白或 1px 发丝线区隔，拒绝把每章都包进带阴影的圆角白卡。",
+        "编号、年份与元信息统一使用等宽数字基线对齐，保持冷峻档案目录秩序。"
+      ],
+      "slots": [
+        {
+          "stage": "首屏舞台",
+          "role": "hero",
+          "cardSlug": "goodgarms-centered-opposing-hero",
+          "whyHere": "用克制的居中超大字与全宽 4 列竖幅对向巡展建立策展级第一印象。",
+          "volumeGate": "需要 1 句核心定位 + ≥4 张高质感竖幅代表图",
+          "fallback": "素材不足 4 张时退化为静态居中大字 + 单幅主图，全页 loop 降为 0"
+        },
+        {
+          "stage": "目录与发现",
+          "role": "nav",
+          "cardSlug": "goodgarms-typographic-cloud",
+          "whyHere": "用纯排印词云替代沉重的灰底按钮墙，维持瑞士档案的轻量呼吸感。",
+          "volumeGate": "需要 ≥5 个真实分类或标签",
+          "fallback": "分类 ≤4 个时降级为单行文本下划线分段切换"
+        },
+        {
+          "stage": "核心展陈",
+          "role": "showcase",
+          "cardSlug": "generaladmission-crosshair-cloud",
+          "whyHere": "中轴十字准线 + 透视分布打破常规列表单调感，呼应建筑坐标秩序。",
+          "volumeGate": "需要 5–9 件真实独立作品",
+          "fallback": "条目 ≤4 件时改用 hazel-chenmo-borderless-era-works 直角无框 2×2 网格"
+        },
+        {
+          "stage": "细读检视",
+          "role": "interactive",
+          "cardSlug": "filip-yinjian-filmstrip-inspector",
+          "whyHere": "承接“总览 → 单件深读”，不跳出页面即可比对细节与材质。",
+          "volumeGate": "单项至少有 3 张可检视细节图或参数视图",
+          "fallback": "单图条目时改为静态左侧大图 + 右侧参数发丝清单"
+        },
+        {
+          "stage": "档案收束",
+          "role": "narrative",
+          "cardSlug": "crevo-qiongtong-together-observatory-footer",
+          "whyHere": "用严谨的发丝指标榜与深调建筑页脚利落收尾，零手作涂鸦违和感。",
+          "volumeGate": "仅使用真实指标；无指标时保留极简三栏发丝页脚",
+          "fallback": "保持单行/双行发丝版权尾注即可"
+        }
+      ],
+      "antiClash": [
+        "严禁在首屏巡展之外再添加第二个跑马灯或自动轮播，全页 loop 严格 ≤ 1。",
+        "严禁混入手绘涂鸦、倾斜贴纸、虚线纸卡或饱和渐变胶囊按钮，会破坏冷峻瑞士秩序。"
+      ],
+      "verificationChecklist": [
+        "全页常驻循环动画 ≤ 1 处，且悬停/减弱动效下可完全静止并保持清晰网格。",
+        "画布明度通透（L ≥ 97.5%），所有圆角锁定 2–6px，零手作涂鸦或多余药丸标签。",
+        "配图色温与负空间统一，无 HDR 锐化或伪文字界面图。",
+        "末章与展陈区形成明暗反差，所有编号/指标均开启等宽数字对齐。",
+        "390px 窄屏下 4 列巡展与透视云均优雅降级为 2 列网格且无横向溢出。"
+      ],
+      "assemblyPromptTemplate": "为 {{target}} 构建「冷峻瑞士展陈与作品档案」整页：沿用宿主令牌与 swiss-architectural 视觉配方（高明度冷微染底、冷靛石墨墨阶、锐利 2–6px 圆角、单一技术强调色）。垂直节奏按「centered-opposing 首屏（全页唯一循环） → 纯排印分类词云 → 十字准线透视展陈云 → 缩略尺单件细读 → 深调发丝建筑页脚」递进。配图统一中画幅漫射光低饱和影调，章节间仅靠大留白与 1px 发丝线区隔，零卡片嵌套。"
+    },
+    {
+      "id": "editorial-paper-journal",
+      "name": "温润纸本刊物与品牌叙事",
+      "surfaces": ["persuade", "experience", "read"],
+      "mood": "人文、克制、纸本呼吸感，适合品牌官网、独立出版、工作室与设计门户",
+      "recommendedRecipe": "warm-paper-editorial",
+      "personalityAxes": {
+        "polarity": "warm-paper-tinted light canvas + calm espresso ink hierarchy",
+        "density": 2,
+        "variance": 4,
+        "radius": "soft-editorial (6–16px)",
+        "accent": "muted botanical/mineral ink accent (single hue)"
+      },
+      "colorDirection": {
+        "canvas": "微暖象牙纸白（L ≥ 95.5%，微染 < 2%），拒绝惨白胶带贴灰纸断层",
+        "ink": "浓缩褐炭主墨阶梯，分隔线与极轻底槽带暖墨色相倾向",
+        "accent": "低饱和植物/矿物/深靛单一强调色，仅用于标题语义锚词与唯一主行动",
+        "statusPresentation": "无框 6px 圆点 + 温润文字，禁止饱和色胶囊汤",
+        "softMixCeiling": "亮色 ≤ 12% / 暗色 ≤ 18%"
+      },
+      "photoDirection": {
+        "mode": "film-editorial",
+        "register": "Editorial",
+        "optics": "中画幅 65mm f/4 自然胶片颗粒与柔和高光滚落",
+        "lighting": "自然窗光单向照射，温暖低反差中间调",
+        "polarityLock": "与暖纸底融接，留出 35–45% 安静纸感负空间",
+        "avoid": "高对比数码锐化、冷调霓虹光、人物指屏幕摆拍"
+      },
+      "polarityRhythm": "暖调微偏纸底 → 双色语义标题 → 正文内嵌显微预览 → 横线纸排印阵列 → 轻柔订阅收束",
+      "motionBudget": {
+        "authoredMax": 1,
+        "continuousLoopMax": 0,
+        "signature": "入屏一次的顺序绘线分隔阵列（零循环动效）"
+      },
+      "compositionRules": [
+        "主标题仅在拉丁真斜体字体下使用正斜混排；中文环境严禁伪斜体，改用主强调色锚定 1–3 个关键词。",
+        "长段阅读严格限制在 45–65ch 行宽与 1.65 舒适行高，两侧给予充分纸边留白。",
+        "用极克制的横线、发丝分隔与双声调标题创造印刷高级感，零重阴影与玻璃拟态。"
+      ],
+      "slots": [
+        {
+          "stage": "刊头首屏",
+          "role": "hero",
+          "cardSlug": "provence-serif-editorial-hero",
+          "whyHere": "以克制的衬线主标题与留白比例定出纸本刊物气质。",
+          "volumeGate": "需要 1 句凝练定位与 1 幅高质感主视觉",
+          "fallback": "无主图时保持居中巨字标题 + 单句引语"
+        },
+        {
+          "stage": "核心观点",
+          "role": "narrative",
+          "cardSlug": "brightpath-timbre-two-tone-serif",
+          "whyHere": "在不加徽章和荧光底色的前提下，用双色关键词锚定品牌态度。",
+          "volumeGate": "适合 1–2 句短宣言",
+          "fallback": "超过两句时切回单一主墨色正体"
+        },
+        {
+          "stage": "交互细读",
+          "role": "interactive",
+          "cardSlug": "vonder-inline-hover-loupe",
+          "whyHere": "把枯燥规格藏进正文关键词的按需预览视窗，不打断刊物阅读流。",
+          "volumeGate": "需要 ≥2 个带有真实配图或色片说明的关键词",
+          "fallback": "无补充图时改用页边简短脚注说明"
+        },
+        {
+          "stage": "履历与宣言",
+          "role": "narrative",
+          "cardSlug": "dirtyhands-ruled-paper-editorial",
+          "whyHere": "行高锁定横线纸衬底 + 顺序绘线阵列，将清单/奖项排出印刷级质感。",
+          "volumeGate": "需要 ≥3 条结构化履历、原则或里程碑",
+          "fallback": "条目少于 3 条时保持简单发丝分隔双列"
+        },
+        {
+          "stage": "收束与订阅",
+          "role": "nav",
+          "cardSlug": "theneuron-live-newsletter-confirm",
+          "whyHere": "让认同观点的读者在零跳转的情况下完成低摩擦订阅与往期速览。",
+          "volumeGate": "存在真实更新简报/公告流时启用",
+          "fallback": "无简报能力时直接替换为克制联系页脚"
+        }
+      ],
+      "antiClash": [
+        "严禁在横线纸排印区再叠加圆角卡片背板或阴影盒，会导致视觉噪点翻倍。",
+        "严禁把每章都塞进双色大标题或高频滚动淡入，全页只留 1 段顺序绘线节奏。"
+      ],
+      "verificationChecklist": [
+        "中文字符零伪斜体；双色强调词每句不超过 30% 字符量。",
+        "正文行宽严格控制在 45–65ch，纸边留白充裕，无卡片嵌套盒。",
+        "配图色温偏暖低反差，与暖纸底自然融接无硬刺边。",
+        "横线纸基线在中英文混排下不穿线；全页零常驻循环动画。",
+        "订阅校验输入字号 ≥ 16px，错误与确认均在页内原地清晰呈现。"
+      ],
+      "assemblyPromptTemplate": "为 {{target}} 构建「温润纸本刊物与品牌叙事」整页：绑定 warm-paper-editorial 视觉配方（暖象牙微染纸底 L ≥ 95.5%、浓缩褐墨阶梯、单一低饱和强调色、6–16px 柔和圆角）。动线按「衬线刊头首屏 → 双色语义关键词宣言 → 正文内嵌显微预览视窗 → 行高锁定横线纸履历阵列 → 页内即输即校订阅收束」展开。配图遵循中画幅自然窗光暖调胶片质感，严禁中文伪斜体与重阴影。"
+    },
+    {
+      "id": "mineral-calm-diagnostic",
+      "name": "矿物中性低焦虑与专业说明",
+      "surfaces": ["persuade", "operate", "read"],
+      "mood": "平静、理性、低焦虑、高信任感，适合评估诊断、科学说明、高客单价专业服务",
+      "recommendedRecipe": "mineral-calm-neutral",
+      "personalityAxes": {
+        "polarity": "muted mineral light canvas + single restrained deep-neutral contrast band",
+        "density": 3,
+        "variance": 2,
+        "radius": "calm-disciplined (6–14px, capsule reserved for primary CTA)",
+        "accent": "one calm desaturated accent reserved for primary actions"
+      },
+      "colorDirection": {
+        "canvas": "低饱和矿石/石灰岩微暖浅底（L ≥ 96%），台阶面仅下沉 3% 明度",
+        "ink": "温润矿物深炭墨，正文 ≥ 7:1 对比，辅助数据冷静退让",
+        "accent": "单一低饱和植物/矿石主强调色，禁止刺眼促销红与额外信息蓝",
+        "statusPresentation": "无框 6px 圆点 + 明确短词，异常状态才允许柔和语义淡底",
+        "softMixCeiling": "亮色 ≤ 10% / 暗色 ≤ 15%"
+      },
+      "photoDirection": {
+        "mode": "quiet-mineral",
+        "register": "Spatial / Editorial",
+        "optics": "中画幅 80mm f/2.8 自然低反差定焦",
+        "lighting": "阴天漫射柔和天光，冷静克制无戏剧高反差",
+        "polarityLock": "与石灰岩/砂岩浅底同色温，拒绝鲜艳糖水广告图",
+        "avoid": "医学恐惧营销、指屏幕团队照、过度锐化塑料肤质"
+      },
+      "polarityRhythm": "低饱和中性底面 → 无框三栏价值 → 唯一深调对比步骤带 → 轨道周期演示 → 浅底透明答疑与直联",
+      "motionBudget": {
+        "authoredMax": 1,
+        "continuousLoopMax": 0,
+        "signature": "双箭斜向滑入主行动钮 + 用户主动拨动的周期轨道"
+      },
+      "compositionRules": [
+        "全程杜绝闪烁红点、促销倒计时与高饱和渐变，所有视觉张力收敛到唯一精致主行动钮。",
+        "数据口径、指标范围与对照表使用发丝分隔与等宽数字右对齐，建立客观可信度。",
+        "说明流程优先“一屏一阶段”，用粘滞堆叠或清晰编号代替冗长无层次的三列图标墙。"
+      ],
+      "slots": [
+        {
+          "stage": "信任首屏",
+          "role": "hero",
+          "cardSlug": "myhealthprac-mineral-dual-arrow-cta",
+          "whyHere": "用克制中性层次与唯一双箭胶囊主行动钮建立低焦虑第一印象。",
+          "volumeGate": "需要 1 句清晰价值承诺 + 1 个明确核心行动",
+          "fallback": "搭配简洁无框说明文字与单幅柔和光影实拍"
+        },
+        {
+          "stage": "无框价值骨架",
+          "role": "value",
+          "cardSlug": "goodgarms-borderless-value-matrix",
+          "whyHere": "去掉千篇一律的圆角卡片边框，用干净对齐的三栏讲清核心差异。",
+          "volumeGate": "需要 3 项平行的核心支柱",
+          "fallback": "仅有 2 项时改为宽敞 50/50 双栏"
+        },
+        {
+          "stage": "阶段对比流程",
+          "role": "value",
+          "cardSlug": "longeva-clinical-step-compare",
+          "whyHere": "引入全页唯一的深色反差带承载关键步骤与对照，打破全程浅灰沉闷。",
+          "volumeGate": "需要 3–4 个真实递进阶段与可比维度",
+          "fallback": "内容较轻时退化为简洁横向编号步骤条"
+        },
+        {
+          "stage": "周期演示",
+          "role": "interactive",
+          "cardSlug": "vonder-radial-time-rail-dial",
+          "whyHere": "用用户主动操作的同心圆轨道将抽象周期/流程转化为直观体验。",
+          "volumeGate": "仅当内容确具时间周期或闭环流程时启用",
+          "fallback": "非周期性业务改用 heron-banchi-pattern-audit 逐项核对台"
+        },
+        {
+          "stage": "透明答疑收束",
+          "role": "showcase",
+          "cardSlug": "northeasttomato-cannery-faq-modal",
+          "whyHere": "手风琴问答 + 低压直联入口温和化解最后顾虑。",
+          "volumeGate": "需要 ≥3 个真实高频疑问",
+          "fallback": "直接以简洁联系表单与承诺底注收尾"
+        }
+      ],
+      "antiClash": [
+        "严禁在深色对比步骤带上下紧贴另一个深色页脚，导致页面下半段压抑沉重。",
+        "严禁滥用高饱和软底状态徽章墙，常态标签一律采用无框小圆点 + 清晰短文字。"
+      ],
+      "verificationChecklist": [
+        "全页只出现 1 个深色对比步骤带，结尾回归柔和浅底避免下半段压抑。",
+        "主强调色唯一且克制，无倒计时、红点闪烁或高压促销弹窗。",
+        "周期拨盘默认不自动轮转，支持键盘方向键与窄屏横向降级。",
+        "对照数字全部等宽右对齐，常规状态已去胶囊化。",
+        "所有配图呈柔和矿物中性低反差调，无刺眼高饱和商业图库味。"
+      ],
+      "assemblyPromptTemplate": "为 {{target}} 构建「矿物中性低焦虑与专业说明」整页：绑定 mineral-calm-neutral 视觉配方（石灰岩微暖浅底 L ≥ 96%、矿物深炭墨、单一低饱和强调色、6–14px 圆角）。按「中性首屏 + 双箭胶囊主钮 → 无边框三栏价值矩阵 → 全页唯一深调阶段对照带 → 用户手动驱动周期轨道/核对台 → 浅底发丝手风琴答疑与直联」组装。全程零焦虑营销与零常驻循环。"
+    },
+    {
+      "id": "midnight-contrast-launch",
+      "name": "深浅强反差剧场发布页",
+      "surfaces": ["persuade", "experience"],
+      "mood": "戏剧张力、聚光剧场感、高记忆点，适合新品发布、演示站、旗舰专题",
+      "recommendedRecipe": "midnight-theatre-contrast",
+      "personalityAxes": {
+        "polarity": "alternating deep midnight slate stage <-> crisp micro-tinted off-white bands",
+        "density": 2,
+        "variance": 4,
+        "radius": "theatre-instrument (8–16px)",
+        "accent": "single crisp luminous accent carried across dark and light bands"
+      },
+      "colorDirection": {
+        "canvas": "整段交替：深调夜岩底（L ≈ 6–8%，禁纯死黑）↔ 高明度微染净白（L ≥ 97.5%）",
+        "ink": "深底配柔和粉笔白（禁刺眼 #ffffff 眩光），浅底配深石板墨（均 ≥ 7:1）",
+        "accent": "单一清冽高辨识强调色，在深浅两端维持一致色相与达标对比度",
+        "statusPresentation": "极细描边/小圆点语义提示，禁止深底霓虹模糊胶囊堆砌",
+        "softMixCeiling": "亮色 ≤ 10% / 暗色 ≤ 15%"
+      },
+      "photoDirection": {
+        "mode": "dual-polarity-editorial",
+        "register": "Hardware / Editorial",
+        "optics": "120mm 微距或 35mm 纪实低噪点定焦",
+        "lighting": "深底章节用受控顶光压暗中间调，浅底章节用明亮漫射自然光",
+        "polarityLock": "每张图明暗必须严格锁定其所在章节（深底禁放亮白糖水图）",
+        "avoid": "廉价蓝紫渐变光球、人造耶稣光柱、假UI监视器合影"
+      },
+      "polarityRhythm": "极深反色聚光首屏 → 极净浅底逐词宣言 → 深调传送切换舞台 → 分层架构证明 → 浅/深干脆收束",
+      "motionBudget": {
+        "authoredMax": 1,
+        "continuousLoopMax": 0,
+        "signature": "首屏画框多态切换 + 轻柔逐词淡入"
+      },
+      "compositionRules": [
+        "深浅切换必须发生在整段 section 边界，干脆利落，拒绝用模糊渐变带糊弄过渡。",
+        "深色舞台上禁止叠堆多个霓虹发光模糊球；高光仅来源于 1px 细描边与受控的内容画框。",
+        "每一段深色舞台后必须跟一段宽敞安静的浅色编辑区，让眼睛获得明暗呼吸。"
+      ],
+      "slots": [
+        {
+          "stage": "剧场首屏",
+          "role": "hero",
+          "cardSlug": "synthesia-midnight-white-contrast",
+          "whyHere": "极深剧场首屏搭配画框内多态切换，开场 3 秒即立住专业旗舰感。",
+          "volumeGate": "需要 1 组主演示画面与 2–4 个可切换演示态",
+          "fallback": "仅单演示画面时隐藏底沿切换条，保留干净画框"
+        },
+        {
+          "stage": "极性反转宣言",
+          "role": "narrative",
+          "cardSlug": "cabino-moshang-word-opacity-scrub",
+          "whyHere": "瞬间切到极净浅底，用留白与逐词淡入提供强反差呼吸节奏。",
+          "volumeGate": "限制在 2–4 句凝练核心主张（≤80 字）",
+          "fallback": "文案过长时切回静态 daylight-interrupted-manifesto"
+        },
+        {
+          "stage": "场景传送切换",
+          "role": "nav",
+          "cardSlug": "zentry-corner-portal-switcher",
+          "whyHere": "在受控舞台内提供 3–4 个平行能力/场景切换，同步联动参数读数。",
+          "volumeGate": "需要 3–4 个差异鲜明的真实场景",
+          "fallback": "场景 ≤2 个时改为简单的分段切换 tab"
+        },
+        {
+          "stage": "分层能力证明",
+          "role": "showcase",
+          "cardSlug": "teepin-portapu-stack-promises",
+          "whyHere": "分层架构叠栈 + 规格参数卡让旗舰产品“为什么更强”一眼看懂。",
+          "volumeGate": "需要 3–4 层真实架构或核心卖点",
+          "fallback": "改为简洁 2×2 无框指标与说明"
+        },
+        {
+          "stage": "精密动作收束",
+          "role": "value",
+          "cardSlug": "radiant-flip-roll-trigger",
+          "whyHere": "收尾大标题搭配双份文案翻牌滚动触发器，保持全页统一的精密机械手感。",
+          "volumeGate": "适合 1 个最终主行动入口",
+          "fallback": "静态对比度切换按钮即可"
+        }
+      ],
+      "antiClash": [
+        "严禁全页从头到尾漆黑一片毫无浅色喘息段，会显得沉闷廉价像模板生成器。",
+        "严禁同时使用画框自动音轨播放与常驻背景粒子，尊重静音与性能底线。"
+      ],
+      "verificationChecklist": [
+        "深→浅→深→浅整段切换干脆无模糊渐变糊边，且深浅两态对比度均 ≥ 7:1。",
+        "全页零发光模糊光球云，零未静音自动播音。",
+        "深色章节配图中间调已压暗，未出现刺穿夜岩底的亮白图。",
+        "逐词淡入在减弱动效与短文兜底场景下保持 100% 静态可读。",
+        "四角传送门在 ≤ 768px 窄屏自动折叠为底部单行切换条。"
+      ],
+      "assemblyPromptTemplate": "为 {{target}} 构建「深浅强反差剧场发布页」：绑定 midnight-theatre-contrast 视觉配方（夜岩深底 L ≈ 6–8% ↔ 微染净白 L ≥ 97.5% 整段交替、单一清冽强调色、8–16px 圆角）。结构为「深调聚光首屏（画框内切换） → 极净浅底逐词淡入宣言 → 四角场景传送切换舞台 → 分层架构叠栈与参数证明 → 克制翻牌滚动主行动收束」。全页零模糊光球云、零常驻循环。"
+    },
+    {
+      "id": "interactive-tool-landing",
+      "name": "可操作产品窗与工具落地页",
+      "surfaces": ["persuade", "operate"],
+      "mood": "清晰、可信、零废话、拿来即用，适合 SaaS 工具、开发者平台、在线工作台产品",
+      "recommendedRecipe": "swiss-architectural",
+      "personalityAxes": {
+        "polarity": "crisp high-luminance canvas (≥97.5% L) + flat hairline panels",
+        "density": 3,
+        "variance": 2,
+        "radius": "crisp-utility (4–8px)",
+        "accent": "single functional product accent"
+      },
+      "colorDirection": {
+        "canvas": "高明度微染冷白（L ≥ 97.5%），面板仅用微弱明度差与 1px 发丝线区分",
+        "ink": "锐利石墨深墨，副文案与指标单位冷静降阶",
+        "accent": "单一功能性主强调色，贯穿主 CTA、当前选中项与关键进度指示",
+        "statusPresentation": "无框 6px 圆点 + 清晰短文字，禁止演示窗口外挂满彩虹徽章",
+        "softMixCeiling": "亮色 ≤ 10% / 暗色 ≤ 15%"
+      },
+      "photoDirection": {
+        "mode": "ui-only-no-stock-photos",
+        "register": "SaaS 物景隐喻（仅辅位可选）",
+        "optics": "若确实需要氛围辅助图，仅用 35mm 纪实光影拍实体道具/建筑切面",
+        "lighting": "自然安静侧光",
+        "polarityLock": "主产品界面一律由真实 DOM 渲染，严禁用截图或合成图冒充 UI",
+        "avoid": "团队指着假屏幕微笑、手写白板商务照、发光 3D 抽象球"
+      },
+      "polarityRhythm": "极净浅底 + 内嵌真实产品窗 → 无框价值三栏 → 层叠样张输出证明 → 互动核对台 → 透明定价账本",
+      "motionBudget": {
+        "authoredMax": 1,
+        "continuousLoopMax": 0,
+        "signature": "首屏真实可切换工作区视图 + 层叠样张微视差"
+      },
+      "compositionRules": [
+        "产品价值用真实 DOM 渲染的可操作窗口/样张证明，绝不使用“团队指着假屏幕微笑”的配图。",
+        "定价、参数与比较栏严禁使用炫彩发光边框，以细发丝、等宽数字和清晰高亮主档说话。",
+        "拒绝把首屏塞满 5 个徽章与两排图标墙，确保“1 句定位 + 1 个主行动 + 1 扇清晰产品窗”。"
+      ],
+      "slots": [
+        {
+          "stage": "可操作首屏",
+          "role": "hero",
+          "cardSlug": "notion-hero-live-workspace",
+          "whyHere": "首屏直接给出一扇可点击切换视图的产品窗，3 秒证明“这东西怎么用”。",
+          "volumeGate": "需要至少 2–3 个真实可切换的产品演示态",
+          "fallback": "若偏向个人短链/主页生成类产品，替换为 portrait-inline-handle-claim"
+        },
+        {
+          "stage": "无框核心价值",
+          "role": "value",
+          "cardSlug": "goodgarms-borderless-value-matrix",
+          "whyHere": "以克制的无边框三栏讲清工具省去哪些摩擦，避免千篇一律的图标圆角盒。",
+          "volumeGate": "需要 3 条非重叠核心优势",
+          "fallback": "2 条时改用宽敞左右分栏"
+        },
+        {
+          "stage": "输入输出证明",
+          "role": "showcase",
+          "cardSlug": "bannerbear-layered-artboard-badge",
+          "whyHere": "层叠样张卡 + 紧凑悬浮元数据徽章，让“结构化输入 → 高品质结果”一目了然。",
+          "volumeGate": "需要 2–3 组预设示例可供切换",
+          "fallback": "无示例数据时改为 markfolio-yanzhi-process-deck 静态步骤叠卡"
+        },
+        {
+          "stage": "可互动校核/流程",
+          "role": "interactive",
+          "cardSlug": "heron-banchi-pattern-audit",
+          "whyHere": "让访客在注册前就能完成一次微型配置或核对体验，显著提升转化可信度。",
+          "volumeGate": "需要真实可勾选项或规则集",
+          "fallback": "改用 markfolio-yanzhi-process-deck 展示 3–4 步工作流"
+        },
+        {
+          "stage": "透明定价账本",
+          "role": "value",
+          "cardSlug": "freshfold-pricing-ledger",
+          "whyHere": "清晰的编号账本与对比行让各档位差异 5 秒可读。",
+          "volumeGate": "需要 2–3 个真实定价或版本档位",
+          "fallback": "单一开源/免费工具时省去定价区，直接进入文档/开始使用 CTA"
+        }
+      ],
+      "antiClash": [
+        "严禁在首屏可操作产品窗下紧接着再塞第二个全屏重型交互模拟器，造成认知超载。",
+        "严禁混入手账贴纸、大幅倾斜卡片或装饰性跑马灯，会削弱工具产品的专业可靠性。"
+      ],
+      "verificationChecklist": [
+        "产品演示窗口由真实 DOM 可切换状态构成，零假团队照片或糊截图。",
+        "首屏聚焦于“1 句定位 + 1 个主行动 + 1 扇产品窗”，零徽章堆叠。",
+        "卡片零多层套娃边框，定价数字全部启用等宽对齐与清晰口径。",
+        "全页遵循 swiss-architectural 锐利小圆角与单一功能强调色。",
+        "移动端 390px 下产品窗与样张叠层无横向溢出且字号可读。"
+      ],
+      "assemblyPromptTemplate": "为 {{target}} 构建「可操作产品窗与工具落地页」：绑定 swiss-architectural 视觉配方（高明度冷微染白 L ≥ 97.5%、扁平 1px 发丝线、4–8px 圆角、单一功能强调色）。按「可切换真实产品窗首屏 → 无边框三栏价值 → 层叠样张输出证明（含悬浮元数据徽章） → 可互动流程/核对台 → 透明定价账本与极简收尾」组织。纯 DOM 渲染真实界面，零假团队图、零发光云、零循环跑马灯。"
+    },
+    {
+      "id": "tactile-bento-directory",
+      "name": "手作纸面 Bento 与工具目录库",
+      "surfaces": ["persuade", "experience", "read", "utility"],
+      "mood": "亲切、轻盈、触觉丰富、有整理癖的精致感，适合资源目录、工具合集、灵感库与轻量订阅站",
+      "recommendedRecipe": "tactile-cardstock-craft",
+      "personalityAxes": {
+        "polarity": "warm off-white cardstock canvas + subtle dashed structural borders",
+        "density": 3,
+        "variance": 4,
+        "radius": "tactile (10–18px)",
+        "accent": "1 primary accent + max 1/3 cells carrying soft muted tonal washes"
+      },
+      "colorDirection": {
+        "canvas": "微暖卡纸浅底（L ≥ 95.5%，微染 < 2%），保持触觉纸感而不发闷",
+        "ink": "暖褐石墨深墨，目录标题、计数与标签层级分明",
+        "accent": "1 个主行动强调色；仅 ≤ 1/3 的精选 Bento 格施以克制柔和底色偏移",
+        "statusPresentation": "简洁小圆点 + 短标签，筛选区保持安静中性",
+        "softMixCeiling": "亮色 ≤ 12% / 暗色 ≤ 18%"
+      },
+      "photoDirection": {
+        "mode": "tactile-object-minimal",
+        "register": "Editorial / 物景隐喻",
+        "optics": "35mm 纪实微距或中画幅 65mm，干净纸本纹理与自然柔和颗粒",
+        "lighting": "柔和漫射日光，无刺眼高反差阴影",
+        "polarityLock": "低饱和暖中性色调融入卡纸底，留出 35–45% 干净背景",
+        "avoid": "高饱和广告拼盘、杂乱多物平铺桌面（> 3 件）"
+      },
+      "polarityRhythm": "暖卡纸微偏底 → 单层虚线不规则 Bento 精选 → 可筛选规整目录网格 → 页内即输即校订阅",
+      "motionBudget": {
+        "authoredMax": 1,
+        "continuousLoopMax": 0,
+        "signature": "微倾 1°–2° 硬阴影按压触觉反馈（仅限可点击卡片）"
+      },
+      "compositionRules": [
+        "不规则 Bento 里最多 1/3 的单元格带柔和底色偏移，其余保持安静中性纸面，避免变身彩虹拼盘。",
+        "虚线边框只保留在主 Bento 网格一层，内部控件和全量目录回归干净细实线。",
+        "仅可点击卡片拥有按压反馈；纯展示/统计格必须保持静止。"
+      ],
+      "slots": [
+        {
+          "stage": "轻盈入口首屏",
+          "role": "hero",
+          "cardSlug": "portrait-inline-handle-claim",
+          "whyHere": "极简居中定位 + 单一紧凑行内交互入口，不遮挡下方丰富目录。",
+          "volumeGate": "若无短标识校验能力，替换为简洁检索框或单钮 CTA",
+          "fallback": "降级为 travelio-horizon-fade-search 简洁搜索首屏"
+        },
+        {
+          "stage": "精选 Bento",
+          "role": "showcase",
+          "cardSlug": "clay-dashed-paper-bento",
+          "whyHere": "虚线发丝不规则 Bento 赋予目录库温暖的手作质感与清晰主次。",
+          "volumeGate": "需要 4–6 个真实精选条目或核心特性",
+          "fallback": "不足 4 个时改为简单 1+2 静态双层布局"
+        },
+        {
+          "stage": "可筛选全量目录",
+          "role": "nav",
+          "cardSlug": "ui8-dark-asset-filter-grid",
+          "whyHere": "紧凑筛选 + 规整条目网格，承载“按分类找东西”的真实任务。",
+          "volumeGate": "需要 ≥6 个可分类筛选的真实条目",
+          "fallback": "条目少于 6 个时隐藏筛选条直接陈列"
+        },
+        {
+          "stage": "口碑与收束",
+          "role": "nav",
+          "cardSlug": "theneuron-live-newsletter-confirm",
+          "whyHere": "目录型网站天然匹配“每周精选更新”的页内即输即校订阅栏。",
+          "volumeGate": "存在真实更新周期时启用",
+          "fallback": "保持克制版权与提交收录入口页脚"
+        }
+      ],
+      "antiClash": [
+        "严禁让虚线边框同时套在筛选条、每个按钮、每张卡片和外层容器上，只保留在主 Bento 网格一层。",
+        "严禁所有 Bento 格都塞满高饱和色块与倾斜角度，否则立即退化为喧嚣廉价的广告墙。"
+      ],
+      "verificationChecklist": [
+        "虚线边框仅出现于精选 Bento 网格一层，零嵌套虚线框。",
+        "着色的 Bento 格占比 ≤ 1/3，全页未出现彩虹色块拼盘。",
+        "仅可点击卡拥有微倾按压反馈；纯展示格绝对静止。",
+        "目录筛选条响应迅速且条目不足 6 个时优雅隐藏筛选壳子。",
+        "暖卡纸底与文字对比度 ≥ 4.5:1，移动端自动单/双列对齐。"
+      ],
+      "assemblyPromptTemplate": "为 {{target}} 构建「手作纸面 Bento 与工具目录库」：绑定 tactile-cardstock-craft 视觉配方（暖卡纸微染浅底 L ≥ 95.5%、10–18px 柔和圆角、单层 1px 虚线发丝精选网格、≤ 1/3 单元格柔和着色）。按「极简入口首屏 → 不规则虚线 Bento 精选 → 可筛选全量目录网格 → 页内即输即校更新订阅」组装。零嵌套虚线框、零彩虹饱和墙。"
+    },
+    {
+      "id": "asymmetric-space-retreat",
+      "name": "非对称粘性分栏与空间体验",
+      "surfaces": ["persuade", "experience"],
+      "mood": "松弛、呼吸感、电影感漫游，适合实体空间、文旅住宿、展馆与线下体验站",
+      "recommendedRecipe": "airy-linen-spatial",
+      "personalityAxes": {
+        "polarity": "airy warm linen canvas + single deep calm gallery contrast stage",
+        "density": 1,
+        "variance": 5,
+        "radius": "soft-organic (8–16px)",
+        "accent": "single muted natural accent"
+      },
+      "colorDirection": {
+        "canvas": "松弛暖亚麻纸白（L ≥ 96%），靠大留白和图片呼吸感取代边框切割",
+        "ink": "深温炭/植墨色阶，与自然光线实景同色温共鸣",
+        "accent": "单一自然系低饱和强调色（松青 / 陶土 / 深石），克制点睛",
+        "statusPresentation": "极简文字或 6px 小圆点，避免喧宾夺主的商业标签",
+        "softMixCeiling": "亮色 ≤ 12% / 暗色 ≤ 18%"
+      },
+      "photoDirection": {
+        "mode": "architectural-daylight-mandatory",
+        "register": "Spatial",
+        "optics": "中画幅 80mm f/2.8 建筑自然光胶片质感",
+        "lighting": "柔和侧向天光或阴天户外自然光，保留石材/原木本色",
+        "polarityLock": "全站所有空间图保持统一色温；深色设施带配图压暗中间调",
+        "avoid": "HDR 过度锐化、广角夸张畸变、饱和滤镜糖水风景"
+      },
+      "polarityRhythm": "非对称粘性光影首屏 → 逐词淡入氛围短叙 → 唯一深色画廊设施带 → 明码分档算价与时间轴 → 柔和羽化收尾",
+      "motionBudget": {
+        "authoredMax": 1,
+        "continuousLoopMax": 0,
+        "signature": "随视口滚动逐词淡入短叙（零 scroll-jacking）"
+      },
+      "compositionRules": [
+        "影像必须遵循去 AI 感摄影规范（自然单向窗光、35–45% 留白、色彩极性与宿主底色锁定）。",
+        "非对称粘性左栏严格控制在短标题 + ≤40 字引导 + 1 个动作，防止矮屏视口内被裁切。",
+        "在亮底漫游与深色画廊之间保留充足垂直缓冲间距，制造“步入另一个房间”的切换感。"
+      ],
+      "slots": [
+        {
+          "stage": "空间首屏",
+          "role": "hero",
+          "cardSlug": "cabino-pine-linen-hero",
+          "whyHere": "左粘性叙事 + 右交错实拍图柱，把空间氛围与呼吸感一次拉满。",
+          "volumeGate": "需要 ≥4 张同色调自然光实景图",
+          "fallback": "图少时改用 travelio-horizon-fade-search 视差远景渐融首屏"
+        },
+        {
+          "stage": "空间手记",
+          "role": "narrative",
+          "cardSlug": "cabino-moshang-word-opacity-scrub",
+          "whyHere": "让访客在缓慢滚动中读完 2–4 句空间哲学，形成电影级节奏停顿。",
+          "volumeGate": "控制在 2–4 句短句（≤80 字）",
+          "fallback": "静态居中大行高引言段"
+        },
+        {
+          "stage": "深色设施展台",
+          "role": "showcase",
+          "cardSlug": "cabino-dual-unit-gallery",
+          "whyHere": "切入全页唯一深色展陈带，同屏呈现空间切换与三张半透磨砂配置摘要。",
+          "volumeGate": "需要 2 组以上空间或户型视角 + 核心配置清单",
+          "fallback": "单一空间时改为大图 + 简洁无框设施列表"
+        },
+        {
+          "stage": "透明价格与周边",
+          "role": "value",
+          "cardSlug": "cabino-seasonal-rates-daysout",
+          "whyHere": "明码档位算价器 + 分钟级垂直时间轴，把冲动转化为安心预订。",
+          "volumeGate": "需要真实公开价格与时段/里程节点",
+          "fallback": "无固定价时改为简洁预约意向单与到访时间说明"
+        },
+        {
+          "stage": "羽化收尾",
+          "role": "narrative",
+          "cardSlug": "dermato-yingmu-feathered-lens-footer",
+          "whyHere": "柔和边缘过渡收束整趟空间漫游，留下安静余韵。",
+          "volumeGate": "任意空间站适用",
+          "fallback": "极简居中品牌标与地址信息栏"
+        }
+      ],
+      "antiClash": [
+        "严禁在粘性分栏首屏叠加复杂表格或高密度筛选器，破坏空间呼吸感。",
+        "严禁把高对比糖水风景图直接放进暗调画廊带，破坏明暗极性锁定。"
+      ],
+      "verificationChecklist": [
+        "所有空间实景图色温统一，符合 80mm 自然侧光与低反差规范。",
+        "粘性左栏在 768px 以下自动取消粘性并垂直堆叠，矮屏绝不裁切。",
+        "深色设施展台前后留有充裕呼吸间距，零连续两段深色压抑。",
+        "逐词淡入初始透明度 ≥ 18% 且减弱动效下 100% 静态清晰。",
+        "明码价格/节点数据诚实标注口径，数字等宽对齐。"
+      ],
+      "assemblyPromptTemplate": "为 {{target}} 构建「非对称粘性分栏与空间体验」整页：绑定 airy-linen-spatial 视觉配方（暖亚麻纸白 L ≥ 96%、极低密度大留白、单一自然系强调色、8–16px 有机圆角）。遵循「左粘性叙事+右交错图柱首屏 → 滚动逐词淡入短手记 → 全页唯一深调设施展台 → 明码分档算价与时间轴 → 柔和羽化收束」。配图严守中画幅自然侧光与明暗极性锁定。"
+    },
+    {
+      "id": "precision-hardware-optics",
+      "name": "静奢精密硬件与细节检视",
+      "surfaces": ["experience", "persuade"],
+      "mood": "冷静精密、工业光学感、克制奢华，适合硬件设备、声学光学、工艺品与高精参数站",
+      "recommendedRecipe": "precision-dark-instrument",
+      "personalityAxes": {
+        "polarity": "matte graphite dark stage alternating with clean architectural spec plane",
+        "density": 2,
+        "variance": 3,
+        "radius": "instrument (4–10px)",
+        "accent": "single restrained instrument hue"
+      },
+      "colorDirection": {
+        "canvas": "哑光深石墨舞台（禁死黑 #000）与极净浅灰参数面交替",
+        "ink": "深底用柔粉笔白、浅底用锐利深墨，所有参数单位降阶退让",
+        "accent": "单一校准级仪器色相，零霓虹发光雾团",
+        "statusPresentation": "极细等宽编号与单色指示点，保持仪器公差感",
+        "softMixCeiling": "亮色 ≤ 10% / 暗色 ≤ 15%"
+      },
+      "photoDirection": {
+        "mode": "macro-matte-hardware",
+        "register": "Hardware",
+        "optics": "120mm 微距镜头，漫反射顶箱柔光，自然浅景深衰减",
+        "lighting": "受控单一顶光，克制的哑光金属与玻璃漫反光",
+        "polarityLock": "压暗深哑光背景与石墨舞台无缝衔接",
+        "avoid": "赛博蓝橙双轮廓光、满桌对称工具平铺、激光特效与发光雾"
+      },
+      "polarityRhythm": "石墨深调光学舞台 → 细线正文与显微检视浅面 → 等轴测分层架构 → 精密同心圆轨道 → 翻牌收束",
+      "motionBudget": {
+        "authoredMax": 1,
+        "continuousLoopMax": 0,
+        "signature": "正文显微预览视窗 + 用户手动驱动同心圆拨盘"
+      },
+      "compositionRules": [
+        "所有参数指标严格使用等宽数字与发丝对齐，单位缩小退让于数值。",
+        "产品主图优先微距/漫反射哑光影调，禁止蓝橙双色轮廓光和夸张发光雾气。",
+        "用少量精致的翻牌滚动动作与 1px 刻度线体现“精密公差”，绝不滥用大圆角肥按钮。"
+      ],
+      "slots": [
+        {
+          "stage": "光学主舞台",
+          "role": "hero",
+          "cardSlug": "synthesia-midnight-white-contrast",
+          "whyHere": "石墨深调舞台聚光呈现精密主体，画框底沿支持视角/模式切换。",
+          "volumeGate": "需要高质感哑光产品图与 2–3 个清晰模式视图",
+          "fallback": "单视角静态高清主图 + 底部单行核心规格带"
+        },
+        {
+          "stage": "内嵌显微检视",
+          "role": "interactive",
+          "cardSlug": "vonder-inline-hover-loupe",
+          "whyHere": "在安静阅读段中按需浮出材质、镀膜或结构显微图与色片对照。",
+          "volumeGate": "需要 ≥2 处真实局部材质细节图",
+          "fallback": "改为静态双列局部细节 + 参数标注"
+        },
+        {
+          "stage": "分层工艺叠栈",
+          "role": "showcase",
+          "cardSlug": "teepin-portapu-stack-promises",
+          "whyHere": "用等轴测分层视图与点阵参数卡直白展示内部构造精度。",
+          "volumeGate": "需要 3–4 层真实结构/工艺拆解",
+          "fallback": "改为带序号的水平发丝工艺清单"
+        },
+        {
+          "stage": "周期/工况拨盘",
+          "role": "interactive",
+          "cardSlug": "vonder-radial-time-rail-dial",
+          "whyHere": "把全天候或不同工况参数收进精密的同心圆刻度拨盘交互中。",
+          "volumeGate": "仅在存在真实多阶段工况/周期时启用",
+          "fallback": "改为简洁分段切换参数面板"
+        },
+        {
+          "stage": "精密动作收束",
+          "role": "value",
+          "cardSlug": "radiant-flip-roll-trigger",
+          "whyHere": "垂直翻牌滚动按钮收束预约/询价入口，手感与整站公差一致。",
+          "volumeGate": "1 个清晰主行动",
+          "fallback": "静态细框主行动钮"
+        }
+      ],
+      "antiClash": [
+        "严禁将粗大彩色胶囊标签、可爱圆润插画或大段营销口号混入精密光学排版。",
+        "严禁同屏叠加超过 1 个可旋转/可拖拽图形仪表盘，保持冷静审视感。"
+      ],
+      "verificationChecklist": [
+        "产品图符合 120mm 哑光顶箱柔光影调，无赛博蓝橙轮廓光。",
+        "所有规格数字启用等宽对齐且单位明度/字号退让。",
+        "圆角严控在 4–10px 仪器感尺度，零可爱胶囊或霓虹模糊球。",
+        "拨盘支持键盘步进与手动操控，零未授权自动轮转。",
+        "深石墨与浅参数面切换清晰，两态对比度均达 WCAG AA 以上。"
+      ],
+      "assemblyPromptTemplate": "为 {{target}} 构建「静奢精密硬件与细节检视」整页：绑定 precision-dark-instrument 视觉配方（哑光深石墨舞台 ↔ 干净参数面、4–10px 仪器圆角、单一校准色相、重度等宽对齐）。按「聚光深调主舞台 → 正文内嵌显微检视窗 → 分层结构等轴测叠栈 → 同心圆工况拨盘 → 垂直翻牌滚动行动收束」编排。配图遵循 120mm 哑光微距规范。"
+    },
+    {
+      "id": "calm-operate-workbench",
+      "name": "安静工作台（列表 / 概览 / 检视）",
+      "surfaces": ["operate", "utility"],
+      "mood": "高效、清醒、零疲劳、数据诚实，适合 SaaS 后台、运营台、审批与项目管理",
+      "recommendedRecipe": "calm-operational-workbench",
+      "personalityAxes": {
+        "polarity": "high-luminance tinted gray canvas (≥97.5% L) + flat hairline panels",
+        "density": 4,
+        "variance": 1,
+        "radius": "crisp-utility (4–8px)",
+        "accent": "single functional theme accent; unboxed dot+text for routine statuses"
+      },
+      "colorDirection": {
+        "canvas": "极净微染灰白（L ≥ 97.5% 亮色 / L ≈ 6–8% 暗色），侧栏微低 3% 明度",
+        "ink": "与主题同色相的清晰深墨，次级 66% / 元信息 46% / 发丝线 9%",
+        "accent": "单一功能性主强调色，主钮、当前导航与比例条主段 1:1 锁定",
+        "statusPresentation": "常规态一律无框 6px 圆点 + 清晰文字；柔和淡底徽章仅保留给异常/告警",
+        "softMixCeiling": "亮色 ≤ 10% / 暗色 ≤ 15%"
+      },
+      "photoDirection": {
+        "mode": "none-workbench-pure-ui",
+        "register": "Operate（禁营销摄影）",
+        "optics": "不适用 — 工作台首屏第一像素即真实任务、列表与数据",
+        "lighting": "不适用",
+        "polarityLock": "仅允许真实用户头像或业务缩略图，禁止装饰性插画横幅",
+        "avoid": "任何营销 Hero 背景图、渐变横幅、装饰性大图标卡片墙"
+      },
+      "polarityRhythm": "统一安静工作台画布 → 单行页头与主操作 → 紧凑基准指标带 → 单行筛选工具条 + 主从列表/详情",
+      "motionBudget": {
+        "authoredMax": 0,
+        "continuousLoopMax": 0,
+        "signature": "零签名炫技，仅保留 ≤180ms 交互响应、平滑抽屉/保存条进退场与焦点环"
+      },
+      "compositionRules": [
+        "严禁出现营销 Hero、大段宣传口号、装饰渐变背景和跑马灯；首屏第一像素即真实任务。",
+        "常规状态一律使用无框小圆点 + 清晰短文字，高饱和柔和底色徽章仅保留给异常与告警。",
+        "任何列表/详情必须覆盖空态、加载态、错误恢复态、脏表单吸底保存条与可撤销通知条。"
+      ],
+      "slots": [
+        {
+          "stage": "紧凑基准指标",
+          "role": "operate-element",
+          "cardSlug": "op-kpi-benchmark-strip",
+          "whyHere": "用紧凑基准指标带代替蠢重装饰大卡阵，把首屏黄金高度留给核心数据列表。",
+          "volumeGate": "需要 3–4 个真实可点击联动筛选的指标",
+          "fallback": "指标不足 3 个时合并进页头副摘要行"
+        },
+        {
+          "stage": "筛选与视图条",
+          "role": "operate-element",
+          "cardSlug": "op-filter-saved-view-toolbar",
+          "whyHere": "单行紧凑搜索、状态筛选与计数对齐，拒绝堆叠三排工具栏。",
+          "volumeGate": "列表条目 ≥5 或支持多维筛选时启用",
+          "fallback": "条目极少时仅保留主操作与简单搜索"
+        },
+        {
+          "stage": "主从工作区",
+          "role": "operate-element",
+          "cardSlug": "op-master-detail-inspector",
+          "whyHere": "左侧扫列表 + 右侧粘滞检视/编辑，无需频繁跳页打断心流。",
+          "volumeGate": "桌面端宽度 ≥1024px 时双栏并排",
+          "fallback": "窄屏下自动转为列表点击进入独立详情/抽屉"
+        },
+        {
+          "stage": "诚实数字与状态",
+          "role": "operate-element",
+          "cardSlug": "el-numeric-kpi-cell",
+          "whyHere": "等宽数字右对齐、单位退让与缺失值破折号，保证纵向扫描零误差。",
+          "volumeGate": "所有表格/指标区必选",
+          "fallback": "不适用兜底"
+        },
+        {
+          "stage": "安全与反馈闭环",
+          "role": "operate-element",
+          "cardSlug": "el-form-dirty-save-bar",
+          "whyHere": "未修改不抢眼，修改后底部优雅浮现放弃/保存；配合撤销 Toast 与空态引导。",
+          "volumeGate": "所有可编辑设置/详情页必选",
+          "fallback": "搭配 el-undo-toast-notice 与 el-empty-state-action"
+        }
+      ],
+      "antiClash": [
+        "严禁把营销落地页的超大衬线标题、斜贴卡片或滚动叙事动效搬进后台工作台。",
+        "严禁在卡片里再套一层带阴影或不同底色的卡片（最多 1 层表面阶差）。"
+      ],
+      "verificationChecklist": [
+        "零营销 Hero、零装饰渐变、零常驻循环动效，首屏直达核心数据与任务。",
+        "常规状态均已去胶囊化（6px 圆点 + 文字），单一主强调色贯穿主钮与激活态。",
+        "所有表单输入框字号 ≥ 16px，KPI 与表格数字均右对齐并启用 tabular-nums。",
+        "已覆盖空态、加载态、错误恢复、脏表单吸底保存条与撤销 Toast。",
+        "audit-ui.mjs 零 error，无跨表面令牌泄漏与默认 Tailwind 色盘命中。"
+      ],
+      "assemblyPromptTemplate": "为 {{target}} 构建「安静工作台」界面：绑定 calm-operational-workbench 视觉配方（高明度微染灰白 L ≥ 97.5%、扁平 1px 发丝结构线、4–8px 圆角、单一功能强调色、去胶囊 6px 圆点状态）。结构严格为「单行标题与主操作 → 紧凑基准指标带 → 单行筛选工具条 → 主从分栏实时检视台」，补齐空/载/错/脏表单吸底保存条与撤销 Toast。零营销摄影、零嵌套卡片套娃。"
+    },
+    {
+      "id": "conversion-service-ladder",
+      "name": "服务阶梯、流程保障与透明报价",
+      "surfaces": ["persuade", "operate"],
+      "mood": "清晰友好、低阻力、高度可预期，适合本地专业服务、咨询预约、定制套餐与订阅方案",
+      "recommendedRecipe": "warm-paper-editorial",
+      "personalityAxes": {
+        "polarity": "bright crisp warm-paper neutral canvas with restrained tonal distinctions",
+        "density": 3,
+        "variance": 3,
+        "radius": "friendly-disciplined (8–14px)",
+        "accent": "1 hero accent for primary booking CTA + soft muted distinction for service tiers"
+      },
+      "colorDirection": {
+        "canvas": "明亮柔和微暖纸白（L ≥ 96%），亲和通透无刺眼纯白对比",
+        "ink": "温润深炭墨，价格与交付周期清晰易扫",
+        "accent": "单一主强调色锁定预约/估算主按钮，分类矩阵仅用极轻同温度色阶差",
+        "statusPresentation": "简洁清晰短标签与发丝分隔，严禁高饱和贴片墙",
+        "softMixCeiling": "亮色 ≤ 12% / 暗色 ≤ 18%"
+      },
+      "photoDirection": {
+        "mode": "warm-natural-service",
+        "register": "Editorial / Spatial",
+        "optics": "中画幅 65mm f/4 自然光纪实，真实有温度无摆拍塑料感",
+        "lighting": "明亮阴天自然光，干净开放空间留出居中文字阅读遮罩",
+        "polarityLock": "与暖纸底一致的低反差暖灰调，确保前景标题 WCAG ≥ 4.5:1",
+        "avoid": "假笑商务握手图库、高饱和促销贴纸、杂乱多色边框"
+      },
+      "polarityRhythm": "明亮渐融定位首屏 → 四格柔和分类矩阵 → 交错步骤与保障 → 透明账本/算价 → 唯一行动收束",
+      "motionBudget": {
+        "authoredMax": 1,
+        "continuousLoopMax": 0,
+        "signature": "地平线微视差渐融 或 轻量步骤交错展开"
+      },
+      "compositionRules": [
+        "服务项数量决定列数：4 项用四格矩阵，3 项用三栏，绝不硬凑假卡片。",
+        "所有价格、周期与保障承诺必须写明真实口径，并把最高频的 1–2 项疑惑直接放在价格区下方。",
+        "收尾区仅保留唯一明确行动入口（预约/估算），不要并排塞进 4 个同等抢眼的按钮。"
+      ],
+      "slots": [
+        {
+          "stage": "亲和定位首屏",
+          "role": "hero",
+          "cardSlug": "travelio-horizon-fade-search",
+          "whyHere": "开阔低反差氛围图融接画布 + 居中直达入口，迅速降低服务咨询心理门槛。",
+          "volumeGate": "需要 1 句明快服务价值 + 真实检索/直达需求",
+          "fallback": "无检索场景时改为 myhealthprac-mineral-dual-arrow-cta 克制主行动首屏"
+        },
+        {
+          "stage": "服务分类矩阵",
+          "role": "nav",
+          "cardSlug": "leafline-pastel-service-grid",
+          "whyHere": "柔和微差色块清晰区分服务大类，一眼辨识无需反复阅读长段。",
+          "volumeGate": "需要 4 个明确平行服务类目",
+          "fallback": "不足 4 类时改为 2–3 列无框说明矩阵"
+        },
+        {
+          "stage": "交错流程保障",
+          "role": "interactive",
+          "cardSlug": "brightpath-shiyue-staggered-steps-guarantees",
+          "whyHere": "把“下单后怎么交付”拆成直观交错步骤与明确保障项，显著降低顾虑。",
+          "volumeGate": "需要 3–4 个真实交付阶段",
+          "fallback": "步骤较简时使用水平 3 步发丝编号条"
+        },
+        {
+          "stage": "透明套餐与算价",
+          "role": "value",
+          "cardSlug": "leafline-plans-areas-quote",
+          "whyHere": "档位对比 + 轻量范围估算/表单，把“了解完”顺畅接住到“立即咨询”。",
+          "volumeGate": "需要 2–3 个真实档位及清晰服务边界",
+          "fallback": "非标定制服务时改为 heron-gongdu-budget-ledger 滑块动态明细表"
+        },
+        {
+          "stage": "收束与答疑",
+          "role": "narrative",
+          "cardSlug": "crevo-jizhen-together-orb-footer",
+          "whyHere": "在页面末尾以极具记忆点的收束舞台承接最后一次高意向点击。",
+          "volumeGate": "仅保留唯一主行动按钮",
+          "fallback": "简洁单栏收束 + 发丝页脚"
+        }
+      ],
+      "antiClash": [
+        "严禁在服务矩阵、步骤卡和套餐区同时使用 4 种以上高饱和强调色，保持全站单一主强调色。",
+        "严禁在未提供真实交付数据时虚构评分星级或倒计时促销条。"
+      ],
+      "verificationChecklist": [
+        "首屏渐变融接画布无生硬截断，标题叠加可读遮罩达 WCAG ≥ 4.5:1。",
+        "分类矩阵列数与真实服务数量严格一致，零假占位卡。",
+        "价格、交付口径与保障说明真实清晰，收尾仅保留唯一主行动按钮。",
+        "全页零虚构星级与倒计时促销条，柔和底色混合不超标。",
+        "配图自然真实无商务握手摆拍味，移动端自动优雅单列。"
+      ],
+      "assemblyPromptTemplate": "为 {{target}} 构建「服务阶梯、流程保障与透明报价」整页：绑定 warm-paper-editorial 视觉配方（明亮微暖纸白 L ≥ 96%、8–14px 友好圆角、单一主强调色锁定预约入口）。按「大气渐融定位首屏 → 柔和微差服务分类矩阵 → 交错步骤与保障 → 透明档位与轻量估算 → 唯一行动收束舞台」组装。所有价格口径与保障诚实透明，配图温暖纪实无图库假笑。"
+    }
+  ]
+}

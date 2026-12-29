@@ -1,0 +1,276 @@
+{
+  "version": "4.2.0",
+  "note": "8 curated visual direction recipes (Font Pairing + Fluid Type Scale + Micro-Tinted Neutral Palette Direction + Ink/Radius Personality + 3-Dial Art Direction) aligned with color-direction-playbook.md and page-archetypes.json. Always adapt to existing project tokens when Foundation Decision is Inherit or Repair.",
+  "colorDirectionRules": {
+    "lightCanvasLuminance": "Operate >= 97.5% HSL-L; Editorial paper >= 95.5% HSL-L with < 2% whisper tint (avoid muddy gray-green slabs)",
+    "inkAlphaHierarchy": "Derive secondary (~66%), meta (~46%), strong rule (~22%), hairline (~9%), subtle well (~4%) from the theme-tinted ink hue",
+    "softMixCeiling": "Operate <= 10% light / <= 15% dark; Editorial <= 12% light / <= 18% dark",
+    "statusPresentation": "Prefer unboxed 6px dot + crisp text (plain variant) for normal states; keep saturated soft badges strictly for exceptions/alerts",
+    "singleAccentDominance": "One hero hue per screen: active states and primary CTA share the theme accent instead of introducing a competing info blue"
+  },
+  "dials": {
+    "variance": "1 (symmetric/calm) -> 5 (asymmetric/editorial tension)",
+    "density": "1 (gallery breathing room) -> 5 (compact operational console)",
+    "motion": "1 (instant/feedback only) -> 5 (choreographed editorial scroll + view transitions)"
+  },
+  "recipes": [
+    {
+      "id": "swiss-architectural",
+      "surfaces": ["persuade", "experience", "read", "operate"],
+      "mood": "冷静、结构化、建筑图纸感、设计系统/作品档案/研发工具/B2B 基础设施",
+      "dials": { "variance": 3, "density": 3, "motion": 2 },
+      "fonts": {
+        "display": "Space Grotesk or Geist (tight tracking -0.03em, upright only)",
+        "body": "Inter or IBM Plex Sans (45-70ch measure)",
+        "mono": "JetBrains Mono (tabular-nums for metrics, indices, coordinates)"
+      },
+      "typeScale": {
+        "display": "clamp(2.5rem, 5vw, 4.75rem)",
+        "h2": "clamp(1.65rem, 2.8vw, 2.5rem)",
+        "body": "1rem (16px floor)",
+        "meta": "0.75rem–0.8125rem"
+      },
+      "paletteDirection": {
+        "canvas": "Cool architectural micro-tinted off-white (L >= 97.5%, < 2% tint) or deep slate graphite in dark mode",
+        "surface": "1-step brightness elevation + 1px hairline rule (no drop-shadow card soup)",
+        "ink": "Cool slate-indigo ink (WCAG >= 7:1 primary, >= 4.5:1 muted; derived alpha hierarchy)",
+        "accent": "1 disciplined technical accent (deep cobalt, pine-teal, or pure ink monochrome) for active state + primary CTA"
+      },
+      "radiusScale": "Sharp-disciplined: 2 / 4 / 6px",
+      "materialLanguage": {
+        "finish": "Crisp smooth architectural stock, zero noise grain",
+        "edge": "1px hairline divider derived from cool slate ink",
+        "elevation": "Flat plane hierarchy; subtle tinted shadow reserved strictly for overlays",
+        "tactile": "Crisp mechanical snap (120–180ms), zero bounce"
+      },
+      "antiDefault": "Avoid dark-mode acid green slop, floating glass blobs, rounded-full badge noise, and hand-drawn sticker clutter."
+    },
+    {
+      "id": "warm-paper-editorial",
+      "surfaces": ["persuade", "experience", "read"],
+      "mood": "克制人文、纸本刊物感、独立出版/品牌叙事/工作室/设计门户",
+      "dials": { "variance": 4, "density": 2, "motion": 3 },
+      "fonts": {
+        "display": "Newsreader, Instrument Serif, or Fraunces (true italic Latin only; never pseudo-italic for CJK!)",
+        "body": "Inter or Source Sans 3 (relaxed leading 1.65, 45-65ch measure)",
+        "mono": "IBM Plex Mono or JetBrains Mono (subtle index numbers only)"
+      },
+      "typeScale": {
+        "display": "clamp(2.75rem, 5.5vw, 5.25rem)",
+        "h2": "clamp(1.75rem, 3vw, 2.75rem)",
+        "body": "1.0625rem (17px reading comfort)",
+        "meta": "0.8125rem"
+      },
+      "paletteDirection": {
+        "canvas": "Warm ivory paper micro-tint (L >= 95.5%, < 2% warm tint) or deep espresso ink in dark mode",
+        "surface": "Subtle cotton card step + hairline rule (never stark white pasted on muddy gray)",
+        "ink": "Warm espresso-charcoal ink matching paper temperature",
+        "accent": "Muted botanical, terracotta, oxblood, or deep ink-blue (1 accent only)"
+      },
+      "radiusScale": "Soft-editorial: 6 / 10 / 16px",
+      "materialLanguage": {
+        "finish": "Uncoated warm cotton paper feel, optional ultra-faint baseline rules",
+        "edge": "Borderless generous margins or faint warm-ink hairlines",
+        "elevation": "Near-zero card shadow; depth built via whitespace and film photography margins",
+        "tactile": "Unrushed cross-fade (220–420ms) like turning editorial pages"
+      },
+      "antiDefault": "Do not spam eyebrow pills on every section or decorate with tilted stickers unless brand genuinely warrants craft-collage."
+    },
+    {
+      "id": "mineral-calm-neutral",
+      "surfaces": ["persuade", "operate", "read"],
+      "mood": "矿物中性、低焦虑、理性专业信任感、测评诊断/科学说明/高客单价服务",
+      "dials": { "variance": 2, "density": 3, "motion": 2 },
+      "fonts": {
+        "display": "Plus Jakarta Sans or Inter (calm medium/semibold weight, minimal theatrical contrast)",
+        "body": "Inter or Source Sans 3 (clear hierarchy, relaxed 1.6 leading)",
+        "mono": "JetBrains Mono (tabular-nums for ranges, measurements, comparisons)"
+      },
+      "typeScale": {
+        "display": "clamp(2.125rem, 3.8vw, 3.5rem)",
+        "h2": "clamp(1.5rem, 2.4vw, 2.125rem)",
+        "body": "1rem (16px floor)",
+        "meta": "0.75rem–0.8125rem"
+      },
+      "paletteDirection": {
+        "canvas": "Low-saturation mineral limestone/sand neutral (L >= 96%) with subtle 3% tonal surface step",
+        "surface": "Flat tonal step + crisp hairline border; at most 1 muted deep-neutral contrast band for core steps",
+        "ink": "Warm mineral charcoal ink (soft glare, WCAG >= 7:1 primary)",
+        "accent": "1 desaturated mineral/botanical accent reserved exclusively for primary CTA and active markers"
+      },
+      "radiusScale": "Calm-disciplined: 6 / 10 / 14px (capsule reserved for single primary CTA only)",
+      "materialLanguage": {
+        "finish": "Matte limestone neutral plane, low-glare reading calm",
+        "edge": "3% tonal surface step + crisp 1px hairline border",
+        "elevation": "Flat calm planes; zero dramatic drop-shadows",
+        "tactile": "Measured precision glide (180–240ms) without urgency jitter"
+      },
+      "antiDefault": "Zero alarm-red urgency banners, zero countdown timers, zero neon gradients, zero pill-soup status walls."
+    },
+    {
+      "id": "midnight-theatre-contrast",
+      "surfaces": ["persuade", "experience"],
+      "mood": "深浅强反差剧场感、旗舰发布/产品演示/高记忆点专题站",
+      "dials": { "variance": 4, "density": 2, "motion": 3 },
+      "fonts": {
+        "display": "Geist, Space Grotesk, or Satoshi (crisp tight tracking -0.03em)",
+        "body": "Inter or Geist Sans (clean high-legibility contrast across dark & light bands)",
+        "mono": "Geist Mono or JetBrains Mono (timestamps, versions, telemetry)"
+      },
+      "typeScale": {
+        "display": "clamp(2.75rem, 5.8vw, 5.5rem)",
+        "h2": "clamp(1.75rem, 3.2vw, 2.875rem)",
+        "body": "1.0625rem (17px)",
+        "meta": "0.75rem–0.8125rem"
+      },
+      "paletteDirection": {
+        "canvas": "Alternating full-bleed bands: deep tinted midnight slate (L ~6-8%, never flat #000) <-> crisp micro-tinted off-white (L >= 97.5%)",
+        "surface": "Dark bands use +4% luminance frame with 1px rim highlight; light bands use hairline borders",
+        "ink": "Chalk off-white on dark bands / deep slate ink on light bands (both WCAG >= 7:1)",
+        "accent": "1 crisp luminous hero hue carried identically across dark and light bands"
+      },
+      "radiusScale": "Theatre-instrument: 8 / 12 / 16px",
+      "materialLanguage": {
+        "finish": "Matte midnight slate stage alternating cleanly with crisp off-white bands",
+        "edge": "1px controlled rim highlight on dark frames; hairline rule on light bands",
+        "elevation": "Band-level luminance reversal + crisp framed spotlight (zero blurry neon blobs)",
+        "tactile": "Decisive stage transition with controlled opacity/transform continuity"
+      },
+      "antiDefault": "Never stay pitch-black from top to bottom and never stack glowing blurred radial orbs behind every card."
+    },
+    {
+      "id": "precision-dark-instrument",
+      "surfaces": ["experience", "operate", "persuade"],
+      "mood": "精密仪器与光学静奢感、硬件设备/声学光学/创意软件/参数检视台",
+      "dials": { "variance": 3, "density": 3, "motion": 3 },
+      "fonts": {
+        "display": "Syne, Space Grotesk, or Geist (clean geometric precision)",
+        "body": "Inter or Geist Sans",
+        "mono": "Geist Mono or JetBrains Mono (heavy tabular numeric alignment, muted units)"
+      },
+      "typeScale": {
+        "display": "clamp(2.25rem, 4.4vw, 4rem)",
+        "h2": "clamp(1.5rem, 2.4vw, 2.125rem)",
+        "body": "1rem",
+        "meta": "0.75rem"
+      },
+      "paletteDirection": {
+        "canvas": "Deep matte graphite/obsidian (never flat #000000) paired with crisp architectural spec planes",
+        "surface": "Slightly lighter graphite plane + ultra-subtle 1px rim highlight",
+        "ink": "Soft chalk white primary (avoid harsh #ffffff glare) + balanced silver muted",
+        "accent": "Single calibrated instrument hue with zero neon blur clouds"
+      },
+      "radiusScale": "Instrument: 4 / 6 / 10px",
+      "materialLanguage": {
+        "finish": "Anodized matte graphite instrument surface + calibrated macro reflections",
+        "edge": "Precision 1px rim highlight & calibrated tick rules",
+        "elevation": "Tight +4% luminance step on interactive panels; zero muddy diffuse glow",
+        "tactile": "Precision tolerance lock (flip-roll trigger & detented radial steps)"
+      },
+      "antiDefault": "Never mix puffy marketing pills, cute cartoons, or glowing blur clouds with precision optical framing."
+    },
+    {
+      "id": "tactile-cardstock-craft",
+      "surfaces": ["persuade", "experience", "read", "utility"],
+      "mood": "温润手作纸感、轻盈触觉反馈、工具目录/资源合集/创意订阅站",
+      "dials": { "variance": 4, "density": 3, "motion": 2 },
+      "fonts": {
+        "display": "Fraunces, Instrument Serif, or Space Grotesk (characterful but disciplined)",
+        "body": "Inter or DM Sans (clean scannability inside Bento cells)",
+        "mono": "JetBrains Mono (directory counts, tags, issue indices)"
+      },
+      "typeScale": {
+        "display": "clamp(2.25rem, 4.6vw, 4.25rem)",
+        "h2": "clamp(1.5rem, 2.6vw, 2.25rem)",
+        "body": "1rem",
+        "meta": "0.75rem–0.8125rem"
+      },
+      "paletteDirection": {
+        "canvas": "Warm cardstock off-white (L >= 95.5%, < 2% warm grain tint)",
+        "surface": "Single-layer 1px dashed hairline Bento framing; at most 1/3 cells carry soft muted tonal washes",
+        "ink": "Warm dark graphite-brown ink with clear hierarchy across directory entries",
+        "accent": "1 primary action accent + restrained tonal washes strictly inside highlighted Bento cells"
+      },
+      "radiusScale": "Tactile: 10 / 14 / 18px",
+      "materialLanguage": {
+        "finish": "Warm tactile cardstock paper with restrained tonal washes on <= 1/3 cells",
+        "edge": "Single-layer 1px dashed hairline framing on Bento grid; solid hairlines inside controls",
+        "elevation": "Crisp tight offset press shadow strictly on clickable Bento cards",
+        "tactile": "Physical press settle (1–2deg micro-tilt strictly on interactive items; static display stays still)"
+      },
+      "antiDefault": "Do not color every single Bento cell in saturated rainbow tones or apply dashed borders to nested inner controls."
+    },
+    {
+      "id": "airy-linen-spatial",
+      "surfaces": ["persuade", "experience"],
+      "mood": "松弛空气感、光影画廊漫游、空间体验/文旅住宿/展馆/线下服务",
+      "dials": { "variance": 5, "density": 1, "motion": 3 },
+      "fonts": {
+        "display": "Cormorant Garamond, Newsreader, or Instrument Serif (airy light-medium weight)",
+        "body": "Inter or Source Sans 3 (generous leading 1.7)",
+        "mono": "IBM Plex Mono (subtle coordinate/rate indices only)"
+      },
+      "typeScale": {
+        "display": "clamp(2.75rem, 5.2vw, 5rem)",
+        "h2": "clamp(1.75rem, 3vw, 2.625rem)",
+        "body": "1.0625rem (17px)",
+        "meta": "0.75rem–0.8125rem"
+      },
+      "paletteDirection": {
+        "canvas": "Airy warm linen paper (L >= 96%) with a single deep calm gallery contrast stage",
+        "surface": "Minimal borders; let natural-light photography margins and vertical whitespace create depth",
+        "ink": "Deep warm charcoal / botanical-black ink harmonized with natural photography tones",
+        "accent": "1 muted organic accent (pine, clay, or deep stone)"
+      },
+      "radiusScale": "Soft-organic: 8 / 12 / 16px",
+      "materialLanguage": {
+        "finish": "Airy warm linen canvas with natural daylight photography warmth",
+        "edge": "Minimal hairline boundaries; whitespace and image framing define structure",
+        "elevation": "Single deep calm gallery band for atmospheric contrast + frosted sticky summary only where needed",
+        "tactile": "Unhurried breathy pacing; scroll-scrubbed opacity and zero sticky clutter on mobile"
+      },
+      "antiDefault": "Never drop high-saturation HDR stock photos onto a quiet linen canvas or crowd sticky split columns with tables."
+    },
+    {
+      "id": "calm-operational-workbench",
+      "surfaces": ["operate", "utility"],
+      "mood": "高效、稳定、长时间使用不疲劳、SaaS 后台/运营控制台/CRM/审批流",
+      "dials": { "variance": 1, "density": 4, "motion": 2 },
+      "fonts": {
+        "display": "Inter or Plus Jakarta Sans (semibold, crisp hierarchy without theatrical display)",
+        "body": "Inter (14px table cells ok, 16px form inputs mandatory for iOS)",
+        "mono": "JetBrains Mono (subtle IDs/shortcuts only; prefer display/sans tabular-nums for KPIs)"
+      },
+      "typeScale": {
+        "display": "clamp(1.375rem, 1.8vw, 1.75rem)",
+        "h2": "1.125rem",
+        "body": "0.875rem–1rem (inputs ALWAYS >= 16px)",
+        "meta": "0.75rem"
+      },
+      "paletteDirection": {
+        "canvas": "High-luminance cool/warm tinted neutral gray (L >= 97.5% light / L ~6-8% dark)",
+        "surface": "Flat elevated surface + 1px structural divider (avoid heavy shadows and card-in-card soup)",
+        "ink": "Theme-tinted crisp neutral ink with alpha-derived muted hierarchy",
+        "accent": "Single functional action accent; unboxed 6px dot + crisp text for routine statuses"
+      },
+      "radiusScale": "Crisp-utility: 4 / 6 / 8 / 10px",
+      "materialLanguage": {
+        "finish": "Ultra-clean glare-free neutral surface, zero decorative grain or gradients",
+        "edge": "Directional 1px hairlines (border-y / divide-y) avoiding heavy closed card soup",
+        "elevation": "Flat content planes; calibrated glass-bar/shadow reserved strictly for sticky topbar & floating overlays",
+        "tactile": "Immediate functional feedback (<= 180ms), zero theatrical hover motion on static rows"
+      },
+      "antiDefault": "Zero marketing heroes, zero looping marquees, zero decorative gradients, zero nested card-in-card soup, zero pill-soup statuses."
+    }
+  ],
+  "refinementVerbs": {
+    "/polish": "Final precision pass: optical alignment, consistent spacing scale, micro-states, tabular-nums, zero visual rough edges.",
+    "/distill": "Subtract noise: remove nested borders, duplicate copy, weak badges, and competing CTAs until only the primary focus remains.",
+    "/bolder": "Break timid sameness: widen display/body scale contrast, commit to an asymmetric split or stronger surface step, add 1 signature anchor.",
+    "/quieter": "Tone down visual loudness: strip extra accents/shadows/loops, restore hairline neutrality and breathing room.",
+    "/typeset": "Upgrade typography voice: sharpen role pairing, clamp() fluid scale, 45-70ch measure, balanced wrapping, CJK spacing & tabular-nums.",
+    "/harden": "Cover real-world edges: empty/loading/error/offline/permission states, long text/i18n overflow, 320px reflow, >=16px inputs, focus-visible.",
+    "/clarify": "Sharpen UX copy: verb+object CTAs, concrete error causes+fixes, honest empty-state actions, remove AI filler buzzwords.",
+    "/choreograph": "Replace hard cuts with Surface-matched continuity: View Transitions, exit <= enter, FLIP lists, reduced-motion static parity."
+  }
+}

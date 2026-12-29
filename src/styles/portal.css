@@ -1,0 +1,141 @@
+/*
+ * Portal 表面令牌（Persuade 门户）：编辑式、纸面感、固定品牌表达优先。
+ * - 词表：paper / card / inset / wash / inverse / ink / ink-soft / rule / brand / highlight / 状态 / 编辑体
+ * - 门户只守住唯一品牌体系色（浅色与暗色各一组），不响应 Admin 的 data-theme 切换，确保品牌调性不被工作台主题污染
+ * - 仅在 [data-surface='portal'] 作用域生效，同时把共享原语契约改绑到 Portal 令牌
+ */
+
+[data-surface='portal'] {
+  /* 契约改绑：共享原语在 Portal 下自动换成 Portal 的皮肤（品牌色、编辑体标题、更柔的圆角与阴影） */
+  --canvas: var(--portal-paper);
+  --surface: var(--portal-card);
+  --raised: var(--portal-card);
+  --field: var(--portal-card);
+  --well: var(--portal-inset);
+  --subtle: var(--portal-inset);
+  --selected: var(--portal-wash);
+  --sidebar: var(--portal-inset);
+
+  --ink: var(--portal-ink);
+  --ink-muted: var(--portal-ink-soft);
+  --on-accent: var(--portal-on-brand);
+  --on-danger: var(--portal-on-danger);
+
+  --line: var(--portal-rule);
+  --line-strong: var(--portal-rule-strong);
+  --focus: var(--portal-focus);
+
+  --accent: var(--portal-brand);
+  --accent-hover: var(--portal-brand-hover);
+  --accent-text: var(--portal-brand-ink);
+
+  --success: var(--portal-success);
+  --warning: var(--portal-warning);
+  --danger: var(--portal-danger);
+  --danger-hover: var(--portal-danger-hover);
+  --info: var(--portal-info);
+
+  --scrim: var(--portal-scrim);
+  --soft-mix: var(--portal-soft-mix);
+  --elevation-card: var(--portal-elevation-card);
+  --elevation-float: var(--portal-elevation-float);
+  --elevation-top: var(--portal-elevation-top);
+
+  --surface-display-font: var(--stack-fraunces);
+  --surface-radius-sm: 6px;
+  --surface-radius-md: 10px;
+  --surface-radius-lg: 16px;
+  --surface-radius-xl: 24px;
+
+  /* 动效契约（Persuade 性格：编辑式、分段、滚动驱动；与 Admin 的节奏分叉） */
+  --portal-motion-fast: 140ms;
+  --portal-motion-base: 220ms;
+  --portal-motion-slow: 420ms;
+  --portal-motion-reveal: 640ms;
+  --portal-motion-stagger: 70ms;
+  --portal-motion-distance: 10px;
+  --duration-fast: var(--portal-motion-fast);
+  --duration-base: var(--portal-motion-base);
+  --duration-slow: var(--portal-motion-slow);
+  --duration-reveal: var(--portal-motion-reveal);
+  --stagger: var(--portal-motion-stagger);
+  --motion-distance: var(--portal-motion-distance);
+  --ease-enter: var(--ease-editorial);
+  --ease-exit: var(--ease-out-expo);
+
+  /* Portal 唯一品牌体系 × 浅色：高明度冷纸、深靛墨、墨钴蓝品牌、赭石高亮 */
+  --portal-paper: #f7f8fa;
+  --portal-card: #fffefe;
+  --portal-inset: #edf0f4;
+  --portal-wash: #e2e7ee;
+  --portal-inverse: #131720;
+
+  --portal-ink: #161b24;
+  --portal-ink-soft: #4c5462;
+  --portal-on-brand: #f7f8fa;
+  --portal-on-inverse: #f6f7f9;
+  --portal-on-inverse-soft: #b8c0cc;
+
+  --portal-rule: #dde2e9;
+  --portal-rule-strong: #6f7785;
+  --portal-inverse-rule: #323947;
+  --portal-focus: #1d3d7a;
+
+  --portal-brand: #1d3d7a;
+  --portal-brand-hover: #162f60;
+  --portal-brand-ink: #1a376f;
+  --portal-highlight: #963a18;
+
+  --portal-success: #1b5c33;
+  --portal-warning: #7d4409;
+  --portal-danger: #a3201a;
+  --portal-danger-hover: #871813;
+  --portal-info: #1a506e;
+  --portal-on-danger: #fffefe;
+
+  --portal-scrim: rgb(22 27 36 / 0.44);
+  --portal-soft-mix: 10%;
+  --portal-elevation-card: 0 1px 2px rgb(22 27 36 / 0.05), 0 12px 32px -16px rgb(22 27 36 / 0.11);
+  --portal-elevation-float:
+    0 24px 64px -24px rgb(22 27 36 / 0.26), 0 4px 12px rgb(22 27 36 / 0.07);
+  --portal-elevation-top: none;
+}
+
+/* Portal 唯一品牌体系 × 暗色：墨黑纸、暖白字、柔雾钴蓝品牌、杏色高亮 */
+html.dark [data-surface='portal'] {
+  --portal-paper: #0d1016;
+  --portal-card: #141922;
+  --portal-inset: #1b212c;
+  --portal-wash: #232b38;
+  --portal-inverse: #eef0f4;
+
+  --portal-ink: #eaedf2;
+  --portal-ink-soft: #a5aec0;
+  --portal-on-brand: #090e1a;
+  --portal-on-inverse: #151922;
+  --portal-on-inverse-soft: #49505f;
+
+  --portal-rule: #252d3b;
+  --portal-rule-strong: #6e788a;
+  --portal-inverse-rule: #cfd5df;
+  --portal-focus: #90b2ee;
+
+  --portal-brand: #7ea4e8;
+  --portal-brand-hover: #96b6ee;
+  --portal-brand-ink: #9bb8ed;
+  --portal-highlight: #eba374;
+
+  --portal-success: #6ed08d;
+  --portal-warning: #eeb65d;
+  --portal-danger: #f78d84;
+  --portal-danger-hover: #faa8a1;
+  --portal-info: #7ec5e6;
+  --portal-on-danger: #190a09;
+
+  --portal-scrim: rgb(0 0 0 / 0.65);
+  --portal-soft-mix: 16%;
+  --portal-elevation-card: 0 1px 0 rgb(255 255 255 / 0.04), 0 16px 40px -24px rgb(0 0 0 / 0.6);
+  --portal-elevation-float:
+    0 24px 64px -16px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --portal-elevation-top: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}

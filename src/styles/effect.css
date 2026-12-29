@@ -1,0 +1,145 @@
+/* 特殊视觉效果：只放可复用的效果类，组件里不复制粘贴 */
+
+/*
+ * Portal 首屏专用的纸面光晕：品牌色与高亮色的极淡径向渐变，高度 ≤ 480px，底部渐隐到纸面。
+ * 只允许出现在 Portal 首屏（docs/reference/design-system.md §5）；Admin 工作台禁止使用。
+ */
+@utility portal-halo {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: min(480px, 64vh);
+    pointer-events: none;
+    background:
+      radial-gradient(
+        46% 66% at 22% 16%,
+        color-mix(in oklch, var(--portal-brand) 10%, transparent),
+        transparent 72%
+      ),
+      radial-gradient(
+        40% 58% at 80% 24%,
+        color-mix(in oklch, var(--portal-highlight) 9%, transparent),
+        transparent 72%
+      );
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+    mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  }
+}
+
+/* Admin 粘性顶栏的毛玻璃底：颜色取 Admin 画布，滚动内容从下方透出 */
+@utility glass-bar {
+  background-color: var(--admin-canvas);
+  background-color: color-mix(in oklch, var(--admin-canvas) 84%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  backdrop-filter: blur(12px) saturate(1.15);
+}
+
+/* Portal 粘性顶栏的纸面磨砂底：取 Portal 纸面色，让长文与深色收尾带在滚动时温和透出 */
+@utility portal-glass-bar {
+  background-color: var(--portal-paper);
+  background-color: color-mix(in oklch, var(--portal-paper) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.12);
+  backdrop-filter: blur(14px) saturate(1.12);
+}
+
+/* 主按钮顶边微光与微沉影：用语义令牌合成，不写死色值，按压时收平产生实体反馈 */
+@utility tactile-primary {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--on-accent) 18%, transparent),
+    0 1px 2px color-mix(in oklch, var(--ink) 18%, transparent);
+
+  &:active:not(:disabled) {
+    box-shadow: inset 0 1px 2px color-mix(in oklch, var(--ink) 20%, transparent);
+  }
+}
+
+/* 描边按钮的微弱托影：保留发丝边界同时摆脱纸片感 */
+@utility tactile-outline {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--surface) 60%, transparent),
+    0 1px 2px color-mix(in oklch, var(--ink) 6%, transparent);
+
+  &:active:not(:disabled) {
+    box-shadow: none;
+  }
+}
+
+/* 通用轻按压阻尼：供分段选项、步骤节点、可点击命令条统一使用 */
+@utility tactile-press {
+  &:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+}
+
+/*
+ * Portal 第三色调（--portal-highlight 赤陶 / 暗色暖杏）编辑式文字点缀体系：
+ * - 划词高亮（::selection）：让用户在门户拖选任意文字时触发温润的赤陶纸面底色
+ * - 荧光笔选择高亮（editorial-mark）：克制的下沉式斜笔迹底纹，多行折行不断裂
+ * - 钢笔波浪线描边动画（editorial-wave-draw）：首屏主标题完成后自左向右绘出，减弱动效下直接终态可见
+ * - 精细着重下划线（editorial-rule-accent）：用于内页关键单字收口
+ */
+[data-surface='portal'] ::selection {
+  background-color: color-mix(in oklch, var(--portal-highlight) 20%, var(--portal-paper));
+  color: var(--portal-ink);
+}
+
+html.dark [data-surface='portal'] ::selection {
+  background-color: color-mix(in oklch, var(--portal-highlight) 30%, var(--portal-paper));
+  color: var(--portal-ink);
+}
+
+@utility editorial-mark {
+  background-color: transparent;
+  color: inherit;
+  padding-inline: 0.1em;
+  margin-inline: -0.1em;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  background-image: linear-gradient(
+    180deg,
+    transparent 56%,
+    color-mix(in oklch, var(--portal-highlight) 18%, transparent) 56%,
+    color-mix(in oklch, var(--portal-highlight) 18%, transparent) 95%,
+    transparent 95%
+  );
+}
+
+html.dark .editorial-mark {
+  background-image: linear-gradient(
+    180deg,
+    transparent 56%,
+    color-mix(in oklch, var(--portal-highlight) 28%, transparent) 56%,
+    color-mix(in oklch, var(--portal-highlight) 28%, transparent) 95%,
+    transparent 95%
+  );
+}
+
+@utility editorial-wave-draw {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 0;
+  animation: editorial-stroke-draw 680ms var(--ease-editorial) 420ms backwards;
+}
+
+@keyframes editorial-stroke-draw {
+  from {
+    stroke-dashoffset: 260;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@utility editorial-rule-accent {
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklch, var(--portal-highlight) 82%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  text-decoration-skip-ink: auto;
+}
+
