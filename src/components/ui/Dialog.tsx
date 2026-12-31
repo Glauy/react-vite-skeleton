@@ -1,109 +1,71 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useId, useRef, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
+import { useModalOverlay } from '@/hooks/useModalOverlay'
 import { useMotion } from '@/hooks/useMotion'
 import { usePresence } from '@/hooks/usePresence'
 import { cn } from '@/lib/cn'
 import { Button } from './Button'
+import {
+  handleBackdropMouseDown,
+  overlayBodyClass,
+  overlayCloseButtonClass,
+  overlayCloseKeyClass,
+  overlayDescriptionClass,
+  overlayFooterClass,
+  overlayHeaderClass,
+  overlayPanelClass,
+  overlayTitleClass,
+} from './overlayShared'
 
-export type DialogSize = 'sm' | 'md' | 'lg'
+export type DialogSize = 'sm' | 'md' | 'lg' | 'xl'
 
 export interface DialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   title: ReactNode
   description?: ReactNode
-  /** 标题左侧的中性色图标块（16px 图标） */
-  icon?: ReactNode
   children?: ReactNode
   /** 底部操作区，默认右对齐；左侧放说明时给子元素加 mr-auto */
   footer?: ReactNode
+  /** sm 448 / md 512 / lg 672 / xl 768（px 上限） */
   size?: DialogSize
   closeOnBackdrop?: boolean
   closeOnEscape?: boolean
   showClose?: boolean
+  /** 关闭后显式归还焦点的元素；默认归还打开前聚焦的元素 */
+  returnFocusRef?: RefObject<HTMLElement | null>
   /** 作用在对话框面板上，可覆盖宽度或高度上限 */
   className?: string
   bodyClassName?: string
 }
 
 const SIZES: Record<DialogSize, string> = {
-  sm: 'max-w-sm',
+  sm: 'max-w-md',
   md: 'max-w-lg',
   lg: 'max-w-2xl',
-}
-
-const FOCUSABLE_SELECTOR = [
-  'a[href]',
-  'area[href]',
-  'button:not([disabled])',
-  'input:not([disabled]):not([type="hidden"])',
-  'select:not([disabled])',
-  'textarea:not([disabled])',
-  'iframe',
-  'summary',
-  'audio[controls]',
-  'video[controls]',
-  '[contenteditable]:not([contenteditable="false"])',
-  '[tabindex]:not([tabindex="-1"])',
-].join(',')
-
-function getFocusable(container: HTMLElement) {
-  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
-    (element) =>
-      element.getClientRects().length > 0 &&
-      window.getComputedStyle(element).visibility !== 'hidden' &&
-      !element.closest('[inert]'),
-  )
-}
-
-/* 多个 Dialog 同时挂载时只有最顶层的响应 Esc / Tab；滚动锁按层数计数，关闭最后一层才恢复 */
-const dialogStack: symbol[] = []
-let scrollLockDepth = 0
-let savedBodyOverflow = ''
-let savedBodyPaddingRight = ''
-
-function lockBodyScroll() {
-  if (scrollLockDepth === 0) {
-    const body = document.body
-    savedBodyOverflow = body.style.overflow
-    savedBodyPaddingRight = body.style.paddingRight
-    // 隐藏滚动条会让页面横向抖动，按缺口补 padding-right
-    const scrollbarGap = window.innerWidth - document.documentElement.clientWidth
-    if (scrollbarGap > 0) {
-      const currentPadding = Number.parseFloat(window.getComputedStyle(body).paddingRight) || 0
-      body.style.paddingRight = `${currentPadding + scrollbarGap}px`
-    }
-    body.style.overflow = 'hidden'
-  }
-  scrollLockDepth += 1
-}
-
-function unlockBodyScroll() {
-  scrollLockDepth = Math.max(0, scrollLockDepth - 1)
-  if (scrollLockDepth === 0) {
-    const body = document.body
-    body.style.overflow = savedBodyOverflow
-    body.style.paddingRight = savedBodyPaddingRight
-  }
+  xl: 'max-w-3xl',
 }
 
 /**
  * 模态对话框：受控 open；portal 到 body，负责焦点圈定与归还、背景滚动锁、Esc / 遮罩关闭。
+ * 外观是扁平化的同平面头部（无分隔线、无图标块）：标题 + 可选说明 + 右上 ghost 关闭键，
+ * 主体独立滚动，底部操作区以 1px 发丝线与主体分隔。
  * 初始焦点优先保留子元素的 React autoFocus，其次 [data-autofocus]，再退到第一个可聚焦元素或面板本身。
+ * 更重的分区设置窗口用 SectionedDialog、侧边表单用 Sheet、命令面板用 CommandPalette，共用同一套模态内核。
  */
 export function Dialog({
   open,
   onOpenChange,
   title,
   description,
-  icon,
   children,
   footer,
   size = 'md',
   closeOnBackdrop = true,
   closeOnEscape = true,
   showClose = true,
+  returnFocusRef,
   className,
   bodyClassName,
 }: DialogProps) {
@@ -116,90 +78,13 @@ export function Dialog({
   const mounted = usePresence(open, panelRef, reduced)
   const state = open ? 'open' : 'closed'
 
-  // 在提交前记录打开前的焦点：React autoFocus 会在 commit 阶段先于 effect 抢走焦点
-  const wasOpenRef = useRef(false)
-  const restoreFocusRef = useRef<HTMLElement | null>(null)
-  if (open !== wasOpenRef.current) {
-    if (open && typeof document !== 'undefined') {
-      const active = document.activeElement
-      restoreFocusRef.current = active instanceof HTMLElement ? active : null
-    }
-    wasOpenRef.current = open
-  }
-
-  // 回调走 ref，避免父组件每次渲染换内联函数时重新执行锁滚动 / 抢焦点
-  const latestRef = useRef({ onOpenChange, closeOnEscape })
-  useEffect(() => {
-    latestRef.current = { onOpenChange, closeOnEscape }
+  useModalOverlay({
+    open,
+    panelRef,
+    onDismiss: () => onOpenChange(false),
+    closeOnEscape,
+    returnFocusRef,
   })
-
-  useEffect(() => {
-    if (!open) return
-    const panel = panelRef.current
-    if (!panel) return
-
-    const stackId = Symbol('dialog')
-    dialogStack.push(stackId)
-    lockBodyScroll()
-    const restoreTarget = restoreFocusRef.current
-
-    const activeOnOpen = document.activeElement
-    if (!(activeOnOpen instanceof HTMLElement && panel.contains(activeOnOpen) && activeOnOpen !== panel)) {
-      const preferred = panel.querySelector<HTMLElement>('[data-autofocus]')
-      if (preferred) preferred.focus()
-      const afterPreferred = document.activeElement
-      if (
-        !(afterPreferred instanceof HTMLElement && panel.contains(afterPreferred) && afterPreferred !== panel)
-      ) {
-        const first = getFocusable(panel)[0]
-        if (first) first.focus()
-        else panel.focus()
-      }
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (dialogStack[dialogStack.length - 1] !== stackId) return
-
-      if (event.key === 'Escape') {
-        if (!latestRef.current.closeOnEscape) return
-        event.preventDefault()
-        event.stopPropagation()
-        latestRef.current.onOpenChange(false)
-        return
-      }
-
-      if (event.key !== 'Tab') return
-      const focusables = getFocusable(panel)
-      if (focusables.length === 0) {
-        event.preventDefault()
-        panel.focus()
-        return
-      }
-      const first = focusables[0]
-      const last = focusables[focusables.length - 1]
-      const active = document.activeElement
-      const isInside = active instanceof Node && panel.contains(active)
-
-      if (event.shiftKey) {
-        if (!isInside || active === first || active === panel) {
-          event.preventDefault()
-          last.focus()
-        }
-      } else if (!isInside || active === last) {
-        event.preventDefault()
-        first.focus()
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown)
-      const stackIndex = dialogStack.lastIndexOf(stackId)
-      if (stackIndex !== -1) dialogStack.splice(stackIndex, 1)
-      unlockBodyScroll()
-      if (restoreTarget?.isConnected) restoreTarget.focus()
-    }
-  }, [open])
 
   if (!mounted || typeof document === 'undefined') return null
 
@@ -210,10 +95,7 @@ export function Dialog({
       className="overlay-backdrop fixed inset-0 z-50 flex items-center justify-center bg-scrim p-4 backdrop-blur-sm"
       onMouseDown={(event) => {
         if (!open) return
-        if (event.button !== 0 || event.target !== event.currentTarget) return
-        // 阻止按下遮罩时浏览器把焦点移到 body：关闭后的焦点归还才能回到原触发元素，锁定遮罩时焦点也不外泄
-        event.preventDefault()
-        if (closeOnBackdrop) onOpenChange(false)
+        handleBackdropMouseDown(event, closeOnBackdrop, () => onOpenChange(false))
       }}
     >
       <div
@@ -225,29 +107,19 @@ export function Dialog({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cn(
-          'overlay-panel flex max-h-[min(86dvh,52rem)] w-full flex-col overflow-hidden rounded-xl border border-line bg-raised text-ink shadow-float outline-none',
+          'overlay-panel max-h-[min(86dvh,52rem)] w-full outline-none',
+          overlayPanelClass,
           SIZES[size],
           className,
         )}
       >
-        <header className="flex shrink-0 items-start gap-3 border-b border-line px-5 py-4">
-          {icon ? (
-            <span
-              aria-hidden
-              className="grid size-9 shrink-0 place-items-center rounded-lg border border-line bg-well text-ink-muted [&_svg]:size-4"
-            >
-              {icon}
-            </span>
-          ) : null}
+        <header className={overlayHeaderClass}>
           <div className="min-w-0 flex-1">
-            <h2
-              id={titleId}
-              className="font-display text-base leading-6 font-semibold tracking-tight text-ink"
-            >
+            <h2 id={titleId} className={overlayTitleClass}>
               {title}
             </h2>
             {description ? (
-              <p id={descriptionId} className="mt-0.5 text-sm leading-5 text-ink-muted">
+              <p id={descriptionId} className={overlayDescriptionClass}>
                 {description}
               </p>
             ) : null}
@@ -257,27 +129,24 @@ export function Dialog({
               variant="ghost"
               size="icon"
               aria-label="关闭对话框"
-              className="-mt-1 -mr-1.5 text-ink-muted hover:bg-selected hover:text-ink"
+              className={overlayCloseButtonClass}
               onClick={() => onOpenChange(false)}
             >
-              <X aria-hidden className="size-4" />
+              <X aria-hidden className="size-3.5" />
+              {closeOnEscape ? (
+                <kbd aria-hidden className={overlayCloseKeyClass}>
+                  Esc
+                </kbd>
+              ) : null}
             </Button>
           ) : null}
         </header>
 
         {children !== undefined && children !== null ? (
-          <div
-            className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5', bodyClassName)}
-          >
-            {children}
-          </div>
+          <div className={cn(overlayBodyClass, bodyClassName)}>{children}</div>
         ) : null}
 
-        {footer ? (
-          <footer className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-line px-5 py-3.5">
-            {footer}
-          </footer>
-        ) : null}
+        {footer ? <footer className={overlayFooterClass}>{footer}</footer> : null}
       </div>
     </div>,
     document.body,

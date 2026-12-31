@@ -1,4 +1,4 @@
-export type ThemeId = 'studio-slate' | 'warm-editorial' | 'nordic-emerald'
+export type ThemeId = 'sandstone' | 'ivory' | 'nordic-mist'
 
 /** 明暗是独立于主题的维度；system 跟随系统偏好 */
 export type ThemeMode = 'light' | 'dark' | 'system'

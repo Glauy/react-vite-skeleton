@@ -5,60 +5,65 @@
  * 路由 / 主题 / 视图切换用 View Transitions（见 lib/motion.ts 与下方 ::view-transition-*）；
  * 浮层与提示条用 data-state + @starting-style 做可中断的进出场；减弱动效下内容落到终态可见。
  */
-@theme {
-  /* Portal 编辑式揭示：更长的时长与更柔的缓动，Admin 不使用 */
-  --animate-reveal: reveal-up var(--duration-reveal) var(--ease-editorial) both;
-  --animate-reveal-clip: reveal-clip var(--duration-reveal) var(--ease-editorial) both;
+/*
+ * 动效令牌必须用 @theme inline：普通 @theme 会把 var(--duration-*) / var(--ease-*) 在 :root 提前求值成
+ * Admin 的值，导致 Portal 改绑的时长与缓动失效；inline 会把整条 animation 内嵌进工具类，按元素所在表面解析。
+ */
+@theme inline {
+  /* Portal 编辑式揭示：走契约 reveal 时长与入场缓动（Portal 即 640ms / ease-editorial），Admin 不使用 */
+  --animate-reveal: reveal-up var(--duration-reveal) var(--ease-enter) both;
+  --animate-reveal-clip: reveal-clip var(--duration-reveal) var(--ease-enter) both;
   /* 面板切换连续性：Tab / 节点 / 样张切换时轻盈淡入并微幅落位，避免生硬闪烁 */
   --animate-panel-enter: panel-enter var(--duration-base) var(--ease-enter) both;
   /* 小型勾选 / 复制确认图标的克制弹性反馈（唯一启用 --ease-spring 的微观手感） */
-  --animate-check-pop: check-pop 200ms var(--ease-spring) both;
+  --animate-check-pop: check-pop var(--duration-base) var(--ease-spring) both;
+}
 
-  @keyframes reveal-up {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+/* keyframes 放在 @theme 之外固定输出：距离引用契约 --motion-distance，随所在表面取值 */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-distance));
   }
-
-  /* 编辑式标题揭示：clip-path 从下往上揭开，同时轻微上移 */
-  @keyframes reveal-clip {
-    from {
-      opacity: 0;
-      transform: translateY(0.35em);
-      clip-path: inset(0 0 100% 0);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-      clip-path: inset(0 0 0 0);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
+}
 
-  @keyframes panel-enter {
-    from {
-      opacity: 0;
-      transform: translateY(calc(var(--motion-distance) * 0.65));
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+/* 编辑式标题揭示：clip-path 从下往上揭开，同时轻微上移 */
+@keyframes reveal-clip {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    clip-path: inset(0 0 100% 0);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
 
-  @keyframes check-pop {
-    from {
-      opacity: 0;
-      transform: scale(0.68);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--motion-distance) * 0.65));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes check-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.68);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -186,6 +191,58 @@
   &[data-state='closed'] {
     opacity: 0;
     transform: translateY(var(--motion-distance)) scale(0.98);
+  }
+}
+
+/* 侧边 / 底部抽屉（Sheet）：桌面自右侧滑入，窄屏改为自底部升起；退场同向收回 */
+@utility sheet-panel {
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    opacity var(--duration-base) var(--ease-exit),
+    transform var(--duration-base) var(--ease-exit);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  &[data-state='closed'] {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  @media (width < 40rem) {
+    transform: translateY(0);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+
+    &[data-state='closed'] {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+  }
+}
+
+/* 命令面板（CommandPalette）：自上方轻落并淡入，比普通对话框更短促、更贴键盘节奏 */
+@utility palette-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity var(--duration-base) var(--ease-exit),
+    transform var(--duration-base) var(--ease-exit);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(calc(var(--motion-distance) * -1.5)) scale(0.985);
+  }
+
+  &[data-state='closed'] {
+    opacity: 0;
+    transform: translateY(calc(var(--motion-distance) * -1.5)) scale(0.985);
   }
 }
 

@@ -17,7 +17,7 @@ export interface ButtonProps extends ComponentProps<'button'>, ButtonStyleOption
 }
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'tactile-primary bg-accent text-on-accent hover:bg-accent-hover',
+  primary: 'tactile-primary bg-primary text-on-primary hover:bg-primary-hover',
   secondary: 'bg-subtle text-ink hover:bg-selected',
   outline: 'tactile-outline border-line-strong bg-field text-ink hover:bg-selected',
   ghost: 'text-ink hover:bg-selected',

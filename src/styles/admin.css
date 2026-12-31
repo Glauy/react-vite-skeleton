@@ -1,12 +1,29 @@
 /*
  * Admin 表面令牌（Operate 工作台）：冷静、紧凑、信息优先。
- * - 词表：canvas / surface / raised / field / well / subtle / selected / sidebar / ink / line / accent / 状态 / 图表
- * - 与 Portal 的 paper / card / inset / brand / highlight / 编辑体标题是两套独立词表与取值
- * - 定义在 :root，同时作为「未声明 data-surface」时的默认表面；Portal 在 [data-surface='portal'] 覆盖契约
+ *
+ * 分层：
+ *   1 契约绑定      共享角色 --canvas / --primary … 同名绑定到 --admin-*
+ *   2 动效契约      --admin-motion-* → --duration-* / --stagger / --motion-distance / --ease-*
+ *   3 色值          3 套主题 × 浅/暗，每块按六家族分组（位置 / 文字 / 边线 / 主色 / 状态 / 工具与结构）
+ *   4 工具类注册    @theme inline 注册 admin-* 工具类与阴影
+ *
+ * 词表：与 Portal 共用同一套角色名（canvas / surface / well / ink / line / primary …），只换取值。
+ * 本表面独有的扩展角色只有 sidebar（工作台侧栏底），不进入共享契约。
+ * 定义在 :root，同时作为「未声明 data-surface」时的默认表面；Portal 在 [data-surface='portal'] 覆盖同名契约。
+ *
+ * 三套工作台主题 = 三种纸面温度 × 三种主色（主题辨识由主色承担，中性面只留低彩温度）：
+ *   sandstone    暖纸（h77，well C 0.011）+ 靛蓝主色 h264
+ *   ivory        象牙中性纸（h95，well C 0.005）+ 朱红主色 h47
+ *   nordic-mist  冷纸（h253，well C 0.010）+ 翡翠主色 h156（success 草绿 h123，与主色 33°）
+ * 材质只落在 canvas / sidebar / subtle / well / field / line，且彩度压在 C ≤ 0.012（well ≤ 0.015），
+ * 大面积表面读作中性纸白而不是彩色面板；surface 与 raised 保持近白 / 纯白。
+ * 明度骨架六组共用：浅色 canvas 98.6–98.8 → surface 99.5–99.6 → raised 纯白 → field 97.9–98.2 → sidebar 97.1–97.4 → subtle 95.4–95.5 → well 92.7–94.0；
+ * 暗色 well 10.9–12.9 → sidebar 11.9–13.3 → canvas 14.3–15.5 → surface 17.6–18.9 → field → raised 21.8–22.6 → subtle 25.2–25.9（悬停档）。
  */
 
+/* ---------- 第 1 层 · 契约绑定（同名绑定，不做同义词翻译） ---------- */
 :root {
-  /* 契约绑定：共享原语（components/ui、components/common）消费的角色，在 Admin 表面映射到 Admin 令牌 */
+  /* Neutral · 位置 */
   --canvas: var(--admin-canvas);
   --surface: var(--admin-surface);
   --raised: var(--admin-raised);
@@ -14,46 +31,46 @@
   --well: var(--admin-well);
   --subtle: var(--admin-subtle);
   --selected: var(--admin-selected);
-  --sidebar: var(--admin-sidebar);
 
+  /* Neutral · 文字与边线 */
   --ink: var(--admin-ink);
   --ink-muted: var(--admin-ink-muted);
-  --on-accent: var(--admin-on-accent);
-  --on-danger: var(--admin-on-danger);
-
+  --ink-subtle: var(--admin-ink-subtle);
   --line: var(--admin-line);
   --line-strong: var(--admin-line-strong);
-  --focus: var(--admin-focus);
 
-  --accent: var(--admin-accent);
-  --accent-hover: var(--admin-accent-hover);
-  --accent-text: var(--admin-accent-text);
+  /* Primary */
+  --primary: var(--admin-primary);
+  --primary-hover: var(--admin-primary-hover);
+  --primary-text: var(--admin-primary-text);
+  --on-primary: var(--admin-on-primary);
 
+  /* Status */
   --success: var(--admin-success);
   --warning: var(--admin-warning);
   --danger: var(--admin-danger);
   --danger-hover: var(--admin-danger-hover);
+  --on-danger: var(--admin-on-danger);
   --info: var(--admin-info);
 
-  --chart-1: var(--admin-chart-1);
-  --chart-2: var(--admin-chart-2);
-  --chart-3: var(--admin-chart-3);
-  --chart-4: var(--admin-chart-4);
-  --chart-5: var(--admin-chart-5);
-
+  /* 工具与结构 */
+  --focus: var(--admin-focus);
   --scrim: var(--admin-scrim);
   --soft-mix: var(--admin-soft-mix);
   --elevation-card: var(--admin-elevation-card);
   --elevation-float: var(--admin-elevation-float);
   --elevation-top: var(--admin-elevation-top);
 
+  /* 结构参数 */
   --surface-display-font: var(--stack-grotesk);
   --surface-radius-sm: 4px;
   --surface-radius-md: 6px;
   --surface-radius-lg: 8px;
   --surface-radius-xl: 10px;
+}
 
-  /* 动效契约（Operate 性格：快、准、有方向；exit 与 enter 同曲线但更短） */
+/* ---------- 第 2 层 · 动效契约（Operate 性格：快、准、有方向；enter 与 exit 同曲线） ---------- */
+:root {
   --admin-motion-fast: 120ms;
   --admin-motion-base: 180ms;
   --admin-motion-slow: 240ms;
@@ -70,260 +87,323 @@
   --ease-exit: var(--ease-out-expo);
 }
 
-/* studio-slate（晨曦石板）· 建筑冷白画布 + 炭黑墨色 + 单色极简强调 */
+/* ---------- 第 3 层 · 色值（3 套主题 × 浅/暗） ---------- */
+
+/* sandstone（砂岩暖纸）· 暖砂岩低彩纸面 + 暖炭墨 + 靛蓝主色 */
 :root,
-html[data-theme='studio-slate'] {
-  --admin-canvas: #fafbfc;
-  --admin-surface: #ffffff;
+html[data-theme='sandstone'] {
+  /* 位置 */
+  --admin-canvas: #fdfaf6;
+  --admin-surface: #fefdfc;
   --admin-raised: #ffffff;
-  --admin-field: #ffffff;
-  --admin-well: #f1f4f8;
-  --admin-subtle: #f3f5f8;
-  --admin-selected: #e7ecf2;
-  --admin-sidebar: #f4f6f9;
+  --admin-field: #faf8f4;
+  --admin-well: #ebe6df;
+  --admin-subtle: #f3efea;
+  --admin-selected: #dce3f2;
+  --admin-sidebar: #f9f5f0;
 
-  --admin-ink: #0d1117;
-  --admin-ink-muted: #4d5664;
+  /* 文字与边线 */
+  --admin-ink: #18130d;
+  --admin-ink-muted: #4d453c;
+  --admin-ink-subtle: #665e55;
+  --admin-line: #d6d1cb;
+  --admin-line-strong: #7b736a;
 
-  --admin-line: #e5e9ef;
-  --admin-line-strong: #707884;
-  --admin-focus: #0d1117;
+  /* 主色 */
+  --admin-primary: #1d3b82;
+  --admin-primary-hover: #132d6c;
+  --admin-primary-text: #17357e;
+  --admin-on-primary: #fafbfe;
 
-  --admin-accent: #0d1117;
-  --admin-accent-hover: #232a36;
-  --admin-accent-text: #0d1117;
-  --admin-on-accent: #fafbfc;
+  /* 状态 */
+  --admin-success: #255d34;
+  --admin-warning: #785000;
+  --admin-danger: #a12623;
+  --admin-danger-hover: #8a1616;
+  --admin-on-danger: #fefafa;
+  --admin-info: #045b5f;
 
-  --admin-success: #1e5e38;
-  --admin-warning: #8a4b12;
-  --admin-danger: #a6261f;
-  --admin-danger-hover: #8a1d17;
-  --admin-on-danger: #fafbfc;
-  --admin-info: #1d4e73;
-
-  --admin-chart-1: #0d1117;
-  --admin-chart-2: #1d4e73;
-  --admin-chart-3: #8a4b12;
-  --admin-chart-4: #1e5e38;
-  --admin-chart-5: #5e5a75;
-
-  --admin-scrim: rgb(13 17 23 / 0.42);
-  --admin-soft-mix: 8%;
-  --admin-elevation-card: 0 1px 2px rgb(13 17 23 / 0.04);
-  --admin-elevation-float: 0 12px 32px -8px rgb(13 17 23 / 0.14), 0 2px 6px rgb(13 17 23 / 0.05);
+  /* 工具与结构 */
+  --admin-focus: #1d3b82;
+  --admin-scrim: rgb(20 13 3 / 0.42);
+  --admin-soft-mix: 9%;
+  --admin-elevation-card: 0 1px 2px rgb(20 13 3 / 0.05), 0 4px 10px -6px rgb(20 13 3 / 0.08), 0 14px 30px -18px rgb(20 13 3 / 0.12);
+  --admin-elevation-float: 0 12px 32px -8px rgb(20 13 3 / 0.16), 0 2px 6px rgb(20 13 3 / 0.06);
   --admin-elevation-top: none;
 }
 
 :root.dark,
-html.dark[data-theme='studio-slate'] {
-  --admin-canvas: #080a0e;
-  --admin-surface: #0f1319;
-  --admin-raised: #161c25;
-  --admin-field: #12171f;
-  --admin-well: #0c1015;
-  --admin-subtle: #151b23;
-  --admin-selected: #1d2530;
-  --admin-sidebar: #0b0e13;
+html.dark[data-theme='sandstone'] {
+  /* 位置 */
+  --admin-canvas: #0d0905;
+  --admin-surface: #14100b;
+  --admin-raised: #1e1914;
+  --admin-field: #191510;
+  --admin-well: #060402;
+  --admin-subtle: #26211d;
+  --admin-selected: #1c2942;
+  --admin-sidebar: #080503;
 
-  --admin-ink: #eef2f6;
-  --admin-ink-muted: #95a0b0;
+  /* 文字与边线 */
+  --admin-ink: #f6efe8;
+  --admin-ink-muted: #c4bab2;
+  --admin-ink-subtle: #9f958c;
+  --admin-line: #36312c;
+  --admin-line-strong: #90867b;
 
-  --admin-line: #1e2530;
-  --admin-line-strong: #667182;
-  --admin-focus: #e6edf5;
+  /* 主色 */
+  --admin-primary: #80a3ed;
+  --admin-primary-hover: #98b9fa;
+  --admin-primary-text: #95b7fb;
+  --admin-on-primary: #06080e;
 
-  --admin-accent: #eef2f6;
-  --admin-accent-hover: #d5dde7;
-  --admin-accent-text: #eef2f6;
-  --admin-on-accent: #080a0e;
+  /* 状态 */
+  --admin-success: #6cc180;
+  --admin-warning: #e8b45e;
+  --admin-danger: #ef7f74;
+  --admin-danger-hover: #fa9185;
+  --admin-on-danger: #0d0606;
+  --admin-info: #5dbcc1;
 
-  --admin-success: #5cc485;
-  --admin-warning: #e4ad55;
-  --admin-danger: #f07e75;
-  --admin-danger-hover: #f59e97;
-  --admin-on-danger: #080a0e;
-  --admin-info: #6ea9d6;
-
-  --admin-chart-1: #eef2f6;
-  --admin-chart-2: #6ea9d6;
-  --admin-chart-3: #e4ad55;
-  --admin-chart-4: #5cc485;
-  --admin-chart-5: #a89bd1;
-
-  --admin-scrim: rgb(0 0 0 / 0.62);
-  --admin-soft-mix: 13%;
-  --admin-elevation-card: none;
-  --admin-elevation-float: 0 16px 40px -8px rgb(0 0 0 / 0.62), 0 0 0 1px rgb(255 255 255 / 0.06);
-  --admin-elevation-top: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  /* 工具与结构 */
+  --admin-focus: #80a3ed;
+  --admin-scrim: rgb(0 0 0 / 0.64);
+  --admin-soft-mix: 15%;
+  --admin-elevation-card: 0 1px 0 rgb(255 255 255 / 0.05), 0 12px 28px -18px rgb(0 0 0 / 0.6);
+  --admin-elevation-float: 0 16px 40px -8px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(255 255 255 / 0.07);
+  --admin-elevation-top: inset 0 1px 0 rgb(255 255 255 / 0.05);
 }
 
-/* warm-editorial（暖绒典藏）· 象牙画廊白 + 浓缩咖啡墨 + 印泥朱砂 */
-html[data-theme='warm-editorial'] {
-  --admin-canvas: #fcfbf8;
-  --admin-surface: #fefdfa;
+/* ivory（象牙暖白）· 象牙低彩纸面 + 暖墨 + 朱红主色 / 绯红危险色 */
+html[data-theme='ivory'] {
+  /* 位置 */
+  --admin-canvas: #fcfbf9;
+  --admin-surface: #fefefd;
   --admin-raised: #ffffff;
-  --admin-field: #fefdfa;
-  --admin-well: #f3efe7;
-  --admin-subtle: #f5f2eb;
-  --admin-selected: #e9e3d8;
-  --admin-sidebar: #f6f3ed;
+  --admin-field: #faf9f7;
+  --admin-well: #ecebe7;
+  --admin-subtle: #f1f0ed;
+  --admin-selected: #f6e2d8;
+  --admin-sidebar: #f7f6f3;
 
-  --admin-ink: #21150f;
-  --admin-ink-muted: #5b4e46;
+  /* 文字与边线 */
+  --admin-ink: #18140f;
+  --admin-ink-muted: #4c473e;
+  --admin-ink-subtle: #666157;
+  --admin-line: #d5d4d1;
+  --admin-line-strong: #7a7770;
 
-  --admin-line: #e6e0d6;
-  --admin-line-strong: #776a60;
-  --admin-focus: #a83219;
+  /* 主色 */
+  --admin-primary: #a64701;
+  --admin-primary-hover: #8a3900;
+  --admin-primary-text: #913900;
+  --admin-on-primary: #fcfbf8;
 
-  --admin-accent: #a83219;
-  --admin-accent-hover: #892713;
-  --admin-accent-text: #9d2d16;
-  --admin-on-accent: #fcfbf8;
+  /* 状态 */
+  --admin-success: #255d38;
+  --admin-warning: #6e580f;
+  --admin-danger: #8c2452;
+  --admin-danger-hover: #741942;
+  --admin-on-danger: #fefafb;
+  --admin-info: #22536a;
 
-  --admin-success: #275c34;
-  --admin-warning: #804f13;
-  --admin-danger: #a2221c;
-  --admin-danger-hover: #851a15;
-  --admin-on-danger: #fcfbf8;
-  --admin-info: #294e63;
-
-  --admin-chart-1: #a83219;
-  --admin-chart-2: #294e63;
-  --admin-chart-3: #804f13;
-  --admin-chart-4: #275c34;
-  --admin-chart-5: #5b4e46;
-
-  --admin-scrim: rgb(33 21 15 / 0.42);
-  --admin-soft-mix: 8%;
-  --admin-elevation-card: 0 1px 2px rgb(33 21 15 / 0.04);
-  --admin-elevation-float: 0 12px 32px -8px rgb(33 21 15 / 0.14), 0 2px 6px rgb(33 21 15 / 0.05);
+  /* 工具与结构 */
+  --admin-focus: #a64701;
+  --admin-scrim: rgb(24 18 6 / 0.42);
+  --admin-soft-mix: 9%;
+  --admin-elevation-card: 0 1px 2px rgb(24 18 6 / 0.05), 0 4px 10px -6px rgb(24 18 6 / 0.08), 0 14px 30px -18px rgb(24 18 6 / 0.12);
+  --admin-elevation-float: 0 12px 32px -8px rgb(24 18 6 / 0.16), 0 2px 6px rgb(24 18 6 / 0.06);
   --admin-elevation-top: none;
 }
 
-html.dark[data-theme='warm-editorial'] {
-  --admin-canvas: #0d0a08;
-  --admin-surface: #16120f;
-  --admin-raised: #201a15;
-  --admin-field: #1b1612;
-  --admin-well: #110d0b;
-  --admin-subtle: #1e1814;
-  --admin-selected: #28211b;
-  --admin-sidebar: #100d0b;
+html.dark[data-theme='ivory'] {
+  /* 位置 */
+  --admin-canvas: #0d0c0a;
+  --admin-surface: #141411;
+  --admin-raised: #1d1c19;
+  --admin-field: #191916;
+  --admin-well: #080705;
+  --admin-subtle: #242422;
+  --admin-selected: #3c2419;
+  --admin-sidebar: #080806;
 
-  --admin-ink: #f3ede4;
-  --admin-ink-muted: #a99f94;
+  /* 文字与边线 */
+  --admin-ink: #f2f0ec;
+  --admin-ink-muted: #bebcb6;
+  --admin-ink-subtle: #999792;
+  --admin-line: #343331;
+  --admin-line-strong: #8a8985;
 
-  --admin-line: #26201b;
-  --admin-line-strong: #75695e;
-  --admin-focus: #ee7a55;
+  /* 主色 */
+  --admin-primary: #df7240;
+  --admin-primary-hover: #ed8a5e;
+  --admin-primary-text: #f18d61;
+  --admin-on-primary: #100a07;
 
-  --admin-accent: #e36441;
-  --admin-accent-hover: #f07f5e;
-  --admin-accent-text: #f08261;
-  --admin-on-accent: #120a07;
+  /* 状态 */
+  --admin-success: #6fc488;
+  --admin-warning: #dfbd69;
+  --admin-danger: #e885a1;
+  --admin-danger-hover: #f194ae;
+  --admin-on-danger: #10090b;
+  --admin-info: #75b4d5;
 
-  --admin-success: #67c782;
-  --admin-warning: #eab559;
-  --admin-danger: #f58980;
-  --admin-danger-hover: #f8a7a0;
-  --admin-on-danger: #120a07;
-  --admin-info: #70b4d1;
-
-  --admin-chart-1: #e36441;
-  --admin-chart-2: #70b4d1;
-  --admin-chart-3: #eab559;
-  --admin-chart-4: #67c782;
-  --admin-chart-5: #a99f94;
-
-  --admin-scrim: rgb(0 0 0 / 0.62);
-  --admin-soft-mix: 13%;
-  --admin-elevation-card: none;
-  --admin-elevation-float: 0 16px 40px -8px rgb(0 0 0 / 0.62), 0 0 0 1px rgb(255 255 255 / 0.06);
-  --admin-elevation-top: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  /* 工具与结构 */
+  --admin-focus: #df7240;
+  --admin-scrim: rgb(0 0 0 / 0.64);
+  --admin-soft-mix: 15%;
+  --admin-elevation-card: 0 1px 0 rgb(255 255 255 / 0.05), 0 12px 28px -18px rgb(0 0 0 / 0.6);
+  --admin-elevation-float: 0 16px 40px -8px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(255 255 255 / 0.07);
+  --admin-elevation-top: inset 0 1px 0 rgb(255 255 255 / 0.05);
 }
 
-/* nordic-emerald（北欧松墨）· 晨露纸白 + 深松墨 + 森林翡翠 */
-html[data-theme='nordic-emerald'] {
-  --admin-canvas: #fafbf9;
-  --admin-surface: #fdfefd;
+/* nordic-mist（北欧雾灰）· 青灰冷纸 + 冷墨 + 翡翠主色（success 偏橄榄黄绿避免撞色） */
+html[data-theme='nordic-mist'] {
+  /* 位置 */
+  --admin-canvas: #f8fbfe;
+  --admin-surface: #fdfeff;
   --admin-raised: #ffffff;
-  --admin-field: #fdfefd;
-  --admin-well: #eff3ee;
-  --admin-subtle: #f2f5f1;
-  --admin-selected: #e4eae3;
-  --admin-sidebar: #f3f6f2;
+  --admin-field: #f6f9fc;
+  --admin-well: #e3e8ee;
+  --admin-subtle: #ecf0f4;
+  --admin-selected: #d8e6df;
+  --admin-sidebar: #f2f6fa;
 
-  --admin-ink: #122119;
-  --admin-ink-muted: #4b5a52;
+  /* 文字与边线 */
+  --admin-ink: #101419;
+  --admin-ink-muted: #40474f;
+  --admin-ink-subtle: #596169;
+  --admin-line: #cdd3d9;
+  --admin-line-strong: #6f757b;
 
-  --admin-line: #e2e7e1;
-  --admin-line-strong: #6d7a73;
-  --admin-focus: #1b5c42;
+  /* 主色 */
+  --admin-primary: #025631;
+  --admin-primary-hover: #004425;
+  --admin-primary-text: #00502d;
+  --admin-on-primary: #fafcfa;
 
-  --admin-accent: #1b5c42;
-  --admin-accent-hover: #144632;
-  --admin-accent-text: #18543c;
-  --admin-on-accent: #fafbf9;
+  /* 状态：主色深翡翠 h156，success 草绿 h123（与主色 33°、与琥珀 warning 41°），不与状态色彼此混成土色 */
+  --admin-success: #4a5f00;
+  --admin-warning: #72540e;
+  --admin-danger: #9e2d26;
+  --admin-danger-hover: #861e19;
+  --admin-on-danger: #fdfafa;
+  --admin-info: #19546b;
 
-  /* 主色是松绿，success 偏青柠避免混淆（色相差 ≥ 20°） */
-  --admin-success: #2d5b24;
-  --admin-warning: #7f5217;
-  --admin-danger: #a12b22;
-  --admin-danger-hover: #852119;
-  --admin-on-danger: #fafbf9;
-  --admin-info: #235266;
-
-  --admin-chart-1: #1b5c42;
-  --admin-chart-2: #235266;
-  --admin-chart-3: #7f5217;
-  --admin-chart-4: #5f5a75;
-  --admin-chart-5: #4b5a52;
-
-  --admin-scrim: rgb(18 33 25 / 0.42);
-  --admin-soft-mix: 8%;
-  --admin-elevation-card: 0 1px 2px rgb(18 33 25 / 0.04);
-  --admin-elevation-float: 0 12px 32px -8px rgb(18 33 25 / 0.14), 0 2px 6px rgb(18 33 25 / 0.05);
+  /* 工具与结构 */
+  --admin-focus: #025631;
+  --admin-scrim: rgb(10 22 32 / 0.42);
+  --admin-soft-mix: 9%;
+  --admin-elevation-card: 0 1px 2px rgb(10 22 32 / 0.05), 0 4px 10px -6px rgb(10 22 32 / 0.08), 0 14px 30px -18px rgb(10 22 32 / 0.12);
+  --admin-elevation-float: 0 12px 32px -8px rgb(10 22 32 / 0.16), 0 2px 6px rgb(10 22 32 / 0.06);
   --admin-elevation-top: none;
 }
 
-html.dark[data-theme='nordic-emerald'] {
-  --admin-canvas: #080f0c;
-  --admin-surface: #101a15;
-  --admin-raised: #17241d;
-  --admin-field: #131e18;
-  --admin-well: #0b1410;
-  --admin-subtle: #16221b;
-  --admin-selected: #1e2d25;
-  --admin-sidebar: #0b1410;
+html.dark[data-theme='nordic-mist'] {
+  /* 位置 */
+  --admin-canvas: #080b0f;
+  --admin-surface: #0f1216;
+  --admin-raised: #181c20;
+  --admin-field: #13171b;
+  --admin-well: #030508;
+  --admin-subtle: #202428;
+  --admin-selected: #153124;
+  --admin-sidebar: #040709;
 
-  --admin-ink: #eaf1ec;
-  --admin-ink-muted: #92a299;
+  /* 文字与边线 */
+  --admin-ink: #ecf1f5;
+  --admin-ink-muted: #b6bdc3;
+  --admin-ink-subtle: #90989f;
+  --admin-line: #2f3337;
+  --admin-line-strong: #828a91;
 
-  --admin-line: #1d2c24;
-  --admin-line-strong: #63746b;
-  --admin-focus: #60bf92;
+  /* 主色 */
+  --admin-primary: #51b68b;
+  --admin-primary-hover: #74c8a2;
+  --admin-primary-text: #6dc69e;
+  --admin-on-primary: #050c08;
 
-  --admin-accent: #52b788;
-  --admin-accent-hover: #70c99f;
-  --admin-accent-text: #6bc69b;
-  --admin-on-accent: #07110c;
+  /* 状态 */
+  --admin-success: #a6c750;
+  --admin-warning: #e4b65c;
+  --admin-danger: #f18479;
+  --admin-danger-hover: #fa9489;
+  --admin-on-danger: #0f0807;
+  --admin-info: #73b5d3;
 
-  --admin-success: #8fd175;
-  --admin-warning: #e6b65a;
-  --admin-danger: #f3867e;
-  --admin-danger-hover: #f7a49e;
-  --admin-on-danger: #07110c;
-  --admin-info: #6cb5d1;
+  /* 工具与结构 */
+  --admin-focus: #51b68b;
+  --admin-scrim: rgb(0 0 0 / 0.64);
+  --admin-soft-mix: 15%;
+  --admin-elevation-card: 0 1px 0 rgb(255 255 255 / 0.05), 0 12px 28px -18px rgb(0 0 0 / 0.6);
+  --admin-elevation-float: 0 16px 40px -8px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(255 255 255 / 0.07);
+  --admin-elevation-top: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
 
-  --admin-chart-1: #52b788;
-  --admin-chart-2: #6cb5d1;
-  --admin-chart-3: #e6b65a;
-  --admin-chart-4: #8fd175;
-  --admin-chart-5: #92a299;
+/* ---------- 第 4 层 · admin-* 工具类注册（只给 Admin 文件使用；共享原语消费契约角色） ---------- */
+@theme inline {
+  /* 位置 */
+  --color-admin-canvas: var(--admin-canvas);
+  --color-admin-surface: var(--admin-surface);
+  --color-admin-raised: var(--admin-raised);
+  --color-admin-field: var(--admin-field);
+  --color-admin-well: var(--admin-well);
+  --color-admin-subtle: var(--admin-subtle);
+  --color-admin-selected: var(--admin-selected);
+  --color-admin-sidebar: var(--admin-sidebar);
 
-  --admin-scrim: rgb(0 0 0 / 0.62);
-  --admin-soft-mix: 13%;
-  --admin-elevation-card: none;
-  --admin-elevation-float: 0 16px 40px -8px rgb(0 0 0 / 0.62), 0 0 0 1px rgb(255 255 255 / 0.06);
-  --admin-elevation-top: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  /* 文字与边线 */
+  --color-admin-ink: var(--admin-ink);
+  --color-admin-ink-muted: var(--admin-ink-muted);
+  --color-admin-ink-subtle: var(--admin-ink-subtle);
+  --color-admin-line: var(--admin-line);
+  --color-admin-line-strong: var(--admin-line-strong);
+
+  /* 主色 */
+  --color-admin-primary: var(--admin-primary);
+  --color-admin-primary-hover: var(--admin-primary-hover);
+  --color-admin-primary-text: var(--admin-primary-text);
+  --color-admin-on-primary: var(--admin-on-primary);
+
+  /* 状态 */
+  --color-admin-success: var(--admin-success);
+  --color-admin-warning: var(--admin-warning);
+  --color-admin-danger: var(--admin-danger);
+  --color-admin-danger-hover: var(--admin-danger-hover);
+  --color-admin-on-danger: var(--admin-on-danger);
+  --color-admin-info: var(--admin-info);
+
+  /* 软底（比例 --admin-soft-mix 随主题与明暗切换） */
+  --color-admin-primary-soft: color-mix(
+    in oklch,
+    var(--admin-primary-text) var(--admin-soft-mix),
+    transparent
+  );
+  --color-admin-success-soft: color-mix(
+    in oklch,
+    var(--admin-success) var(--admin-soft-mix),
+    transparent
+  );
+  --color-admin-warning-soft: color-mix(
+    in oklch,
+    var(--admin-warning) var(--admin-soft-mix),
+    transparent
+  );
+  --color-admin-danger-soft: color-mix(
+    in oklch,
+    var(--admin-danger) var(--admin-soft-mix),
+    transparent
+  );
+  --color-admin-info-soft: color-mix(
+    in oklch,
+    var(--admin-info) var(--admin-soft-mix),
+    transparent
+  );
+
+  /* 工具与阴影 */
+  --color-admin-focus: var(--admin-focus);
+  --color-admin-scrim: var(--admin-scrim);
+  --shadow-admin-card: var(--admin-elevation-card);
+  --shadow-admin-float: var(--admin-elevation-float);
+  --shadow-admin-top: var(--admin-elevation-top);
 }

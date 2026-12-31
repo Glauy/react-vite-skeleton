@@ -233,7 +233,7 @@ Options:
   --keyword, -k     Keyword search across slug, title, keywords, summary
   --slug            Fetch full recipe + sanitization warnings for one card
   --archetypes      List full-page composition archetypes (optional --surface filter)
-  --archetype <id>  Show full assembly blueprint, slot order, anti-clash & prompt template
+  --archetype <id>  Show reference archetype blueprint, slot sequence & prompt seed (non-binding)
   --no-loop         Exclude cards containing continuous marquee/loop animation
   --no-collage      Exclude craft-collage style cards (alias for --exclude-style craft-collage)
   --full            Include full prompt text for matched cards
@@ -434,7 +434,7 @@ if (opts.listArchetypes || opts.archetype) {
     }
     console.log('\n### Composition Rules')
     for (const r of arch.compositionRules) console.log(`- ${r}`)
-    console.log('\n### Ordered Slots')
+    console.log('\n### Reference Slot Sequence (可按原则增删、调序或省略)')
     for (const [i, s] of arch.slots.entries()) {
       const card = bySlug.get(s.cardSlug)
       const warns = card ? warningsFor(card) : ['[MISSING_CARD] Slug not found in cards-index.json']
@@ -449,7 +449,7 @@ if (opts.listArchetypes || opts.archetype) {
       console.log('\n### Gate B2 Acceptance Checklist')
       for (const v of arch.verificationChecklist) console.log(`- [ ] ${v}`)
     }
-    console.log(`\n### Assembly Prompt Template\n${arch.assemblyPromptTemplate}`)
+    console.log(`\n### Reference Prompt Seed (需经核心原则与宿主 Token 校准后使用)\n${arch.assemblyPromptTemplate}`)
   }
   process.exit(0)
 }
@@ -473,7 +473,7 @@ if (opts.slug) {
       console.log('Warnings:')
       for (const w of warnings) console.log(`  - ${w}`)
     }
-    console.log('\n' + full)
+    console.log('\nReference Card (可只借部分槽位；与核心原则 P1–P10 或项目 Token 冲突的局部直接按原则改写):\n' + full)
   }
   process.exit(0)
 }
@@ -524,7 +524,7 @@ if (opts.json) {
 
 if (picked.length === 0) {
   console.log('No exact card matched those filters.')
-  console.log('Fallback: follow references/design-model.md §8 (Compose when no card fits), or relax --content / --style / --no-collage.')
+  console.log('Normal path: no card needed. Derive directly from core principles + data topology (references/design-model.md §8 and principles/core-design-principles.md §11), or relax --content / --style / --no-collage to look for inspiration.')
   process.exit(0)
 }
 

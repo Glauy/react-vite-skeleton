@@ -333,7 +333,7 @@ export const CONTENT_KINDS: readonly ContentKindSpec[] = [
       'crevo-qiongtong-cobalt-wireframe-ledger',
     ],
     motifs: [31, 12, 15],
-    roles: ['panel', 'inset', 'line', 'ink', 'ink-muted', 'accent-text', 'state-selected'],
+    roles: ['surface', 'well', 'line', 'ink', 'ink-muted', 'primary-text', 'selected'],
   },
   {
     id: 'table',
@@ -348,7 +348,7 @@ export const CONTENT_KINDS: readonly ContentKindSpec[] = [
     mechanism: ['列角色（主列 / 数值 / 状态 / 操作）', '汇总行或分布条', '筛选', '行状态'],
     cards: ['goodgarms-borderless-value-matrix', 'heron-gongdu-budget-ledger'],
     motifs: [15, 19, 22],
-    roles: ['panel', 'inset', 'line', 'ink', 'ink-muted', 'state-hover', 'success', 'warning'],
+    roles: ['surface', 'well', 'line', 'ink', 'ink-muted', 'subtle', 'success', 'warning'],
   },
   {
     id: 'form',
@@ -379,7 +379,7 @@ export const CONTENT_KINDS: readonly ContentKindSpec[] = [
     mechanism: ['状态图标与文案', '行动', '保留上下文', '重试'],
     cards: [],
     motifs: [19],
-    roles: ['inset', 'ink', 'ink-muted', 'accent', 'danger', 'success'],
+    roles: ['well', 'ink', 'ink-muted', 'primary', 'danger', 'success'],
   },
   {
     id: 'doc',
@@ -393,7 +393,7 @@ export const CONTENT_KINDS: readonly ContentKindSpec[] = [
     mechanism: ['目录', '锚点', '渐进披露', '可复制命令'],
     cards: ['northeasttomato-cannery-faq-modal'],
     motifs: [7, 11, 20],
-    roles: ['ink', 'ink-muted', 'line', 'accent-text'],
+    roles: ['ink', 'ink-muted', 'line', 'primary-text'],
     plainByIntent: true,
   },
   {
@@ -408,7 +408,7 @@ export const CONTENT_KINDS: readonly ContentKindSpec[] = [
     mechanism: ['筛选状态', '结果计数', '空 / 错 / 加载', '一键清除'],
     cards: ['northeasttomato-sku-catalog-grid', 'goodgarms-typographic-cloud'],
     motifs: [22],
-    roles: ['field', 'panel', 'inset', 'ink-muted', 'state-selected', 'focus'],
+    roles: ['field', 'surface', 'well', 'ink-muted', 'selected', 'focus'],
   },
   {
     id: 'account',
@@ -422,7 +422,7 @@ export const CONTENT_KINDS: readonly ContentKindSpec[] = [
     mechanism: ['状态摘要', '明细账本', '确认 / 撤销', '权限说明'],
     cards: ['freshfold-pricing-ledger'],
     motifs: [21, 24, 26],
-    roles: ['panel', 'inset', 'line', 'danger', 'ink'],
+    roles: ['surface', 'well', 'line', 'danger', 'ink'],
   },
   {
     id: 'activity',
@@ -436,7 +436,7 @@ export const CONTENT_KINDS: readonly ContentKindSpec[] = [
     mechanism: ['时间分组', '对象引用', '动作', '撤销 / 已读'],
     cards: ['crevo-jizhen-chat-bubbles-quotes'],
     motifs: [17, 19],
-    roles: ['panel', 'inset', 'line', 'ink-muted', 'accent-text', 'state-hover'],
+    roles: ['surface', 'well', 'line', 'ink-muted', 'primary-text', 'subtle'],
   },
   {
     id: 'analytics',
@@ -450,7 +450,7 @@ export const CONTENT_KINDS: readonly ContentKindSpec[] = [
     mechanism: ['指标层级', '图表几何', '对比基准', '无障碍表格'],
     cards: ['longeva-biomarker-sample-card'],
     motifs: [12, 15, 24],
-    roles: ['chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5', 'panel', 'ink', 'ink-muted', 'line'],
+    roles: ['surface', 'ink', 'ink-muted', 'line', 'primary', 'success', 'warning', 'danger'],
   },
   {
     id: 'steps',
@@ -465,7 +465,7 @@ export const CONTENT_KINDS: readonly ContentKindSpec[] = [
     mechanism: ['步骤状态', '进度', '上一步 / 下一步', '校验'],
     cards: ['brightpath-shiyue-staggered-steps-guarantees'],
     motifs: [18, 20, 21],
-    roles: ['accent', 'ink', 'ink-muted', 'line', 'success'],
+    roles: ['primary', 'ink', 'ink-muted', 'line', 'success'],
   },
   {
     id: 'pricing',
@@ -479,7 +479,7 @@ export const CONTENT_KINDS: readonly ContentKindSpec[] = [
     mechanism: ['对照维度', '推荐态', '明细', '证据'],
     cards: ['freshfold-pricing-ledger', 'goodgarms-borderless-value-matrix'],
     motifs: [24],
-    roles: ['panel', 'inset', 'line', 'accent', 'ink', 'ink-muted'],
+    roles: ['surface', 'well', 'line', 'primary', 'ink', 'ink-muted'],
   },
   {
     id: 'gallery',
@@ -494,7 +494,7 @@ export const CONTENT_KINDS: readonly ContentKindSpec[] = [
     mechanism: ['陈列语法', '选中态', '查看器', '空 / 缺图'],
     cards: ['filip-yinjian-proof-sheet-matrix', 'filip-qixu-sheet-strip-morph'],
     motifs: [14, 23],
-    roles: ['panel', 'inset', 'line', 'state-selected'],
+    roles: ['surface', 'well', 'line', 'selected'],
   },
   {
     id: 'timeline',
@@ -509,7 +509,7 @@ export const CONTENT_KINDS: readonly ContentKindSpec[] = [
     mechanism: ['时间轴', '状态', '折叠旧项'],
     cards: ['oven-zhuoyi-split-timeline'],
     motifs: [20],
-    roles: ['line', 'ink', 'ink-muted', 'accent', 'state-selected'],
+    roles: ['line', 'ink', 'ink-muted', 'primary', 'selected'],
   },
   {
     id: 'hero',
@@ -529,7 +529,7 @@ export const CONTENT_KINDS: readonly ContentKindSpec[] = [
       'crevo-jizhen-together-orb-footer',
     ],
     motifs: [1, 5, 25],
-    roles: ['canvas', 'panel', 'ink', 'ink-muted', 'accent', 'accent-text', 'display-font'],
+    roles: ['canvas', 'surface', 'ink', 'ink-muted', 'primary', 'primary-text', 'display-font'],
   },
 ]
 

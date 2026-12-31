@@ -1,7 +1,7 @@
 # 现代 Craft Floor：高级、合理、无 AI 感
 
 > 用法：**先完成 [`ux-architecture-playbook.md`](ux-architecture-playbook.md) 的 UX/IA/任务流与 UX Contract，并通过 Gate A（UX Focus Gate）后**，才用本文件定视觉方向/做视觉验收；视觉不能掩盖结构问题。**视觉方向前还必须通过 [`design-system-and-tokens.md`](design-system-and-tokens.md) 的 Stage 0.5 + Gate S（Design System Foundation）**：本文件的配色/字体/间距/表面规则必须映射到已批准的 Token/原语体系，不得另起平行系统；例外按 §2 后“例外协议”记录。**Create/Redesign 定视觉方向前**做方向计划与反默认检查；**Optimize/Audit** 作为视觉补充审查清单；**Implement 交付前**逐项验收（Prompt-only 对应 Gate B2-P 规格审查，见 §4 Gate 4）。它是默认底线与反射清单，不是每次都要背给用户的教条；其中 **Hard Floor 不可豁免**，其余 Reflex 默认在 brief/品牌明确要求时才可覆盖并说明理由。  
-> 方向/工艺清单只防“廉价与失误”；**要让发散考虑不漏项（边距/间距、区块衔接、hover/状态、节奏、移动降级），在 UX 与视觉方向确定后配合 [`core-design-points.md`](core-design-points.md) 的 31 个核心母题选 4–8 个并写具象决策**（设计点仅辅助，不驱动流程）。
+> **上游权威**：[`principles/core-design-principles.md`](principles/core-design-principles.md) 的 P1–P10 核心原则不可豁免；本文件的 **Hard Floor（§2）** 是工程与可用性底线，**视觉工艺默认（§3）与 Rubric 数字区间是 Reflex 起始参考**（可按品牌与 brief 覆盖并记录理由）。[`core-design-points.md`](core-design-points.md) 的 01–30 条作为细化镜头按病灶选用，不替代核心原则。
 
 ## 1. 方向计划与反默认（动工前）
 
@@ -17,7 +17,7 @@ Direction Plan
 - Principles：3 条让这个页面只属于当前产品/主题的原则
 - Material：real / pictures / absent（哪些是真实素材、哪些用库图/占位、哪些证据缺失）
 - Motion：表面动效性格（Operate 快/准/有方向；Persuade 编辑式/分段/滚动驱动；Read 仅反馈与进度；Utility 即时）+ 唯一的 authored moment 或“保持静止”；映射到 Foundation motion token（duration/easing/distance/stagger/spring）；**结构连续性（路由/视图/浮层/主题/列表/展开）是底线，不计入 authored moment 预算，详见 [`motion-and-choreography.md`](motion-and-choreography.md)**
-- Core Points：从 core-design-points.md 选 4–8 个核心母题，并在下方写出具象决策（尤其间距/区块衔接/hover/移动降级）
+- Spatial Contract：按核心原则 P1–P8 写明主焦点、前景/陪衬明度策略、组内组间间距比、字阶反差、色彩面积与状态双编码；按需从 core-design-points.md 补 4–8 条深化镜头（尤其间距/区块衔接/hover/移动降级）
 - Foundation：映射到已通过 Gate S 的 Foundation Contract（语义 Token/原语/主题轴）；需要新 Token/组件时写明归属、迁移、回退与例外，不另起平行体系
 ```
 
@@ -78,14 +78,14 @@ Direction Plan
 ### 3.2 色彩与表面（细则以 [`color-direction-playbook.md`](color-direction-playbook.md) 与 [`visual-direction-and-materiality.md`](visual-direction-and-materiality.md) 为单一权威）
 
 - 4–6 个命名色角色 + 语义 token；单强调色全页锁定；高明度微染画布配同温墨阶（拒绝纯 `#fff/#000` 与浑浊灰底）；Portal 锁定单一品牌色系，不随工作台用户主题联动。
-- 阴影带 offset+柔 blur 且色相 tinted；border 或 shadow 互斥二选一（拒绝 1px 高可见框 + 大灰影叠死）；圆角阶梯递增且不嵌套卡片；**主要 CTA 采用建筑级适度圆角（8–10px），拒绝 `h-12 + 24px` 大胶囊并强配装饰箭头**。
-- 常规状态去胶囊改用 `6px` 圆点 + 文字；中性说明不用 warning/amber；主题切换须改变大面积画布/墨色/材质关系，主题预览用真实排版与色面微缩界面而非细条线框假图；不盲复脏 token。
+- 边界与阴影按 Z 轴协同而非机械互斥：抬升主面可用「低存在感 1px 浅边 + 双层柔影（接触影 + 染色环境影）」同时存在，要禁的是「高可见重黑框 + 大而黑的脏影叠死」；圆角 3–4 档递增且不嵌套卡片；**主要 CTA 采用与整体材质一致的适度圆角（如 8–10px 参考值）**，不强配装饰箭头。
+- 常规状态去胶囊汤、采用双编码轻容器（优先「状态色点/图标 + 同语义色文字」，文字对比 ≥4.5:1；具体尺寸由宿主 Token 定）；中性说明不用 warning/amber；主题切换须改变大面积画布/墨色/材质关系，主题预览用真实排版与色面微缩界面；不盲复脏 token。
 
 ### 3.3 布局与节奏
 
-- **Hero**：最多 4 个文本元素（可选 eyebrow 或无、标题 ≤2 行、副文案 ≤20 词/≤4 行、1 主 CTA + 最多 1 次 CTA）；标题+一句话+主动作在 1280×800 / 初始视口可见；hero 顶部 padding 不把内容推到半屏以下；信任 Logo 墙放 hero 下方独立区，不塞进 hero；**若 Hero 右侧已有交互样张，后续品牌专章改放对比度台账或实证，禁止重复平铺同一组色块**。
+- **Hero**：Persuade 营销首屏参考「≤4 个核心文本元素（标题 ≤2 行、副文简短、1 主 CTA + 至多 1 次 CTA）」，核心定位与主行动首屏可见；若品牌词本身很长或真实产品演示优先，以任务清晰为准，不死抠词数。信任 Logo 墙放 hero 下方独立区；若 Hero 右侧已有交互样张，后续专章避免原样重复同一组视觉。
 - **eyebrow**：默认 0 个；最多 1 个/3 个 section（hero 算 1 个）；不要每段标题上都放小标签。
-- **布局多样性**：同一布局家族全页最多 2 次；8 段页面至少 4 种布局家族；image+text zigzag 最多连续 2 次；不要 3 列等大图标卡排满全页；**顶栏阅读进度条放顶边 `top-0`，避免与导航底部激活线 `bottom-0` 双线撞车**。
+- **布局节奏**：Persuade 长页避免无目的重复同一构图（如同款 3 列卡阵连排 3 次、连续 zigzag 超 2 次）；但并列同质内容保持一致的版式是秩序而非单调（P3/P4），以内容关系与阅读节奏判断，不机械凑“至少 4 种布局家族”。顶栏阅读进度条注意不与导航底部激活线上下贴死撞车。
 - **Bento**：格子数 = 真实内容数，不留空占位格；至少 2–3 格有真实视觉变化（图/材质/色面/交互），不是全白卡文字。
 - **呼吸感**：不是全局加大 padding，而是密度取舍 + 模块大小/比例变化 + 单一焦点 + 字体尺度/行长 + 容器克制（本项目 `premium-ui-reverse` 五杠杆）。
 - **少装饰**：不要无意义编号 `01/02/03`（只用于真实序列/时间线）、装饰状态点、中点拼接 meta、箭头粘链接文字、图片上悬浮 pills/tags、滚动提示、天气/城市装饰条、版本号页脚、装饰文本条、右上漂浮小段解释；split-header（左大标题+右小段）默认改上下堆叠。
@@ -144,7 +144,7 @@ Direction Plan
   9. 图表/数据是真实计算、轴 label 完整吗？
   10. 是否透明、无暗黑模式（无虚构倒计时/库存/折扣/评价、无默认勾选、无隐藏费用/取消、无 confirm-shaming）？
   11. 内容极值/国际化膨胀/200% 缩放/键盘与读屏都检查过吗？性能（LCP/INP/CLS、字体图片加载、无布局跳动）无阻断问题吗？
-  12. 定义型/结构型内容（规范 / 规则 / 参数 / 清单 / 设置 / 表格 / 状态 / 活动流）是否做过 Region Inventory（`content-type-routing.md`）并按所在 Surface 选对形态？Persuade / Experience 有没有退化成两列 `dl` / 三线表格平铺且未标 `plain-by-intent`？Operate 是否可扫描、可定位、带状态？Read 是否便于查阅而不是为装置而装置？
+  12. 定义型/结构型内容（规范 / 规则 / 参数 / 清单 / 设置 / 表格 / 状态 / 活动流）是否做过 Region Inventory（`content-type-routing.md`）并按所在 Surface 选对形态？Persuade / Experience 定义型内容是否具备清晰层级与可核对证据（若用平铺列表，是否已标 `plain-by-intent` 且排印精良）？Operate 是否可扫描、可定位、带状态（语义 table/dl 合法）？Read 是否便于查阅而不是为装置而装置？
   > 任一“否”视为未完成。
 - **Gate 4 · 独立 Visual Reviewer Gate B2（Visual Craft & Render Gate，PASS/REWORK/BLOCK）**：按 [`ux-architecture-playbook.md`](ux-architecture-playbook.md) §9.5 与本文 §5 UI / Visual Gate Rubric，由独立 Visual Reviewer（fresh-context subagent / 新会话 / 明确只读评审模式）复查真实成品；只给 UX Contract/Focus Contract、Direction Plan、Motion Plan、页面/截图/渲染证据、清单，不给 Builder 自我解释。输出 `PASS / REWORK / BLOCK`：REWORK 列 hard failures + 证据 + 具体修正 + 返工范围回 Stage 2/3 或实现；同一 Gate 最多 3 轮，仍不过则 BLOCK 上报用户；未看真实渲染不得给 Gate B2 PASS；Reviewer 须逐项给证据并主动尝试至少 1 个失败场景（空/长/错/慢/权限/键盘/窄屏/暗黑模式）；**动效连续性按 `motion-and-choreography.md` §8 逐项实测**。多页项目逐页过 B2 才进下一页。Builder 先跑 Gate 0–3 自查减少往返，但不能自审自过。
 - **Prompt-only · Gate B2-P（规格评审）**：不跑真实渲染；由独立 Visual Reviewer 按 `ux-architecture-playbook.md` §9.5 B 审提示词包/Foundation Contract/UX Contract/Focus Contract/Direction Plan/验收清单是否自洽可执行、是否覆盖焦点/方向/真实内容/状态/真实场景/i18n/WCAG 2.2 AA/性能/透明无暗黑/Token 映射/不绑定框架类名色值；PASS 必须标注“**规格通过，未渲染**”并附执行后真实渲染 Gate B2 验收清单，不得冒充成品已验证；REWORK 回 Stage 1/2/3，3 轮仍不过 BLOCK。
@@ -158,7 +158,7 @@ Direction Plan
 
 - **方向清晰且贴合主题/品牌/受众/Surface**：能说出艺术概念、气质与取舍；不是“高级/简洁/现代”空词；方向来自产品/主题/材质/受众，不是套行业或 AI 默认。
 - **反默认**：两遍式反默认/两高度检查/Mirror test 有记录且改掉至少一处通用项；无 2026 AI 套路（奶油衬线+陶土、近黑+酸绿、等大卡片套件、每段 eyebrow/中点 meta/装饰箭头等），除非 brief 明确要求。
-- **焦点与签名**：方向支撑单一主焦点与至少一个可记忆 signature/视觉装置；重点不是装饰数量，而是克制的视觉秩序。
+- **焦点与个性**：方向支撑单一主焦点（P1 必查）；signature/记忆点来自字体尺度、材质触感、色彩克制或 1 个真正服务内容的签名交互（Persuade 推荐，Operate 可用秩序与手感替代装饰装置）。
 - **真实内容/国际化/性能可行 + 透明**：方向能容纳 0/1/多、超长内容、缺图/迟到图、文本膨胀 30–50%、200% 缩放/320px reflow 与性能预算（字体/图像/首屏）；定价/CTA/取消/同意路径清晰透明，不含暗黑模式。
 - **Surface/品牌边界**：Portal 可表达、Operate 任务优先；共享品牌 DNA 但分壳层/密度/动效；未把旧模板/参考站皮肤当方向。
 
@@ -182,7 +182,7 @@ Direction Plan
 ### 5.4 间距、布局与节奏
 
 - **间距体系**：使用统一尺度（如 4/8px 基准或项目 token）；同角色内边距/按钮高度/卡片 padding 一致；不是随手值；组内紧、组间松，标题上方留白 > 下方；大变间距明显 > 组内（约 ≥2:1）。
-- **层级与比例**：主次焦点/模块大小比例/密度有张弛；不是等大卡片/等权字段/等宽区块平铺；bento 格数=内容数、无空格；布局家族多样（长页 ≥4，同家族 ≤2 次）；组件/页面不是模板套娃。
+- **层级与比例**：主次焦点/模块大小比例/密度有张弛；不是等大卡片/等权字段/等宽区块平铺；bento 格数=内容数、无空格；布局节奏服务内容关系（Persuade 长页避免机械重复卡阵，同质系列允许一致版式）；组件/页面不是模板套娃。
 - **区域衔接**：相邻区块有明确过渡（留白/背景带/细线/色彩材质切换/吸顶/节奏停顿）；全页不是每段同一 padding + 同一种 header；转场不盖正文/不拖慢阅读。
 - **容器与对齐**：主容器 max-width/gutter 合理；卡片只在真实层级/独立交互时使用；无嵌套卡/边框汤；网格列对齐、边缘对齐、光学对齐；多列在窄屏显式 collapse。
 - **视觉重量与平衡**：页面上下/左右视觉重量均衡，或按意图做明确的不对称；主焦点重量明确，不是靠堆装饰；边缘/基线/价格数字/按钮文字对齐，CJK 与图标光学居中（1–2px 补偿）；留白有节奏变化而非全页均匀。
@@ -190,7 +190,7 @@ Direction Plan
 
 ### 5.5 表面、材质、图像与细节
 
-- **表面层级**：画布/表面/浮层层次清楚；边框与阴影互斥（不高可见边框+大扩散灰影叠死）；阴影带 offset/柔 blur/tinted；圆角阶梯严格递增且内≤外、≤3 档；紧凑控件显式 8–10px 圆角防全局 round 变药丸。
+- **表面层级（P2/P7）**：画布/陪衬地面/主工作面/浮层层次清楚（大面积陪衬后退、主面突出）；边界与柔影按 Z 轴协同（低存在感细边可配双层柔影，拒绝重黑边+大扩散黑影叠死，也拒绝灰底白卡零边零影糊底）；阴影 tinted；圆角 3–4 档递增且内≤外；紧凑控件防全局 round 变药丸。
 - **材质一致**：玻璃/磨砂/纸感/grain/vignette 仅功能性与主题匹配且克制（仅固定 pointer-events-none 层，reduced-motion 静止）；不盖正文/不套整屏长滚动；Operate/Utility 不做装饰背景与环境动效。
 - **图像艺术指导**：真实图片/产品截图/真实组件，非 div 假截图/假浏览器/渐变球/假插画；裁切比例/光线/色调/主体焦点统一；素材 `real/pictures/absent` 诚实、无编造；库图/占位明确标注；图标风格/线宽/尺寸统一，无 emoji 当图标；Logo 真实/合理 monogram。
 - **细节/质量**：无破图/死链/错位/复用样式覆盖 bug；hover/selected/focus 不抖动布局；布局无 CLS；DOM/动画不造成卡顿；素材缺失/慢网加载时预留尺寸、有占位/alt 回退，不突然塌陷或顶开按钮。

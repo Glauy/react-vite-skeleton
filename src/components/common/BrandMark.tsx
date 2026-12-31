@@ -16,7 +16,7 @@ export function BrandMark({ className, version, iconOnly = false }: BrandMarkPro
     return (
       <span
         className={cn(
-          'grid size-7 shrink-0 place-items-center rounded-md bg-accent text-on-accent',
+          'grid size-7 shrink-0 place-items-center rounded-md bg-primary text-on-primary',
           className,
         )}
       >
@@ -27,7 +27,7 @@ export function BrandMark({ className, version, iconOnly = false }: BrandMarkPro
 
   return (
     <span className={cn('inline-flex min-w-0 items-center gap-2.5', className)}>
-      <span className="grid size-7 shrink-0 place-items-center rounded-md bg-accent text-on-accent">
+      <span className="grid size-7 shrink-0 place-items-center rounded-md bg-primary text-on-primary">
         <Layers aria-hidden className="size-4" />
       </span>
       <span className="truncate font-display text-sm font-semibold tracking-tight">{SITE.name}</span>

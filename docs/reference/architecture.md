@@ -25,10 +25,10 @@ src/
 ├── pages/                 路由页面，只组合 features / components，不写业务逻辑
 │   ├── PortalPage.tsx     Portal 门户（Persuade）：data-surface="portal"，锁定唯一品牌体系色；编辑式页头 / 分区导航与阅读进度 / 滚动揭示分区 / 品牌体系区 / 反白收尾带 / 页脚
 │   ├── portal/            仅 Portal 使用：TokenSpecimen（只读 Portal 品牌令牌标本）、SectionNav（分区导航 + 滑动指示条）、SurfaceComparator（Portal 固定品牌 vs Admin 主题切换）、MotionLab（FLIP 重排演示）、SystemInspector（三层令牌叠栈与守护规则检视台）、portalContent（分区与 FAQ 数据）
-│   ├── ModelPage.tsx      设计模型页（/model）：八层决策链、设计点检索（任务类型 × 内容类型 → 形态 / 卡 / 母题 → 角色）、四条正交轴、统一槽位词表、8 组色值矩阵、区域→语言、本页 Region Inventory、旧→新迁移对照；挂在 RootLayout 的 portal 作用域下，只消费 portal-* 角色
+│   ├── ModelPage.tsx      设计模型页（/model）：八层决策链、设计点检索（任务类型 × 内容类型 → 形态 / 卡 / 母题 → 角色）、四条正交轴、统一槽位词表、8 组色值矩阵、区域→表面、本页 Region Inventory、旧名→现状对照；挂在 RootLayout 的 portal 作用域下，只消费 portal-* 角色
 │   ├── model/             仅设计模型页使用：ChainExplorer（八层决策链 tablist）、DesignPointFinder（设计点检索器）、designPointIndex（skill 的 31 母题 / 187 卡 / 14 内容类型索引）、RegionInventory（本页六区清单）、AxisGrid、RoleVocab（槽位筛选）、ValueMatrix（色值矩阵）、AreaMap、MigrationTable 与 modelContent（文案与数据）
 │   ├── AdminPage.tsx      Admin 管理端（Operate）：AppShell 工作台示例，视图 / 项目详情切换走 View Transition
-│   └── admin/             仅 Admin 使用：WorkspaceSidebar / Topbar、StatusOverview、UndoNotice、ProjectList、ProjectDetail、ActivityView、SettingsView、ProjectFormDialog 与示例数据
+│   └── admin/             仅 Admin 使用：WorkspaceSidebar / WorkspaceTopbar / WorkspaceCommandPalette、AppearancePopover、StatusOverview、UndoNotice、ProjectList、ProjectDetail、ActivityView、SettingsDialog（SectionedDialog 双栏设置窗口）、ProjectFormSheet（新建 / 编辑抽屉）、DesignPointsView / DesignPointDialog / DesignCardPreview（实机标本与专属蓝图分发器）/ designPointMeta（预览保真度三档与维度说明）、WorkflowsView、workflowData 与示例数据
 ├── features/              业务功能模块，垂直切片
 │   └── <模块>/
 │       ├── components/    仅本模块使用的组件
@@ -37,10 +37,10 @@ src/
 │       ├── types.ts       仅本模块使用的类型
 │       └── index.ts       对外唯一出口（页面只从 index 引入）
 ├── components/
-│   ├── ui/                基础原子组件：Button、Input / Textarea / Select（fieldStyles）、SearchField、Badge、Dialog、DropdownMenu、SegmentedControl、Accordion（只消费契约角色与动效契约；浮层 / Accordion 的进出场用 data-state + usePresence）
-│   ├── common/            跨模块通用组合组件：ThemeSwitcher（按 surface 取预览）/ BrandMark / ErrorBoundary（只消费契约角色）
+│   ├── ui/                基础原子组件：Button、Input / Textarea / Select（fieldStyles）、SearchField、Badge、Dialog、ConfirmDialog、Sheet、SectionedDialog、CommandPalette（浮层共享 overlayShared.ts 的扁平头部类名，模态行为共用 hooks/useModalOverlay）、DropdownMenu、SegmentedControl、Accordion（只消费契约角色与动效契约；浮层 / Accordion 的进出场用 data-state + usePresence）
+│   ├── common/            跨模块通用组合组件：ThemePicker（主题选择网格，AppearancePopover / SettingsDialog / ThemeSwitcher 共用）/ ThemeSwitcher / BrandMark / ErrorBoundary（只消费契约角色）
 │   └── layouts/           外壳与布局：AppShell（Admin 表面，data-surface="admin"，支持可折叠与拖拽缩放侧栏）
-├── hooks/                 跨模块共享 hooks：useTheme（含 resolvedMode）、useMotion（动效偏好与系统减弱）、useResizableSidebar（可折叠与拖拽缩放侧栏）、useDocumentMeta（页面 title / description / robots）、usePresence（退场保活）、useFlip（列表 FLIP）、useAnimatedNumber（数字补间）、useScrollSpy（滚动分区高亮）
+├── hooks/                 跨模块共享 hooks：useTheme（含 resolvedMode）、useMotion（动效偏好与系统减弱）、useModalOverlay（模态浮层内核：焦点圈定 / 初始焦点 / 归还、多层滚动锁、Esc、叠层裁决）、useResizableSidebar（可折叠与拖拽缩放侧栏）、useDocumentMeta（页面 title / description / robots）、usePresence（退场保活）、useFlip（列表 FLIP）、useAnimatedNumber（数字补间）、useScrollSpy（滚动分区高亮）
 ├── stores/                zustand 全局状态：uiStore（theme / mode / motion）等
 ├── lib/                   第三方库封装与基础设施：cn（clsx + tailwind-merge）、storage、motion（startViewTransition / withViewTransition）
 ├── utils/                 纯通用工具函数：format、sidebar（侧栏缩放边界与折叠阈值纯计算）等（不依赖 React / DOM）
@@ -54,7 +54,7 @@ src/
     ├── portal.css         Portal 表面令牌（--portal-*）+ [data-surface='portal'] 契约改绑（含动效契约）
     ├── base.css           Preflight 之上的全局默认值（排版、选区、焦点环、原生控件、细滚动条…）
     ├── effect.css         特殊视觉效果工具类（portal-halo / glass-bar）
-    └── animations.css     关键帧、animate-reveal*、命名时长 / ease-enter / stagger、滚动揭示、进度条、浮层进出场、::view-transition-* 与减弱动效
+    └── animations.css     关键帧、animate-reveal*、命名时长 / ease-enter / stagger、滚动揭示、进度条、浮层进出场（overlay-* / sheet-panel / palette-panel / menu-surface / toast-surface）、::view-transition-* 与减弱动效
 ```
 
 `src/` 之外：`scripts/scaffold.mjs` 用于一键复制骨架；`scripts/check-themes.mjs` 校验 Portal 固定品牌与 Admin 主题 id / 色值在 `admin.css`、`portal.css`、文档、预览色板与 `index.html` 间是否同步（`npm run check:themes`）；`scripts/check-ui.mjs` 校验两个表面的对比度矩阵、Portal 品牌锁定（禁止 `[data-theme=]`）、表面分叉（含 `--duration-base` / `--ease-enter` 必须不同）、动效契约令牌、死动画令牌、`data-motion` 减弱动效规则与源码命名空间守卫（`npm run check:ui`）。两者均为 `build` 前置。
@@ -82,7 +82,7 @@ types → constants / data / utils / lib → stores → hooks → components →
 - **取数与状态唯一入口是 hooks**：`stores/` `data/` 只被 hooks 引用；`ThemeProvider` 也经 `useTheme()` 读状态
 - **feature 自治**：模块私有的组件、hooks、纯函数、类型留在 `features/<模块>/`；出现第二个消费者再提升到 `src/` 对应层
 - **模块间组合发生在 `pages/`**：`features/a` 不 import `features/b`；共享状态提升到 `stores/` + 全局 hook
-- **`components/ui/` 与 `components/common/` 的区别**：`ui` 是视觉原子（Button、Input、Badge…），`common` 是可跨项目复用的组合件（ThemeSwitcher…）；两者都不含具体业务词汇，都只消费契约角色
+- **`components/ui/` 与 `components/common/` 的区别**：`ui` 是视觉原子（Button、Input、Badge…），`common` 是可跨项目复用的组合件（ThemePicker、ThemeSwitcher…）；两者都不含具体业务词汇，都只消费契约角色
 - **`lib/` 与 `utils/` 的区别**：`lib` 是对第三方库或浏览器能力的封装（cn、storage）；`utils` 是无副作用的纯通用函数（format）
 
 ## 主题与表面状态流
@@ -142,7 +142,7 @@ index.html                内联防闪烁脚本：React 挂载前恢复上次的
 
 **加一个页面**：在 `pages/` 新建页面组件，并在 `pages/<页面>/` 放页面专属组合件 → 在 `app/router.tsx` 注册路由（决定它属于哪个 `data-surface`，并在 `RootLayout` 的 surface 判定里覆盖新路径；跨表面跳转的 `Link` 加 `viewTransition`）→ 在页面顶层调用 `useDocumentMeta` 声明 title / description / robots（需要外壳时用 `components/layouts/` 的布局；独立壳层参考 `PortalPage.tsx`）。页面内只使用所属表面的令牌命名空间。
 
-**套用应用外壳**：`components/layouts/AppShell.tsx` 接收 `sidebar`（支持静态节点或 `({ collapsed, toggle, … }) => ReactNode` 渲染函数）/ `header` / `children` 三段内容，内置 `useResizableSidebar` 提供桌面端侧栏折叠、右边缘拖拽缩放（含最小/最大宽度限制、小于阈值自动折叠与 `localStorage` 持久化）、吸顶与窄屏隐藏，以及 `<main id="main-content">` 焦点目标（`lg` 以下由页面顶栏承接移动导航），根节点带 `data-surface="admin"`；独立多侧栏页面也可直接复用 `hooks/useResizableSidebar` 与 `utils/sidebar`。`pages/AdminPage.tsx` + `pages/admin/` 是完整示例：侧栏导航（滑动指示条 + 折叠图标轨）+ 顶栏 + 状态概览（数字补间）+ 项目列表（FLIP / 筛选 / 新建 / 编辑 / 归档 / 撤销）+ 项目详情 + 活动日志 + 设置弹窗 + 外观浮层；`pages/PortalPage.tsx` + `pages/portal/` 展示 Portal 独立编辑式壳层、分区导航与阅读进度、滚动揭示分区、主题切换（含表面对比）、FLIP 动效演示与 FAQ 手风琴。
+**套用应用外壳**：`components/layouts/AppShell.tsx` 接收 `sidebar`（支持静态节点或 `({ collapsed, toggle, … }) => ReactNode` 渲染函数）/ `header` / `children` 三段内容，内置 `useResizableSidebar` 提供桌面端侧栏折叠、右边缘拖拽缩放（含最小/最大宽度限制、小于阈值自动折叠与 `localStorage` 持久化）、吸顶与窄屏隐藏，以及 `<main id="main-content">` 焦点目标（`lg` 以下由页面顶栏承接移动导航），根节点带 `data-surface="admin"`；独立多侧栏页面也可直接复用 `hooks/useResizableSidebar` 与 `utils/sidebar`。`pages/AdminPage.tsx` + `pages/admin/` 是完整示例：侧栏导航（滑动指示条 + 折叠图标轨）+ 顶栏（命令面板触发器）+ 状态概览（数字补间）+ 项目列表（FLIP / 筛选 / 新建 / 编辑 / 归档 / 撤销）+ 项目详情 + 活动日志 + 设计点库与流程视图 + 双栏设置窗口（`SectionedDialog`）+ 新建 / 编辑抽屉（`Sheet`）+ ⌘K / Ctrl+K 命令面板（`CommandPalette`）+ 外观浮层；`pages/PortalPage.tsx` + `pages/portal/` 展示 Portal 独立编辑式壳层、分区导航与阅读进度、滚动揭示分区、主题切换（含表面对比）、FLIP 动效演示与 FAQ 手风琴。
 
 **加一处动效**：先确定它属于反馈（悬停 / 按压 / 开关）、连续性（路由 / 视图 / 浮层 / 列表 / 主题）还是编排（首屏 / 滚动节拍），规则见 `docs/reference/design-system.md` §8。反馈与连续性只用 `animations.css` 的 `duration-*` / `ease-enter` / `data-state` + `@starting-style` 与 `usePresence`；路由 / 视图 / 主题切换走 `lib/motion.ts` 的 `withViewTransition` 或 `Link viewTransition`；列表重排用 `useFlip`（行加 `data-flip-id`）；滚动揭示用 `reveal-view` / `reveal-view-late`，并确保 `prefers-reduced-motion` 与 `html[data-motion='reduced']` 下落到终态可见。新增时长 / 距离令牌要同时在 `admin.css` 与 `portal.css` 的契约里绑定并保持两表面分叉。
 
@@ -150,7 +150,7 @@ index.html                内联防闪烁脚本：React 挂载前恢复上次的
 
 **加一个全局状态**：`types/` 定义类型 → `constants/` / `lib/` 放常量与基础设施 → `stores/xxxStore.ts` 建 zustand store → `hooks/useXxx.ts` 暴露读写入口。组件、页面只 import hook。
 
-**加一个基础组件**：按 `docs/reference/design-system.md` §6 规格在 `components/ui/` 新建（只消费契约角色：`bg-surface` `text-ink` `border-line` `bg-accent` `rounded-*` `font-display` `shadow-card` 等，圆角与颜色随表面自动解析；表单控件复用 `fieldStyles.ts` 的 `fieldClassName`；焦点由全局 `:focus-visible` 兜底，浮层组件必须自己处理初始焦点、焦点归还、Esc / 外部点击与 portal，参考 `Dialog.tsx` / `DropdownMenu.tsx`）。不要在 `ui/` 里 import 业务常量、store 或表面专属令牌。
+**加一个基础组件**：按 `docs/reference/design-system.md` §6 规格在 `components/ui/` 新建（只消费契约角色：`bg-surface` `text-ink` `border-line` `bg-primary` `rounded-*` `font-display` `shadow-card` 等，圆角与颜色随表面自动解析；表单控件复用 `fieldStyles.ts` 的 `fieldClassName`；焦点由全局 `:focus-visible` 兜底，浮层组件必须自己处理初始焦点、焦点归还、Esc / 外部点击与 portal）。**新增模态浮层不要重写模态行为**：用 `hooks/useModalOverlay` 拿焦点圈定 / 归还、多层滚动锁、Esc 与叠层裁决，外观复用 `components/ui/overlayShared.ts` 的扁平头部 / 主体 / 底栏类名与遮罩按下处理，并加进 `scripts/check-ui.mjs` 的 `PRIMITIVE_FILES`；现有浮层族（Dialog / ConfirmDialog / Sheet / SectionedDialog / CommandPalette）可直接组合或参照。不要在 `ui/` 里 import 业务常量、store 或表面专属令牌。
 
 **加一个表面专属组件**：放在 `pages/portal/` 或 `pages/admin/`，直接使用所属表面令牌（`portal-*` / `admin-*`）；需要给共享原语换几何时通过 `className` 传标准类（如 Portal CTA `h-12 rounded-xl`），不要 fork 原语。
 
@@ -166,6 +166,6 @@ index.html                内联防闪烁脚本：React 挂载前恢复上次的
 | `npm run build` | 主题一致性校验 + 设计系统护栏 + `tsc --noEmit` + `vite build` |
 | `npm run typecheck` | 仅类型检查 |
 | `npm run check:themes` | 校验 `admin.css` / `portal.css` / `docs/reference/themes.md` / `PORTAL_BRAND_PREVIEW` / `THEMES.preview` / `index.html` 是否同步 |
-| `npm run check:ui` | 校验 Portal 固定品牌与 Admin 3 套主题 × 明暗的 692 组对比度、Portal 品牌锁定（禁止 `[data-theme=]`）、表面分叉（含 `--duration-base` / `--ease-enter`）、动效契约与死动画令牌、`data-motion` 规则、源码守卫（裸色值 / 局部令牌 / 主题 id 字面量 / 跨表面误用 / 越界 `!important` / 未登记任意值 / 重复原语） |
+| `npm run check:ui` | 校验 Portal 固定品牌与 Admin 3 套主题 × 明暗的 788 组对比度、Portal 品牌锁定（禁止 `[data-theme=]`）、表面分叉（含 `--duration-base` / `--ease-enter`）、动效契约与死动画令牌、`data-motion` 规则、源码守卫（裸色值 / 局部令牌 / 主题 id 字面量 / 跨表面误用 / 越界 `!important` / 未登记任意值 / 重复原语） |
 | `npm run preview` | 预览 `dist/` |
 | `node scripts/scaffold.mjs <目录> [...]` | 复制骨架到新项目并写入项目身份 |

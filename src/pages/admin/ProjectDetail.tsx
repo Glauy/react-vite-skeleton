@@ -126,7 +126,7 @@ export function ProjectDetail({
           >
             项目动态
           </h2>
-          <span className="text-xs tabular-nums text-admin-ink-muted">
+          <span className="text-xs tabular-nums text-admin-ink-subtle">
             {related.length} 条
           </span>
         </div>
@@ -146,7 +146,7 @@ export function ProjectDetail({
                   <span className="text-admin-ink-muted"> {item.action} </span>
                   <span className="font-medium">{item.target}</span>
                 </p>
-                <p className="shrink-0 text-xs tabular-nums text-admin-ink-muted">
+                <p className="shrink-0 text-xs tabular-nums text-admin-ink-subtle">
                   {item.time}
                 </p>
               </li>

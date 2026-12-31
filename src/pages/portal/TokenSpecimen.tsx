@@ -11,12 +11,14 @@ const TABS: readonly SegmentedOption<SpecimenTab>[] = [
 ]
 
 const SURFACE_LAYERS = [
-  { token: 'portal-paper', role: '冷白纸面底', contrast: '基底', swatch: 'bg-portal-paper' },
-  { token: 'portal-card', role: '主标本浮纸', contrast: '1.05:1', swatch: 'bg-portal-card' },
-  { token: 'portal-inset', role: '凹槽对比带', contrast: '1.12:1', swatch: 'bg-portal-inset' },
-  { token: 'portal-brand', role: '墨钴品牌锚', contrast: '9.6:1', swatch: 'bg-portal-brand' },
-  { token: 'portal-highlight', role: '赤陶编辑高亮', contrast: '4.7:1', swatch: 'bg-portal-highlight' },
-  { token: 'portal-inverse', role: '墨黑收尾带', contrast: '14.5:1', swatch: 'bg-portal-inverse' },
+  { token: 'portal-canvas', role: '冷白纸面底', contrast: '基底', swatch: 'bg-portal-canvas' },
+  { token: 'portal-surface', role: '主标本浮纸', contrast: '1.05:1', swatch: 'bg-portal-surface' },
+  { token: 'portal-well', role: '凹槽对比带', contrast: '1.12:1', swatch: 'bg-portal-well' },
+  { token: 'portal-primary', role: '墨钴品牌锚', contrast: '9.6:1', swatch: 'bg-portal-primary' },
+  { token: 'portal-primary-container', role: '品牌浅底容器', contrast: '1.12:1', swatch: 'bg-portal-primary-container' },
+  { token: 'portal-tertiary', role: '赤陶编辑高亮', contrast: '4.7:1', swatch: 'bg-portal-tertiary' },
+  { token: 'portal-tertiary-container', role: '高亮浅底容器', contrast: '1.10:1', swatch: 'bg-portal-tertiary-container' },
+  { token: 'portal-inverse-surface', role: '墨黑收尾带', contrast: '14.5:1', swatch: 'bg-portal-inverse-surface' },
 ] as const
 
 const RADIUS_RULER = [
@@ -41,12 +43,12 @@ export function TokenSpecimen() {
   return (
     <aside
       aria-label="Portal 品牌视觉样张"
-      className="rounded-lg border border-portal-rule bg-portal-card p-5 shadow-portal-card dark:shadow-portal-top sm:p-6"
+      className="rounded-lg border border-portal-line bg-portal-primary-container p-5 shadow-portal-card dark:shadow-portal-top sm:p-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-portal-rule pb-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-portal-line pb-3.5">
         <div className="flex items-baseline gap-2.5">
           <span className="text-xs font-medium text-portal-ink">视觉样张</span>
-          <code className="font-mono text-xs text-portal-ink-soft">portal.css</code>
+          <code className="font-mono text-xs text-portal-ink-muted">portal.css</code>
         </div>
 
         <SegmentedControl
@@ -60,34 +62,34 @@ export function TokenSpecimen() {
 
       {tab === 'type' ? (
         <div key="type" className="animate-panel-enter mt-5 space-y-5">
-          <div className="border-b border-portal-rule pb-5">
-            <p className="font-mono text-xs text-portal-ink-soft">
+          <div className="border-b border-portal-line pb-5">
+            <p className="font-mono text-xs text-portal-ink-muted">
               Fraunces · Noto Serif SC · 600
             </p>
             <p className="mt-2 font-editorial text-2xl leading-snug text-portal-ink sm:text-3xl">
               纸面、墨色与<mark className="editorial-mark">克制秩序</mark>。
             </p>
-            <p className="mt-2 font-editorial text-base text-portal-brand-ink">
-              Editorial Serifs · <span className="text-portal-highlight">Warm Accent</span> · 640ms
+            <p className="mt-2 font-editorial text-base text-portal-primary-text">
+              Editorial Serifs · <span className="text-portal-tertiary">Warm Accent</span> · 640ms
             </p>
           </div>
 
-          <dl className="divide-y divide-portal-rule text-xs">
+          <dl className="divide-y divide-portal-line text-xs">
             <div className="flex items-baseline justify-between gap-4 py-2.5">
-              <dt className="text-portal-ink-soft">界面正文</dt>
+              <dt className="text-portal-ink-muted">界面正文</dt>
               <dd className="text-right font-sans text-sm text-portal-ink">
                 Inter · Noto Sans SC 16px
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 py-2.5">
-              <dt className="text-portal-ink-soft">数据标尺</dt>
+              <dt className="text-portal-ink-muted">数据标尺</dt>
               <dd className="text-right font-mono tabular-nums text-portal-ink">
                 JetBrains Mono · 14.5 : 1
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 pt-2.5">
-              <dt className="text-portal-ink-soft">编辑节奏</dt>
-              <dd className="text-right font-mono tabular-nums text-portal-highlight">
+              <dt className="text-portal-ink-muted">编辑节奏</dt>
+              <dd className="text-right font-mono tabular-nums text-portal-tertiary">
                 140 / 220 / 420 / 640ms
               </dd>
             </div>
@@ -96,30 +98,31 @@ export function TokenSpecimen() {
       ) : null}
 
       {tab === 'roles' ? (
-        <div key="roles" className="animate-panel-enter mt-5">
+        // 色板内衬纸白底：primary-container 色块若直接铺在品牌浅底卡上会融进底色
+        <div key="roles" className="animate-panel-enter mt-5 rounded-md bg-portal-surface p-3.5">
           <div
             aria-hidden
-            className="flex h-3 w-full overflow-hidden rounded-sm border border-portal-rule"
+            className="flex h-3 w-full overflow-hidden rounded-sm border border-portal-line"
           >
             {SURFACE_LAYERS.map((layer) => (
               <span key={layer.token} className={cn('h-full flex-1', layer.swatch)} />
             ))}
           </div>
-          <ul className="mt-4 divide-y divide-portal-rule border-t border-portal-rule text-xs">
+          <ul className="mt-4 divide-y divide-portal-line border-t border-portal-line text-xs">
             {SURFACE_LAYERS.map((layer) => (
               <li key={layer.token} className="flex items-center justify-between gap-3 py-2.5">
-                <div className="flex min-w-0 items-center gap-2.5">
+                <div className="flex min-w-0 flex-1 items-center gap-2.5">
                   <span
                     aria-hidden
                     className={cn(
-                      'size-3.5 shrink-0 rounded-sm border border-portal-rule',
+                      'size-3.5 shrink-0 rounded-sm border border-portal-line',
                       layer.swatch,
                     )}
                   />
-                  <code className="truncate font-mono text-portal-ink">{layer.token}</code>
+                  <code className="truncate font-mono text-xs text-portal-ink">{layer.token}</code>
                 </div>
                 <div className="flex shrink-0 items-baseline gap-3">
-                  <span className="text-portal-ink-soft">{layer.role}</span>
+                  <span className="text-portal-ink-muted">{layer.role}</span>
                   <span className="w-12 text-right font-mono tabular-nums text-portal-ink">
                     {layer.contrast}
                   </span>
@@ -144,14 +147,14 @@ export function TokenSpecimen() {
                   className={cn(
                     'flex flex-col items-center gap-2 rounded-md border p-3 text-center transition-colors duration-fast focus-visible:outline-2 focus-visible:outline-portal-focus',
                     selected
-                      ? 'border-portal-brand-ink bg-portal-wash text-portal-ink'
-                      : 'border-portal-rule bg-portal-paper text-portal-ink-soft hover:border-portal-rule-strong hover:text-portal-ink',
+                      ? 'border-portal-primary-text bg-portal-selected text-portal-ink'
+                      : 'border-portal-line bg-portal-canvas text-portal-ink-muted hover:border-portal-line-strong hover:text-portal-ink',
                   )}
                 >
                   <span
                     aria-hidden
                     className={cn(
-                      'size-8 border-2 border-portal-brand-ink bg-portal-card',
+                      'size-8 border-2 border-portal-primary-text bg-portal-surface',
                       item.className,
                     )}
                   />
@@ -163,19 +166,19 @@ export function TokenSpecimen() {
             })}
           </div>
 
-          <div className="flex items-baseline justify-between gap-3 border-t border-portal-rule pt-3.5 text-xs">
-            <code className="font-mono text-portal-brand-ink">{activeRadius.token}</code>
-            <span className="text-portal-ink-soft">{activeRadius.usage}</span>
+          <div className="flex items-baseline justify-between gap-3 border-t border-portal-line pt-3.5 text-xs">
+            <code className="font-mono text-portal-primary-text">{activeRadius.token}</code>
+            <span className="text-portal-ink-muted">{activeRadius.usage}</span>
           </div>
-          <p className="font-mono text-xs tabular-nums text-portal-ink-soft">
+          <p className="font-mono text-xs tabular-nums text-portal-ink-muted">
             对比 Admin 工作台：4 / 6 / 8 / 10px
           </p>
         </div>
       ) : null}
 
-      <div className="mt-5 flex items-center justify-between gap-3 border-t border-portal-rule pt-3.5 text-xs text-portal-ink-soft">
+      <div className="mt-5 flex items-center justify-between gap-3 border-t border-portal-line pt-3.5 text-xs text-portal-ink-muted">
         <span>品牌锁定：不随后台主题变化</span>
-        <span className="font-mono tabular-nums text-portal-brand-ink">1 品牌 · 2 明暗</span>
+        <span className="font-mono tabular-nums text-portal-primary-text">1 品牌 · 2 明暗</span>
       </div>
     </aside>
   )

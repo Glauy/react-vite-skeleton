@@ -1,64 +1,57 @@
 # ux-ui-craft · 总览与阅读地图
 
-> 版本 **4.5.0** · **统一 UX/UI 架构与状态触发引擎**（精简 `SKILL.md` 四支柱三泳道调度台 + 零依赖结构化检索脚本 + 分层按需参考手册）。  
-> **用法**：永远先读 [`../SKILL.md`](../SKILL.md) 判定任务属于 **泳道 A（新建/整页改版）/ 泳道 B（局部功能/组件迭代）/ 泳道 C（只读审查）**；只有泳道 A（及局部 L2 重构）才运行 `scripts/query-cards.mjs` 精准召回 1 套原型 + 2–5 张卡，**不要把 222 张卡一次性全读进上下文，也不要在泳道 B 杀鸡用牛刀**。
+> 版本 **4.6.0** · **原则驱动的 UX/UI 设计、手感与审查引擎**（精简 `SKILL.md` 三泳道调度台 + **不可豁免核心原则层** + 按需参考检索脚本 + 分层参考手册）。  
+> **用法**：永远先读 [`../SKILL.md`](../SKILL.md) 判定任务属于 **泳道 A（新建/整页改版）/ 泳道 B（局部功能/组件迭代）/ 泳道 C（只读审查）**。**所有视觉方向与形态推导先过核心原则，设计点卡库与原型只在需要局部参考时按需检索**，绝不从 222 张卡反推页面。
 
 ## 1. 一句话定位
 
-**UX 优先、四支柱闭环的统一 UX/UI 设计与审查引擎**：将 **① 规则与地基**（Gate S / WCAG）→ **② 方向与品牌隔离**（Gate A / B1 + Portal 品牌锁定）→ **③ 形态组装、手感与连续性**（10 套整页原型 + 222 张索引卡 / 工作台直接操纵标准 / Gate M）→ **④ 独立双镜头终审**（UX 启发式 6 问 + 7 维视觉终审 / Gate B2）串联为单一可执行闭环。
+**原则（Why）先行、技法（How）支撑、样例（Reference）可选、硬底线（Floor）兜底**的统一 UX/UI 引擎：
+- **① 核心设计原则（P1–P10）** 负责定主次重心、图底明度、接近分组、字阶反差、色彩面积、状态双编码、材质 Z 轴、信息减法、反馈连续与可用性底线，并裁决一切冲突；
+- **② 场景技法与工程契约（Token/WCAG/组件状态/动效曲线）** 把原则翻译成宿主项目可落地的参数；
+- **③ 设计点与原型样例（222 卡 + 10 原型）** 仅作局部构图与交互机制的按需参考，可借槽位、可改造、可不命中；
+- 最后用**同一套原则尺子**做 UX + 视觉双镜头实机终审，防止“脚本全绿即好看”的幻觉。
 
-## 2. 相比传统“禁止清单型”UI Skill 的差异
+## 2. v4.6.0 相比旧版（设计点/卡片驱动）的核心修正
 
-| 维度 | 传统 UI Skill | `ux-ui-craft` v4.5.0 |
+| 维度 | 旧模式病灶 | `ux-ui-craft` v4.6.0 |
 | --- | --- | --- |
-| 任务缩放 | 全流程一锅煮，小改动也被重流程拖慢 | **三条任务泳道**：Create 走整页原型与形态卡；Fast-Track Iterate 直抓工作台惯例与直接操纵手感；Audit 强制红队只读 |
-| 核心驱动 | 列出禁用套路 + 模糊审美词 | **正向形态语法**（`Structure × Interaction × Evidence × Craft`）+ **呼吸感五杠杆** + **Portal vs Operate 品牌隔离** |
-| 设计点利用 | 堆在大文档里靠 AI 自觉参考 | **状态触发 + `query-cards.mjs` CLI**，按 Surface/内容类型/任务毫秒级召回 1–5 张卡 + `[TOKEN_REMAP]`/`[VOLUME]` 自动清洗 |
-| 终审门禁 | 重视觉轻 UX，Builder 自写自吹 | **双镜头独立终审**：先过 `Lens 0` UX 启发式与产品常识 6 问，再过 7 维画家视觉终审 + 实机证据门槛 |
+| 原则的地位 | 工艺准则被降级为“选完形态后只校验”“每次挑 4–8 条”，底层因果律缺席 | **10 条核心原则不可豁免、参与生成空间骨架**，并配有 S0–S4 冲突仲裁优先级 |
+| 形态来源 | Stage 3 强制查原型与检索卡，原型 prompt 写“结构严格为…”，把参考当模板 | **任务 + 数据拓扑 + 原则直接推导为默认路径**；原型只是参考槽位顺序，可增删调序 |
+| 图底与明度 | 一边要求画布 `L ≥ 97.5%`，一边要求侧栏压暗 3%–4%，白卡零影，再因纯 `border-y` 判 MAJOR，形成死循环 | **A 陪衬后退 / B 纸底白卡 / C 开放无框三种图底策略**任选；高亮画布下用「主面纯白提亮 + 浅轮廓边 + 双层柔影」 |
+| 局部经验固化 | 状态文字必须深墨只点着色、6px 圆点、border 与 shadow 绝对互斥、相邻区块必须换布局家族 | 回归原则：状态**颜色+文字双编码同轨**；边界与柔影按 **Z 轴协同**；同质系列允许一致版式 |
+| 事故补丁膨胀 | 把 `undefined` NaN、BrandMark 悬浮、设置必须左下弹窗等特定项目补丁塞进 Lens 0 与一票否决 | **事故代码 bug 单列工程自检/缺陷清单**；入口位置与窄轨交互作为“推荐默认”服从产品既有 IA；FATAL/MAJOR 只对应真实 UX 与核心原则 |
+| 语义 HTML 态度 | 把 `<dl>`/`<table>` 平铺视为低级默认，逼 AI 给参数表套叠卡装置 | 语义标签与视觉品质解耦：`plain-by-intent` 是正当声明，精良排印的表格/`dl` 在 Operate/Read 完全专业 |
 
 ## 3. 文件地图与按需加载顺序
 
-| 层次 | 文件 | 解决什么 | 何时读 |
+| 层级 | 文件 | 解决什么 | 何时读 |
 | --- | --- | --- | --- |
-| 入口 | [`../SKILL.md`](../SKILL.md) | 四支柱优先级、**三条任务泳道**、检索命令、按需地图、5 问自查（精简调度台） | 每次开始 |
-| 索引 | [`cards-index.json`](cards-index.json) | 222 张索引卡的结构化检索元数据（由 `scripts/build-index.mjs` 从卡库自动生成） | 由 `query-cards.mjs` 读取，无需手读 |
-| 原型 | [`page-archetypes.json`](page-archetypes.json) | 10 套非业务相关整页组装原型（有序槽位 / 极性节奏 / 防冲突红线） | 由 `query-cards.mjs --archetype` 读取 |
-| 工具 | [`../scripts/query-cards.mjs`](../scripts/query-cards.mjs) | 按原型 / Surface / Content / Task / Structure / Interaction / Style 检索 | **Stage 3 必执行** |
-| 工具 | [`../scripts/build-index.mjs`](../scripts/build-index.mjs) | 扫描 `design-points/01..07-*.md` 重建 `cards-index.json` | 增删改卡后 |
-| 工具 | [`../scripts/validate-skill.mjs`](../scripts/validate-skill.mjs) | 校验 0 断链、版本一致、`SKILL.md` 体积预算、222 卡与原型引用完整 | 修改 skill 后 |
-| 工具 | [`../scripts/audit-ui.mjs`](../scripts/audit-ui.mjs) | 可移植 TSX/CSS 静态检测（裸色值/小输入框/缺减弱动效/跨表面泄漏/软底比例） | **Stage 5 / Gate B2 必跑** |
-| 配方 | [`design-recipes.json`](design-recipes.json) | 8 套视觉方向配方（字体配对 / 流体字阶 / 色板温度 / 圆角人格 / 色彩契约 / 8 精修动词） | 新建无品牌项目起步时 |
-| 0 | 本文件 `overview.md` | 定位、文件地图、术语、冲突裁决、维护约定 | 第一次使用或维护时 |
-| 1 | [`design-system-and-tokens.md`](design-system-and-tokens.md) | Stage 0.5 Foundation Audit / Decision / Contract / Gate S | 旧项目/改 token/大建前 |
-| 2 | [`ux-architecture-playbook.md`](ux-architecture-playbook.md) | Stage 1 UX/IA、§6.5 交互形式、§6.6 Focus、§6.7–6.10 真实场景/WCAG、§9 门卫规范 | Create/Optimize/Redesign |
-| 3 | [`surface-component-playbook.md`](surface-component-playbook.md) | 多 Surface 边界、Utility、单组件 8 状态、Operate/Workbench 壳层与移动端 | 多 Surface/后台/组件/移动 |
-| 4 | [`optimization-playbook.md`](optimization-playbook.md) | 八维诊断、L1–L4、§4.3 审美上限升级、§4.4 整体视觉方向升级、报告模板 | Optimize/Redesign/Audit |
-| 5 | [`modern-craft-floor.md`](modern-craft-floor.md) | Direction Plan、2026 AI 套路、Hard Floor、例外协议、Gate 0–4 与 §5 UI Rubric | Gate B1 / B2 视觉审查 |
-| 5.15 | [`visual-direction-and-materiality.md`](visual-direction-and-materiality.md) | **视觉方向 7 决定因素 + 数字材质语言**（饰面/边界/光影/倒角/触觉物理与互斥） | 定调视觉方向与材质时 |
-| 5.2 | [`color-direction-playbook.md`](color-direction-playbook.md) | 高明度微染画布、墨色透明阶梯、单强调色统治、去胶囊状态与五轴主题人格 | 定调色彩方向/去模板感时 |
-| 5.25 | [`image-art-direction.md`](image-art-direction.md) | 去 AI 感编辑摄影五条红线（物理光学 / 负空间 / 单向光 / 三不拍 / 极性锁定） | 生成或筛选配图提示词时 |
-| 5.3 | [`anti-cheapness-critique.md`](anti-cheapness-critique.md) | **Stage 5 双镜头终审**：UX 启发式 6 问 + 7 维画家镜头 / 定级处方 / PASS·REWORK 门禁 | **每次完稿与纯审查必读** |
-| 5.4 | [`before-after-patterns.md`](before-after-patterns.md) | 常见反模式前后对照与多断点视觉自检清单 | Stage 4–5 复盘与验收 |
-| 5.5 | [`motion-and-choreography.md`](motion-and-choreography.md) | Stage 2.5 Motion Plan、反馈/连续性/编排、减弱动效、Gate M | 任何动效/切换/浮层/滚动 |
-| 6 | [`design-model.md`](design-model.md) | **设计模型唯一权威**：Region Profile / 4 槽位 Form Grammar / Region Inventory / 无卡兜底 | **Stage 3 第一步必读** |
-| 6.2 | [`page-archetypes.md`](page-archetypes.md) | 10 套非业务相关整页组合蓝图与 5 条组装铁律 | 新建/重排整页节奏时 |
-| 6.5 | [`content-type-routing.md`](content-type-routing.md) | 14 类内容类型 × Surface 速查表与对应 `query-cards.mjs` 命令 | **Stage 3 检索速查** |
-| 7 | [`core-design-points.md`](core-design-points.md) | 30 条工艺准则（质量镜头）+ 反默认公理（31 号条款） | 形态选定后细化与校验 |
-| 8 | [`design-points/overview.md`](design-points/overview.md) + 7 维度文件 | 222 张形态与元素卡原始正文（202 区域 + 20 工作台/状态/元素） | 仅通过 `query-cards.mjs --slug` 精确读取 |
+| 入口 | [`../SKILL.md`](../SKILL.md) | 三层知识边界、三条任务泳道、检索 CLI、按需地图、交付 5 问 | 每次开始 |
+| **核心原则（最高）** | [`principles/core-design-principles.md`](principles/core-design-principles.md) | **P1–P10 定律 + 推导式 + 提示词 + 反例 + 数据拓扑推导表 + S0–S4 冲突仲裁** | **泳道 A Stage 2 与泳道 C 必读全文；泳道 B 按需读对应原则** |
+| 模型 | [`design-model.md`](design-model.md) | Region Profile / 数据拓扑 × 四槽位 Form Grammar / Region Inventory / 原则正常推导协议 | Stage 3 形态落位时 |
+| 硬底线 | [`design-system-and-tokens.md`](design-system-and-tokens.md) · [`ux-architecture-playbook.md`](ux-architecture-playbook.md) · [`modern-craft-floor.md`](modern-craft-floor.md) | Gate S Token 三层与迁移 / UX-IA-Focus-WCAG / Hard Floor 与 Direction Plan | 旧项目地基、Stage 0.5–1、B1/B2 |
+| 技法与手感 | [`visual-direction-and-materiality.md`](visual-direction-and-materiality.md) · [`color-direction-playbook.md`](color-direction-playbook.md) · [`surface-component-playbook.md`](surface-component-playbook.md) · [`motion-and-choreography.md`](motion-and-choreography.md) | 7 方向因素与材质 Z 轴 / 色彩面积与双编码 / 组件 8 状态与拖拽工程自检 / 反馈连续与编排 | 翻译空间骨架、落组件与动效时 |
+| 技法与起步 | [`design-recipes.json`](design-recipes.json) · [`image-art-direction.md`](image-art-direction.md) · [`core-design-points.md`](core-design-points.md) | 8 套起步字体/字阶/材质配方 / 去 AI 摄影五红线 / 30+1 条深化镜头与场景技法 | 新建起步、配图、局部精修深化 |
+| 按需样例 | [`page-archetypes.md`](page-archetypes.md) · [`page-archetypes.json`](page-archetypes.json) · [`content-type-routing.md`](content-type-routing.md) · [`design-points/overview.md`](design-points/overview.md) | 10 套参考整页原型 / 222 卡检索路由 / 卡库维度说明 | **按需参考时**（陌生局部、特殊装置、用户点名、反默认） |
+| 诊断与终审 | [`anti-cheapness-critique.md`](anti-cheapness-critique.md) · [`optimization-playbook.md`](optimization-playbook.md) · [`before-after-patterns.md`](before-after-patterns.md) | **双镜头原则审查与定级处方** / 八维审计与 L1–L4 干预 / 前后对照与多断点 | 泳道 C 必读、Optimize/Audit |
+| 工具 | [`../scripts/query-cards.mjs`](../scripts/query-cards.mjs) · [`../scripts/build-index.mjs`](../scripts/build-index.mjs) · [`../scripts/validate-skill.mjs`](../scripts/validate-skill.mjs) · [`../scripts/audit-ui.mjs`](../scripts/audit-ui.mjs) | 按需检索卡与原型 / 由正文重建 `cards-index.json` / 0 断链·版本·原则层·体积校验 / 静态卫生扫雷 | 检索时 / 改卡后 / 改 skill 后必跑 / 终审前 |
 
 ## 4. 关键术语
 
-- **Region Profile（区域画像）**：`Surface × Content Kind × User Task × Volume & State × Constraints`。
-- **Form Grammar（形态语法）**：`Structure Anchor × Interaction Model × Evidence Layer × Craft Treatment` 四个正交槽位。
-- **Form Cards（形态与元素卡，222 张）**：去品牌、去行业的构图与元素实例（202 区域 + 20 工作台/状态/元素），可整卡参考也可只借单个槽位；通过 `cards-index.json` 100% 可检索。
-- **Dual-Lens Critique（双镜头终审）**：完稿后切换红队只读视角，先过 UX 启发式与产品常识 6 问（品牌隔离/入口位置/静止锚点/直接操纵/可逆路径/真机证据），再过 7 维画家视觉终审，输出 `FATAL/MAJOR/MINOR` 处方并强制返工归零。
-- **Page Archetypes（整页组装原型，10 套）**：定义章节顺序、极性交替、动效预算、槽位门槛与防冲突红线的纯提示词蓝图；通过 `page-archetypes.json` 可查询。
-- **Craft Criteria（工艺准则，30 条）**：质量镜头（焦点/比例/空间/字体/色彩/动效/状态/文案/适配/系统），只校验不选形态。
-- **Region Inventory（区域形态清单）**：逐区域记录画像、形态槽位、召回卡或 `plain-by-intent` 理由的过程产物。
-- **Gate S / A / B1 / M / B2（B2-P）**：Design System / UX Focus / Visual Direction / Motion & Continuity / Visual Craft & Render（或 Prompt-only 规格评审）五道独立门卫。
+- **Core Design Principles（核心设计原则，10 条）**：跨场景底层因果律（P1 焦点重心、P2 图底明度、P3 接近律、P4 尺度排印、P5 色彩面积、P6 状态双编码、P7 材质 Z 轴、P8 减法真实、P9 反馈连续、P10 可用性与情境适配），不可豁免。
+- **冲突仲裁（S0–S4）**：`S0 真实/WCAG/Token 契约/状态闭环 > S1 主任务与效率 > S2 可读性（接近律/字阶/双编码） > S3 图底秩序与材质 > S4 风格花样与样例参考`。
+- **Spatial Contract（原则空间契约）**：Stage 2 写出的 6 行骨架决策（重心/图底/接近律/字阶色彩账本/状态材质/减法清单），先于任何参考卡检索。
+- **Data Topology（数据拓扑）**：内容的结构关系（并列指标、键值属性、明细记录、主从集合、时间事件、多案对照、流程步骤、层级树），用于决定自然几何骨架。
+- **Region Profile / Form Grammar**：区域画像（Surface × 主任务 × 数据拓扑 × 体量状态 × 约束）与四槽位（Structure × Interaction × Evidence × Craft）。
+- **Form Cards / Page Archetypes（222 张参考卡 / 10 套原型）**：去品牌化的局部与整页**参考样例**；卡正文只存于 `design-points/01..07-*.md`，`cards-index.json` 由 `build-index.mjs` 派生，**严禁手改 JSON**。
+- **Dual-Lens Critique（双镜头终审）**：Lens 0 通用 UX 启发式 6 问 + Lens 1–7 核心原则视觉镜头，输出 `FATAL / MAJOR / MINOR` 处方；代码 bug 单列缺陷清单，项目特定位置偏好不充当审美一票否决。
+- **Gate S / A / B1 / M / B2（B2-P）**：Token 地基 / UX Focus / 原则与视觉方向 / 动效连续 / 视觉工艺与实机渲染（或 Prompt-only 规格评审）门卫。
 
-## 5. 维护约定
+## 5. 维护约定（防止再次退化成卡片驱动或禁令驱动）
 
-- **为什么有 `scripts/`**：本 skill 的检索对象达到 222 张卡、体量 600+ KB；无脚本仅靠自然语言检索会导致超过一半卡片沦为孤岛、上下文被无关卡污染。零依赖 Node 脚本负责建索引、按状态与整页原型精确召回、静态检测与校验完整性。
-- **单源真相**：卡片正文只留在 `references/design-points/01..07-*.md`；`references/cards-index.json` 由 `scripts/build-index.mjs` 派生，严禁手改 JSON。
-- **校验门禁**：每次增删改卡片或调整文档后，必须运行 `node .agents/skills/ux-ui-craft/scripts/build-index.mjs && node .agents/skills/ux-ui-craft/scripts/validate-skill.mjs`（保证 0 断链、版本统一、`SKILL.md` ≤18 KB、222/222 全索引与原型引用 100% 合法）。
+1. **原则与样例严格分家**：新的底层因果律沉淀进 `principles/core-design-principles.md`；某个特定项目/特定区域的构图巧思只进 `design-points/` 参考卡或案例反模式，**不得直接升级为全局硬禁令**。
+2. **禁止用事故补丁替代原则**：线上出了视觉或交互事故，先抽象出它违背的是哪条 P1–P10 原则或 S0 底线；若只是代码边界 bug（如数值合并 `undefined`），写进工程自检与测试，不写进审美 Lens。
+3. **改文档不硬编码互殴数字**：写比例时标明“宿主契约优先 / 起始参考区间”，避免再出现画布亮度上限与侧栏压暗幅度数学上不可同时满足的条款。
+4. **单源真相与校验门禁**：卡片正文只改 `design-points/01..07-*.md`，改完运行：
+   `node .agents/skills/ux-ui-craft/scripts/build-index.mjs && node .agents/skills/ux-ui-craft/scripts/validate-skill.mjs`
+   校验覆盖：0 断链、`SKILL.md` ≤18 KB、frontmatter 描述 ≤200 字符、版本一致、**核心原则手册存在且 P1–P10 完整并被 `SKILL.md` 引用**、222/222 卡索引与原型引用闭环合法。

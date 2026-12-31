@@ -67,8 +67,8 @@ export function MotionLab() {
   }
 
   return (
-    <div className="min-w-0 rounded-lg border border-portal-rule bg-portal-card p-5 shadow-portal-card dark:shadow-portal-top sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-portal-rule pb-4">
+    <div className="min-w-0 rounded-lg border border-portal-line bg-portal-surface p-5 shadow-portal-card dark:shadow-portal-top sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-portal-line pb-4">
         <SegmentedControl
           ariaLabel="切换物理节奏"
           options={RHYTHM_OPTIONS}
@@ -87,9 +87,9 @@ export function MotionLab() {
         </button>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 text-xs text-portal-ink-soft">
+      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 text-xs text-portal-ink-muted">
         <span>点击任意卡片置顶为首位，观察 FLIP 物理滑移。</span>
-        <code className="font-mono tabular-nums text-portal-brand-ink">{timing.spec}</code>
+        <code className="font-mono tabular-nums text-portal-primary-text">{timing.spec}</code>
       </div>
 
       <div ref={gridRef} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -104,29 +104,29 @@ export function MotionLab() {
               className={cn(
                 'min-w-0 cursor-pointer rounded-md border p-4 text-left transition-colors duration-fast focus-visible:outline-2 focus-visible:outline-portal-focus',
                 isLead
-                  ? 'border-portal-brand-ink bg-portal-wash'
-                  : 'border-portal-rule bg-portal-paper hover:border-portal-rule-strong hover:bg-portal-inset',
+                  ? 'border-portal-primary-text bg-portal-selected'
+                  : 'border-portal-line bg-portal-canvas hover:border-portal-line-strong hover:bg-portal-well',
               )}
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span
                   aria-hidden
-                  className="font-editorial text-2xl leading-none tabular-nums text-portal-highlight"
+                  className="font-editorial text-2xl leading-none tabular-nums text-portal-ink-subtle"
                 >
                   {beat.index}
                 </span>
-                <span className="font-mono text-xs text-portal-ink-soft">
+                <span className="font-mono text-xs text-portal-ink-muted">
                   {isLead ? '首位' : `第 ${slot + 1} 格`}
                 </span>
               </div>
               <h3 className="mt-2 font-editorial text-lg text-portal-ink">{beat.title}</h3>
-              <p className="mt-1 text-xs leading-5 text-portal-ink-soft">{beat.detail}</p>
+              <p className="mt-1 text-xs leading-5 text-portal-ink-muted">{beat.detail}</p>
             </button>
           )
         })}
       </div>
 
-      <p className="mt-4 border-t border-portal-rule pt-3 text-xs leading-5 text-portal-ink-soft">
+      <p className="mt-4 border-t border-portal-line pt-3 text-xs leading-5 text-portal-ink-muted">
         仅驱动 <code className="font-mono text-portal-ink">transform</code> 与{' '}
         <code className="font-mono text-portal-ink">opacity</code>；开启「减弱动效」后自动跳过过渡，直接落定终态。
       </p>

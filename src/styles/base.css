@@ -23,7 +23,7 @@
     background-color: var(--canvas);
     color: var(--ink);
     font-family: var(--font-sans);
-    caret-color: var(--accent-text);
+    caret-color: var(--primary-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -50,7 +50,7 @@
   }
 
   a {
-    color: var(--accent-text);
+    color: var(--primary-text);
     text-underline-offset: 3px;
   }
 

@@ -1,18 +1,22 @@
 {
-  "version": "4.5.0",
-  "note": "10 pure, non-business-specific full-page composition blueprints uniting Visual Direction (recipe + 5-axis personality + color direction + photo art direction), Ordered Design-Point Slots, Anti-Clash Rules, and Gate B2 Verification Checklists. Zero source code, zero brand/industry nouns, zero literal hex codes.",
+  "version": "4.6.0",
+  "note": "10 reference full-page composition archetypes (rhythm, slot relationships, anti-clash & checklists). Reference samples (S4), NOT strict templates: derive from core principles P1-P10 first, borrow/reorder/omit slots as content requires, and override clashing local details.",
   "assemblyLaws": [
-    "Polarity Breathing: alternate canvas, subtle surface, and at most one inverse dark band across the vertical scroll so adjacent sections never flatten into a single monotonous slab.",
-    "Rhythm Contrast: never place two identical layout grammars (e.g., two 3-column card grids or two centered text stacks) back-to-back.",
-    "Single Accent & Voice: keep one hero accent hue, one ink temperature, and one typographic voice across all assembled slots; remap every card into host project tokens.",
-    "Motion Budget: max 1 authored signature interaction + max 1 continuous ambient loop per page; surround dynamic sections with calm static anchors.",
-    "Visual + Structural Parity: lock photography optics, tonal polarity, and color temperature to the host recipe — never paste mismatched HDR stock photos or un-remapped card colors."
+    "Principles First: core principles P1-P10 (focus, ground receding, proximity, scale, color budget, dual-encoded status, Z-axis materiality, subtraction, continuity, usability) always override archetype slots and card details.",
+    "Ground & Rhythm: establish a clear figure-ground relationship and avoid monotonous slabs; polarity shifts (dark band) are an optional Persuade/Experience rhythm tool, never at the expense of legibility or token contracts.",
+    "Contextual Repetition: avoid purposeless repetition of identical card grids in persuasive narratives, but keep consistent layout grammar for homogeneous series (e.g. consecutive spec tables) where comparability matters.",
+    "Single Accent & Voice: keep one primary accent hue for focus actions, coherent ink temperature, and one typographic voice across slots; remap every card into host semantic tokens.",
+    "Motion & Volume Honesty: Operate stays loop-free and feedback-driven; Persuade caps authored moments; degrade column/slot counts to real content volume instead of fabricating data to fill templates."
   ],
   "archetypes": [
     {
       "id": "swiss-archive-showcase",
       "name": "冷峻瑞士展陈与作品档案",
-      "surfaces": ["experience", "persuade", "read"],
+      "surfaces": [
+        "experience",
+        "persuade",
+        "read"
+      ],
       "mood": "冷峻、精准、高留白、建筑级网格秩序，适合设计系统、作品档案、策展与研发项目站",
       "recommendedRecipe": "swiss-architectural",
       "personalityAxes": {
@@ -23,10 +27,10 @@
         "accent": "single technical accent for active markers and primary CTA only"
       },
       "colorDirection": {
-        "canvas": "高明度冷建筑微染白（L ≥ 97.5%，色相倾向 < 2%），拒绝发灰中明度底板",
+        "canvas": "高明度冷建筑微染白（高明度微染白（具体亮度服从宿主 Token 契约），色相倾向 < 2%），拒绝发灰中明度底板",
         "ink": "冷靛石墨主墨阶梯，所有次级文字、编号与 1px 发丝线均由主墨透明推导",
         "accent": "单一冷调技术强调色（深钴 / 松青 / 纯炭黑单色），零竞争辅助蓝",
-        "statusPresentation": "无框 6px 圆点 + 等宽短标签，禁用彩色圆角胶囊墙",
+        "statusPresentation": "颜色+文字双编码轻量状态（优先状态色点/图标配同语义文字，文字对比达标），常规态去胶囊汤，浅底徽章留给异常阻断",
         "softMixCeiling": "亮色 ≤ 10% / 暗色 ≤ 15%"
       },
       "photoDirection": {
@@ -96,17 +100,21 @@
       ],
       "verificationChecklist": [
         "全页常驻循环动画 ≤ 1 处，且悬停/减弱动效下可完全静止并保持清晰网格。",
-        "画布明度通透（L ≥ 97.5%），所有圆角锁定 2–6px，零手作涂鸦或多余药丸标签。",
+        "画布与前景图底关系清晰通透、大面积陪衬面不抢主工作面，所有圆角锁定 2–6px，零手作涂鸦或多余药丸标签。",
         "配图色温与负空间统一，无 HDR 锐化或伪文字界面图。",
         "末章与展陈区形成明暗反差，所有编号/指标均开启等宽数字对齐。",
         "390px 窄屏下 4 列巡展与透视云均优雅降级为 2 列网格且无横向溢出。"
       ],
-      "assemblyPromptTemplate": "为 {{target}} 构建「冷峻瑞士展陈与作品档案」整页：沿用宿主令牌与 swiss-architectural 视觉配方（高明度冷微染底、冷靛石墨墨阶、锐利 2–6px 圆角、单一技术强调色）。垂直节奏按「centered-opposing 首屏（全页唯一循环） → 纯排印分类词云 → 十字准线透视展陈云 → 缩略尺单件细读 → 深调发丝建筑页脚」递进。配图统一中画幅漫射光低饱和影调，章节间仅靠大留白与 1px 发丝线区隔，零卡片嵌套。"
+      "assemblyPromptTemplate": "【参考蓝图·非强制模板：先按核心原则 P1–P8 与宿主 Token 契约校准主焦点、图底明度与内容量，以下节奏可增删调整】为 {{target}} 构建「冷峻瑞士展陈与作品档案」整页：沿用宿主令牌与 swiss-architectural 视觉配方（高明度冷微染底、冷靛石墨墨阶、锐利 2–6px 圆角、单一技术强调色）。垂直节奏按「centered-opposing 首屏（全页唯一循环） → 纯排印分类词云 → 十字准线透视展陈云 → 缩略尺单件细读 → 深调发丝建筑页脚」递进。配图统一中画幅漫射光低饱和影调，章节间仅靠大留白与 1px 发丝线区隔，零卡片嵌套。"
     },
     {
       "id": "editorial-paper-journal",
       "name": "温润纸本刊物与品牌叙事",
-      "surfaces": ["persuade", "experience", "read"],
+      "surfaces": [
+        "persuade",
+        "experience",
+        "read"
+      ],
       "mood": "人文、克制、纸本呼吸感，适合品牌官网、独立出版、工作室与设计门户",
       "recommendedRecipe": "warm-paper-editorial",
       "personalityAxes": {
@@ -120,7 +128,7 @@
         "canvas": "微暖象牙纸白（L ≥ 95.5%，微染 < 2%），拒绝惨白胶带贴灰纸断层",
         "ink": "浓缩褐炭主墨阶梯，分隔线与极轻底槽带暖墨色相倾向",
         "accent": "低饱和植物/矿物/深靛单一强调色，仅用于标题语义锚词与唯一主行动",
-        "statusPresentation": "无框 6px 圆点 + 温润文字，禁止饱和色胶囊汤",
+        "statusPresentation": "颜色+文字双编码轻量状态（优先状态色点/图标配同语义文字，文字对比达标），常规态去胶囊汤，浅底徽章留给异常阻断",
         "softMixCeiling": "亮色 ≤ 12% / 暗色 ≤ 18%"
       },
       "photoDirection": {
@@ -195,12 +203,16 @@
         "横线纸基线在中英文混排下不穿线；全页零常驻循环动画。",
         "订阅校验输入字号 ≥ 16px，错误与确认均在页内原地清晰呈现。"
       ],
-      "assemblyPromptTemplate": "为 {{target}} 构建「温润纸本刊物与品牌叙事」整页：绑定 warm-paper-editorial 视觉配方（暖象牙微染纸底 L ≥ 95.5%、浓缩褐墨阶梯、单一低饱和强调色、6–16px 柔和圆角）。动线按「衬线刊头首屏 → 双色语义关键词宣言 → 正文内嵌显微预览视窗 → 行高锁定横线纸履历阵列 → 页内即输即校订阅收束」展开。配图遵循中画幅自然窗光暖调胶片质感，严禁中文伪斜体与重阴影。"
+      "assemblyPromptTemplate": "【参考蓝图·非强制模板：先按核心原则 P1–P8 与宿主 Token 契约校准主焦点、图底明度与内容量，以下节奏可增删调整】为 {{target}} 构建「温润纸本刊物与品牌叙事」整页：绑定 warm-paper-editorial 视觉配方（微暖象牙纸底（与白卡形成清晰图底）、浓缩褐墨阶梯、单一低饱和强调色、6–16px 柔和圆角）。动线按「衬线刊头首屏 → 双色语义关键词宣言 → 正文内嵌显微预览视窗 → 行高锁定横线纸履历阵列 → 页内即输即校订阅收束」展开。配图遵循中画幅自然窗光暖调胶片质感，严禁中文伪斜体与重阴影。"
     },
     {
       "id": "mineral-calm-diagnostic",
       "name": "矿物中性低焦虑与专业说明",
-      "surfaces": ["persuade", "operate", "read"],
+      "surfaces": [
+        "persuade",
+        "operate",
+        "read"
+      ],
       "mood": "平静、理性、低焦虑、高信任感，适合评估诊断、科学说明、高客单价专业服务",
       "recommendedRecipe": "mineral-calm-neutral",
       "personalityAxes": {
@@ -214,7 +226,7 @@
         "canvas": "低饱和矿石/石灰岩微暖浅底（L ≥ 96%），台阶面仅下沉 3% 明度",
         "ink": "温润矿物深炭墨，正文 ≥ 7:1 对比，辅助数据冷静退让",
         "accent": "单一低饱和植物/矿石主强调色，禁止刺眼促销红与额外信息蓝",
-        "statusPresentation": "无框 6px 圆点 + 明确短词，异常状态才允许柔和语义淡底",
+        "statusPresentation": "颜色+文字双编码轻量状态（优先状态色点/图标配同语义文字，文字对比达标），常规态去胶囊汤，浅底徽章留给异常阻断",
         "softMixCeiling": "亮色 ≤ 10% / 暗色 ≤ 15%"
       },
       "photoDirection": {
@@ -289,12 +301,15 @@
         "对照数字全部等宽右对齐，常规状态已去胶囊化。",
         "所有配图呈柔和矿物中性低反差调，无刺眼高饱和商业图库味。"
       ],
-      "assemblyPromptTemplate": "为 {{target}} 构建「矿物中性低焦虑与专业说明」整页：绑定 mineral-calm-neutral 视觉配方（石灰岩微暖浅底 L ≥ 96%、矿物深炭墨、单一低饱和强调色、6–14px 圆角）。按「中性首屏 + 双箭胶囊主钮 → 无边框三栏价值矩阵 → 全页唯一深调阶段对照带 → 用户手动驱动周期轨道/核对台 → 浅底发丝手风琴答疑与直联」组装。全程零焦虑营销与零常驻循环。"
+      "assemblyPromptTemplate": "【参考蓝图·非强制模板：先按核心原则 P1–P8 与宿主 Token 契约校准主焦点、图底明度与内容量，以下节奏可增删调整】为 {{target}} 构建「矿物中性低焦虑与专业说明」整页：绑定 mineral-calm-neutral 视觉配方（石灰岩微暖浅底（与白面形成清晰图底）、矿物深炭墨、单一低饱和强调色、6–14px 圆角）。按「中性首屏 + 双箭胶囊主钮 → 无边框三栏价值矩阵 → 全页唯一深调阶段对照带 → 用户手动驱动周期轨道/核对台 → 浅底发丝手风琴答疑与直联」组装。全程零焦虑营销与零常驻循环。"
     },
     {
       "id": "midnight-contrast-launch",
       "name": "深浅强反差剧场发布页",
-      "surfaces": ["persuade", "experience"],
+      "surfaces": [
+        "persuade",
+        "experience"
+      ],
       "mood": "戏剧张力、聚光剧场感、高记忆点，适合新品发布、演示站、旗舰专题",
       "recommendedRecipe": "midnight-theatre-contrast",
       "personalityAxes": {
@@ -305,10 +320,10 @@
         "accent": "single crisp luminous accent carried across dark and light bands"
       },
       "colorDirection": {
-        "canvas": "整段交替：深调夜岩底（L ≈ 6–8%，禁纯死黑）↔ 高明度微染净白（L ≥ 97.5%）",
+        "canvas": "整段交替：深调夜岩底（L ≈ 6–8%，禁纯死黑）↔ 高明度微染净白（高明度微染白（具体亮度服从宿主 Token 契约））",
         "ink": "深底配柔和粉笔白（禁刺眼 #ffffff 眩光），浅底配深石板墨（均 ≥ 7:1）",
         "accent": "单一清冽高辨识强调色，在深浅两端维持一致色相与达标对比度",
-        "statusPresentation": "极细描边/小圆点语义提示，禁止深底霓虹模糊胶囊堆砌",
+        "statusPresentation": "颜色+文字双编码轻量状态（优先状态色点/图标配同语义文字，文字对比达标），常规态去胶囊汤，浅底徽章留给异常阻断",
         "softMixCeiling": "亮色 ≤ 10% / 暗色 ≤ 15%"
       },
       "photoDirection": {
@@ -383,12 +398,15 @@
         "逐词淡入在减弱动效与短文兜底场景下保持 100% 静态可读。",
         "四角传送门在 ≤ 768px 窄屏自动折叠为底部单行切换条。"
       ],
-      "assemblyPromptTemplate": "为 {{target}} 构建「深浅强反差剧场发布页」：绑定 midnight-theatre-contrast 视觉配方（夜岩深底 L ≈ 6–8% ↔ 微染净白 L ≥ 97.5% 整段交替、单一清冽强调色、8–16px 圆角）。结构为「深调聚光首屏（画框内切换） → 极净浅底逐词淡入宣言 → 四角场景传送切换舞台 → 分层架构叠栈与参数证明 → 克制翻牌滚动主行动收束」。全页零模糊光球云、零常驻循环。"
+      "assemblyPromptTemplate": "【参考蓝图·非强制模板：先按核心原则 P1–P8 与宿主 Token 契约校准主焦点、图底明度与内容量，以下节奏可增删调整】为 {{target}} 构建「深浅强反差剧场发布页」：绑定 midnight-theatre-contrast 视觉配方（夜岩深底 L ≈ 6–8% ↔ 微染净白（服从宿主亮度契约） 整段交替、单一清冽强调色、8–16px 圆角）。结构为「深调聚光首屏（画框内切换） → 极净浅底逐词淡入宣言 → 四角场景传送切换舞台 → 分层架构叠栈与参数证明 → 克制翻牌滚动主行动收束」。全页零模糊光球云、零常驻循环。"
     },
     {
       "id": "interactive-tool-landing",
       "name": "可操作产品窗与工具落地页",
-      "surfaces": ["persuade", "operate"],
+      "surfaces": [
+        "persuade",
+        "operate"
+      ],
       "mood": "清晰、可信、零废话、拿来即用，适合 SaaS 工具、开发者平台、在线工作台产品",
       "recommendedRecipe": "swiss-architectural",
       "personalityAxes": {
@@ -399,10 +417,10 @@
         "accent": "single functional product accent"
       },
       "colorDirection": {
-        "canvas": "高明度微染冷白（L ≥ 97.5%），面板仅用微弱明度差与 1px 发丝线区分",
+        "canvas": "高明度微染冷白（高明度微染白（具体亮度服从宿主 Token 契约）），面板仅用微弱明度差与 1px 发丝线区分",
         "ink": "锐利石墨深墨，副文案与指标单位冷静降阶",
         "accent": "单一功能性主强调色，贯穿主 CTA、当前选中项与关键进度指示",
-        "statusPresentation": "无框 6px 圆点 + 清晰短文字，禁止演示窗口外挂满彩虹徽章",
+        "statusPresentation": "颜色+文字双编码轻量状态（优先状态色点/图标配同语义文字，文字对比达标），常规态去胶囊汤，浅底徽章留给异常阻断",
         "softMixCeiling": "亮色 ≤ 10% / 暗色 ≤ 15%"
       },
       "photoDirection": {
@@ -477,12 +495,17 @@
         "全页遵循 swiss-architectural 锐利小圆角与单一功能强调色。",
         "移动端 390px 下产品窗与样张叠层无横向溢出且字号可读。"
       ],
-      "assemblyPromptTemplate": "为 {{target}} 构建「可操作产品窗与工具落地页」：绑定 swiss-architectural 视觉配方（高明度冷微染白 L ≥ 97.5%、扁平 1px 发丝线、4–8px 圆角、单一功能强调色）。按「可切换真实产品窗首屏 → 无边框三栏价值 → 层叠样张输出证明（含悬浮元数据徽章） → 可互动流程/核对台 → 透明定价账本与极简收尾」组织。纯 DOM 渲染真实界面，零假团队图、零发光云、零循环跑马灯。"
+      "assemblyPromptTemplate": "【参考蓝图·非强制模板：先按核心原则 P1–P8 与宿主 Token 契约校准主焦点、图底明度与内容量，以下节奏可增删调整】为 {{target}} 构建「可操作产品窗与工具落地页」：绑定 swiss-architectural 视觉配方（高明度微染冷白（服从宿主亮度契约）、扁平 1px 发丝线、4–8px 圆角、单一功能强调色）。按「可切换真实产品窗首屏 → 无边框三栏价值 → 层叠样张输出证明（含悬浮元数据徽章） → 可互动流程/核对台 → 透明定价账本与极简收尾」组织。纯 DOM 渲染真实界面，零假团队图、零发光云、零循环跑马灯。"
     },
     {
       "id": "tactile-bento-directory",
       "name": "手作纸面 Bento 与工具目录库",
-      "surfaces": ["persuade", "experience", "read", "utility"],
+      "surfaces": [
+        "persuade",
+        "experience",
+        "read",
+        "utility"
+      ],
       "mood": "亲切、轻盈、触觉丰富、有整理癖的精致感，适合资源目录、工具合集、灵感库与轻量订阅站",
       "recommendedRecipe": "tactile-cardstock-craft",
       "personalityAxes": {
@@ -496,7 +519,7 @@
         "canvas": "微暖卡纸浅底（L ≥ 95.5%，微染 < 2%），保持触觉纸感而不发闷",
         "ink": "暖褐石墨深墨，目录标题、计数与标签层级分明",
         "accent": "1 个主行动强调色；仅 ≤ 1/3 的精选 Bento 格施以克制柔和底色偏移",
-        "statusPresentation": "简洁小圆点 + 短标签，筛选区保持安静中性",
+        "statusPresentation": "颜色+文字双编码轻量状态（优先状态色点/图标配同语义文字，文字对比达标），常规态去胶囊汤，浅底徽章留给异常阻断",
         "softMixCeiling": "亮色 ≤ 12% / 暗色 ≤ 18%"
       },
       "photoDirection": {
@@ -563,12 +586,15 @@
         "目录筛选条响应迅速且条目不足 6 个时优雅隐藏筛选壳子。",
         "暖卡纸底与文字对比度 ≥ 4.5:1，移动端自动单/双列对齐。"
       ],
-      "assemblyPromptTemplate": "为 {{target}} 构建「手作纸面 Bento 与工具目录库」：绑定 tactile-cardstock-craft 视觉配方（暖卡纸微染浅底 L ≥ 95.5%、10–18px 柔和圆角、单层 1px 虚线发丝精选网格、≤ 1/3 单元格柔和着色）。按「极简入口首屏 → 不规则虚线 Bento 精选 → 可筛选全量目录网格 → 页内即输即校更新订阅」组装。零嵌套虚线框、零彩虹饱和墙。"
+      "assemblyPromptTemplate": "【参考蓝图·非强制模板：先按核心原则 P1–P8 与宿主 Token 契约校准主焦点、图底明度与内容量，以下节奏可增删调整】为 {{target}} 构建「手作纸面 Bento 与工具目录库」：绑定 tactile-cardstock-craft 视觉配方（暖卡纸微染浅底、10–18px 柔和圆角、单层 1px 虚线发丝精选网格、≤ 1/3 单元格柔和着色）。按「极简入口首屏 → 不规则虚线 Bento 精选 → 可筛选全量目录网格 → 页内即输即校更新订阅」组装。零嵌套虚线框、零彩虹饱和墙。"
     },
     {
       "id": "asymmetric-space-retreat",
       "name": "非对称粘性分栏与空间体验",
-      "surfaces": ["persuade", "experience"],
+      "surfaces": [
+        "persuade",
+        "experience"
+      ],
       "mood": "松弛、呼吸感、电影感漫游，适合实体空间、文旅住宿、展馆与线下体验站",
       "recommendedRecipe": "airy-linen-spatial",
       "personalityAxes": {
@@ -582,7 +608,7 @@
         "canvas": "松弛暖亚麻纸白（L ≥ 96%），靠大留白和图片呼吸感取代边框切割",
         "ink": "深温炭/植墨色阶，与自然光线实景同色温共鸣",
         "accent": "单一自然系低饱和强调色（松青 / 陶土 / 深石），克制点睛",
-        "statusPresentation": "极简文字或 6px 小圆点，避免喧宾夺主的商业标签",
+        "statusPresentation": "颜色+文字双编码轻量状态（优先状态色点/图标配同语义文字，文字对比达标），常规态去胶囊汤，浅底徽章留给异常阻断",
         "softMixCeiling": "亮色 ≤ 12% / 暗色 ≤ 18%"
       },
       "photoDirection": {
@@ -657,12 +683,15 @@
         "逐词淡入初始透明度 ≥ 18% 且减弱动效下 100% 静态清晰。",
         "明码价格/节点数据诚实标注口径，数字等宽对齐。"
       ],
-      "assemblyPromptTemplate": "为 {{target}} 构建「非对称粘性分栏与空间体验」整页：绑定 airy-linen-spatial 视觉配方（暖亚麻纸白 L ≥ 96%、极低密度大留白、单一自然系强调色、8–16px 有机圆角）。遵循「左粘性叙事+右交错图柱首屏 → 滚动逐词淡入短手记 → 全页唯一深调设施展台 → 明码分档算价与时间轴 → 柔和羽化收束」。配图严守中画幅自然侧光与明暗极性锁定。"
+      "assemblyPromptTemplate": "【参考蓝图·非强制模板：先按核心原则 P1–P8 与宿主 Token 契约校准主焦点、图底明度与内容量，以下节奏可增删调整】为 {{target}} 构建「非对称粘性分栏与空间体验」整页：绑定 airy-linen-spatial 视觉配方（暖亚麻纸白、极低密度大留白、单一自然系强调色、8–16px 有机圆角）。遵循「左粘性叙事+右交错图柱首屏 → 滚动逐词淡入短手记 → 全页唯一深调设施展台 → 明码分档算价与时间轴 → 柔和羽化收束」。配图严守中画幅自然侧光与明暗极性锁定。"
     },
     {
       "id": "precision-hardware-optics",
       "name": "静奢精密硬件与细节检视",
-      "surfaces": ["experience", "persuade"],
+      "surfaces": [
+        "experience",
+        "persuade"
+      ],
       "mood": "冷静精密、工业光学感、克制奢华，适合硬件设备、声学光学、工艺品与高精参数站",
       "recommendedRecipe": "precision-dark-instrument",
       "personalityAxes": {
@@ -676,7 +705,7 @@
         "canvas": "哑光深石墨舞台（禁死黑 #000）与极净浅灰参数面交替",
         "ink": "深底用柔粉笔白、浅底用锐利深墨，所有参数单位降阶退让",
         "accent": "单一校准级仪器色相，零霓虹发光雾团",
-        "statusPresentation": "极细等宽编号与单色指示点，保持仪器公差感",
+        "statusPresentation": "颜色+文字双编码轻量状态（优先状态色点/图标配同语义文字，文字对比达标），常规态去胶囊汤，浅底徽章留给异常阻断",
         "softMixCeiling": "亮色 ≤ 10% / 暗色 ≤ 15%"
       },
       "photoDirection": {
@@ -751,26 +780,29 @@
         "拨盘支持键盘步进与手动操控，零未授权自动轮转。",
         "深石墨与浅参数面切换清晰，两态对比度均达 WCAG AA 以上。"
       ],
-      "assemblyPromptTemplate": "为 {{target}} 构建「静奢精密硬件与细节检视」整页：绑定 precision-dark-instrument 视觉配方（哑光深石墨舞台 ↔ 干净参数面、4–10px 仪器圆角、单一校准色相、重度等宽对齐）。按「聚光深调主舞台 → 正文内嵌显微检视窗 → 分层结构等轴测叠栈 → 同心圆工况拨盘 → 垂直翻牌滚动行动收束」编排。配图遵循 120mm 哑光微距规范。"
+      "assemblyPromptTemplate": "【参考蓝图·非强制模板：先按核心原则 P1–P8 与宿主 Token 契约校准主焦点、图底明度与内容量，以下节奏可增删调整】为 {{target}} 构建「静奢精密硬件与细节检视」整页：绑定 precision-dark-instrument 视觉配方（哑光深石墨舞台 ↔ 干净参数面、4–10px 仪器圆角、单一校准色相、重度等宽对齐）。按「聚光深调主舞台 → 正文内嵌显微检视窗 → 分层结构等轴测叠栈 → 同心圆工况拨盘 → 垂直翻牌滚动行动收束」编排。配图遵循 120mm 哑光微距规范。"
     },
     {
       "id": "calm-operate-workbench",
       "name": "安静工作台（列表 / 概览 / 检视）",
-      "surfaces": ["operate", "utility"],
+      "surfaces": [
+        "operate",
+        "utility"
+      ],
       "mood": "高效、清醒、零疲劳、数据诚实，适合 SaaS 后台、运营台、审批与项目管理",
       "recommendedRecipe": "calm-operational-workbench",
       "personalityAxes": {
-        "polarity": "high-luminance tinted gray canvas (≥97.5% L) + flat hairline panels",
+        "polarity": "clean high-luminance canvas (per host token contract) + receded ground + lifted primary work surface",
         "density": 4,
         "variance": 1,
         "radius": "crisp-utility (4–8px)",
-        "accent": "single functional theme accent; unboxed dot+text for routine statuses"
+        "accent": "single functional theme accent for primary action & selection; dual-encoded semantic status"
       },
       "colorDirection": {
-        "canvas": "极净微染灰白（L ≥ 97.5% 亮色 / L ≈ 6–8% 暗色），侧栏微低 3% 明度",
-        "ink": "与主题同色相的清晰深墨，次级 66% / 元信息 46% / 发丝线 9%",
+        "canvas": "高明度微染灰白画布（具体亮度服从宿主 Token 契约），侧栏等大面积陪衬面近色后退不压深成灰块；暗色画布 L ≈ 6–8% 并逐级提亮表面",
+        "ink": "与主题同色相的清晰深墨，墨色阶梯以实测对比度为准（可读文字 ≥4.5:1），结构发丝线克制退让",
         "accent": "单一功能性主强调色，主钮、当前导航与比例条主段 1:1 锁定",
-        "statusPresentation": "常规态一律无框 6px 圆点 + 清晰文字；柔和淡底徽章仅保留给异常/告警",
+        "statusPresentation": "颜色+文字双编码轻量状态（优先状态色点/图标配同语义文字，文字对比达标），常规态去胶囊汤，浅底徽章留给异常阻断",
         "softMixCeiling": "亮色 ≤ 10% / 暗色 ≤ 15%"
       },
       "photoDirection": {
@@ -781,7 +813,7 @@
         "polarityLock": "仅允许真实用户头像或业务缩略图，禁止装饰性插画横幅",
         "avoid": "任何营销 Hero 背景图、渐变横幅、装饰性大图标卡片墙"
       },
-      "polarityRhythm": "统一安静工作台画布 → 单行页头与主操作 → 紧凑基准指标带 → 单行筛选工具条 + 主从列表/详情",
+      "polarityRhythm": "安静统一画布 → 精简页头与主操作 → 按需摘要/指标区（可省略） → 主任务工作区（列表/详情/表单）",
       "motionBudget": {
         "authoredMax": 0,
         "continuousLoopMax": 0,
@@ -789,17 +821,17 @@
       },
       "compositionRules": [
         "严禁出现营销 Hero、大段宣传口号、装饰渐变背景和跑马灯；首屏第一像素即真实任务。",
-        "常规状态一律使用无框小圆点 + 清晰短文字，高饱和柔和底色徽章仅保留给异常与告警。",
-        "任何列表/详情必须覆盖空态、加载态、错误恢复态、脏表单吸底保存条与可撤销通知条。"
+        "常规状态使用颜色+文字同轨的轻量标记，避免胶囊汤；柔和浅底徽章仅保留给异常与告警。",
+        "列表与详情覆盖空态、加载与错误恢复态；可编辑表单按需配保存与放弃路径，破坏性操作支持撤销。"
       ],
       "slots": [
         {
           "stage": "紧凑基准指标",
           "role": "operate-element",
           "cardSlug": "op-kpi-benchmark-strip",
-          "whyHere": "用紧凑基准指标带代替蠢重装饰大卡阵，把首屏黄金高度留给核心数据列表。",
-          "volumeGate": "需要 3–4 个真实可点击联动筛选的指标",
-          "fallback": "指标不足 3 个时合并进页头副摘要行"
+          "whyHere": "当页面确有需并列扫读的少量概览指标时，用开放指标带或轻摘要代替蠢重装饰大卡阵。",
+          "volumeGate": "存在 ≥3 个服务主任务的真实指标时参考（非所有视图必选）",
+          "fallback": "指标不足 3 个或无概览需求时合并进页头副摘要或直接省略"
         },
         {
           "stage": "筛选与视图条",
@@ -813,9 +845,9 @@
           "stage": "主从工作区",
           "role": "operate-element",
           "cardSlug": "op-master-detail-inspector",
-          "whyHere": "左侧扫列表 + 右侧粘滞检视/编辑，无需频繁跳页打断心流。",
-          "volumeGate": "桌面端宽度 ≥1024px 时双栏并排",
-          "fallback": "窄屏下自动转为列表点击进入独立详情/抽屉"
+          "whyHere": "适合列表与详情需高频切换的场景；若用户主要顺序扫读或跳转独立页，单栏列表同样专业。",
+          "volumeGate": "存在频繁选中-查看模式且桌面宽度允许时参考",
+          "fallback": "窄屏或低频详情转为单栏列表点击进入详情/抽屉"
         },
         {
           "stage": "诚实数字与状态",
@@ -840,17 +872,20 @@
       ],
       "verificationChecklist": [
         "零营销 Hero、零装饰渐变、零常驻循环动效，首屏直达核心数据与任务。",
-        "常规状态均已去胶囊化（6px 圆点 + 文字），单一主强调色贯穿主钮与激活态。",
+        "状态采用颜色+文字双编码且语义同轨（去胶囊汤），单一主强调色贯穿主钮与激活态。",
         "所有表单输入框字号 ≥ 16px，KPI 与表格数字均右对齐并启用 tabular-nums。",
-        "已覆盖空态、加载态、错误恢复、脏表单吸底保存条与撤销 Toast。",
+        "已覆盖空态、加载态与错误恢复路径；可编辑表单具备保存/放弃保护，破坏性操作有确认或撤销。",
         "audit-ui.mjs 零 error，无跨表面令牌泄漏与默认 Tailwind 色盘命中。"
       ],
-      "assemblyPromptTemplate": "为 {{target}} 构建「安静工作台」界面：绑定 calm-operational-workbench 视觉配方（高明度微染灰白 L ≥ 97.5%、扁平 1px 发丝结构线、4–8px 圆角、单一功能强调色、去胶囊 6px 圆点状态）。结构严格为「单行标题与主操作 → 紧凑基准指标带 → 单行筛选工具条 → 主从分栏实时检视台」，补齐空/载/错/脏表单吸底保存条与撤销 Toast。零营销摄影、零嵌套卡片套娃。"
+      "assemblyPromptTemplate": "为 {{target}} 设计「安静工作台」视图：遵循核心原则 P1–P10 与宿主 Token 契约（主工作面提亮突出、侧栏等大面积陪衬面近色后退不压深、4–8px 克制圆角、单一功能强调色、状态颜色+文字双编码去胶囊汤）。推荐参考节奏「精简页头与唯一主操作 →（按需）开放指标摘要 → 主任务工作区（列表/详情/表单，按数据拓扑选型）」，筛选工具条与主从分栏仅在真实任务需要时加入。补齐空/载/错/脏表单保存与撤销反馈。零营销摄影、零说明书首屏、零盒套盒。"
     },
     {
       "id": "conversion-service-ladder",
       "name": "服务阶梯、流程保障与透明报价",
-      "surfaces": ["persuade", "operate"],
+      "surfaces": [
+        "persuade",
+        "operate"
+      ],
       "mood": "清晰友好、低阻力、高度可预期，适合本地专业服务、咨询预约、定制套餐与订阅方案",
       "recommendedRecipe": "warm-paper-editorial",
       "personalityAxes": {
@@ -864,7 +899,7 @@
         "canvas": "明亮柔和微暖纸白（L ≥ 96%），亲和通透无刺眼纯白对比",
         "ink": "温润深炭墨，价格与交付周期清晰易扫",
         "accent": "单一主强调色锁定预约/估算主按钮，分类矩阵仅用极轻同温度色阶差",
-        "statusPresentation": "简洁清晰短标签与发丝分隔，严禁高饱和贴片墙",
+        "statusPresentation": "颜色+文字双编码轻量状态（优先状态色点/图标配同语义文字，文字对比达标），常规态去胶囊汤，浅底徽章留给异常阻断",
         "softMixCeiling": "亮色 ≤ 12% / 暗色 ≤ 18%"
       },
       "photoDirection": {
@@ -939,7 +974,7 @@
         "全页零虚构星级与倒计时促销条，柔和底色混合不超标。",
         "配图自然真实无商务握手摆拍味，移动端自动优雅单列。"
       ],
-      "assemblyPromptTemplate": "为 {{target}} 构建「服务阶梯、流程保障与透明报价」整页：绑定 warm-paper-editorial 视觉配方（明亮微暖纸白 L ≥ 96%、8–14px 友好圆角、单一主强调色锁定预约入口）。按「大气渐融定位首屏 → 柔和微差服务分类矩阵 → 交错步骤与保障 → 透明档位与轻量估算 → 唯一行动收束舞台」组装。所有价格口径与保障诚实透明，配图温暖纪实无图库假笑。"
+      "assemblyPromptTemplate": "【参考蓝图·非强制模板：先按核心原则 P1–P8 与宿主 Token 契约校准主焦点、图底明度与内容量，以下节奏可增删调整】为 {{target}} 构建「服务阶梯、流程保障与透明报价」整页：绑定 warm-paper-editorial 视觉配方（明亮微暖纸白、8–14px 友好圆角、单一主强调色锁定预约入口）。按「大气渐融定位首屏 → 柔和微差服务分类矩阵 → 交错步骤与保障 → 透明档位与轻量估算 → 唯一行动收束舞台」组装。所有价格口径与保障诚实透明，配图温暖纪实无图库假笑。"
     }
   ]
 }

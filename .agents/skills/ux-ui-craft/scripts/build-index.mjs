@@ -914,7 +914,7 @@ for (const c of cards) {
 }
 
 const payload = {
-  version: '4.5.0',
+  version: '4.6.0',
   totalCards: cards.length,
   stats: {
     byDimension,

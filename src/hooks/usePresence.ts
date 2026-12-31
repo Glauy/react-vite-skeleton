@@ -18,12 +18,13 @@ export function usePresence(
 ): boolean {
   const [mounted, setMounted] = useState(open)
 
+  // 打开时在渲染阶段就派生为已挂载：面板与 open 必须落在同一次提交里，
+  // 依赖面板元素的模态内核 / 定位 effect 才能在这一轮拿到 ref；若等 effect 再 setMounted，
+  // 面板会晚一次渲染出现，而这些 effect 的依赖没变，不会再执行。
+  if (open && !mounted) setMounted(true)
+
   useEffect(() => {
-    if (open) {
-      setMounted(true)
-      return
-    }
-    if (!mounted) return
+    if (open || !mounted) return
     if (reduced) {
       setMounted(false)
       return

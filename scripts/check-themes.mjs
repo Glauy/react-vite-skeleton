@@ -8,6 +8,16 @@
  */
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
+import {
+  CONTRACT_TOKENS,
+  PREVIEW_KEYS,
+  PREVIEW_TOKENS,
+  STRUCT_TOKENS,
+  SURFACE_MOTION_ROLES,
+  THEME_IDS,
+  colorTokens,
+  surfaceTokens,
+} from './token-registry.mjs'
 
 const root = process.cwd()
 const read = (rel) => readFileSync(path.join(root, rel), 'utf8')
@@ -16,46 +26,7 @@ const fail = (message) => errors.push(message)
 const norm = (value) => value.toLowerCase().replace(/\s+/g, ' ').trim()
 const hex = (value) => value.toLowerCase()
 
-const THEME_IDS = ['studio-slate', 'warm-editorial', 'nordic-emerald']
-const SURFACES = ['portal', 'admin']
-
-const ADMIN_TOKENS = [
-  'admin-canvas', 'admin-surface', 'admin-raised', 'admin-field', 'admin-well', 'admin-subtle', 'admin-selected', 'admin-sidebar',
-  'admin-ink', 'admin-ink-muted', 'admin-on-accent', 'admin-on-danger',
-  'admin-line', 'admin-line-strong', 'admin-focus',
-  'admin-accent', 'admin-accent-hover', 'admin-accent-text',
-  'admin-success', 'admin-warning', 'admin-danger', 'admin-danger-hover', 'admin-info',
-  'admin-chart-1', 'admin-chart-2', 'admin-chart-3', 'admin-chart-4', 'admin-chart-5',
-  'admin-scrim', 'admin-soft-mix', 'admin-elevation-card', 'admin-elevation-float', 'admin-elevation-top',
-]
-const PORTAL_TOKENS = [
-  'portal-paper', 'portal-card', 'portal-inset', 'portal-wash', 'portal-inverse',
-  'portal-ink', 'portal-ink-soft', 'portal-on-brand', 'portal-on-inverse', 'portal-on-inverse-soft',
-  'portal-rule', 'portal-rule-strong', 'portal-inverse-rule', 'portal-focus',
-  'portal-brand', 'portal-brand-hover', 'portal-brand-ink', 'portal-highlight',
-  'portal-success', 'portal-warning', 'portal-danger', 'portal-danger-hover', 'portal-info', 'portal-on-danger',
-  'portal-scrim', 'portal-soft-mix', 'portal-elevation-card', 'portal-elevation-float', 'portal-elevation-top',
-]
-const TOKENS = { portal: PORTAL_TOKENS, admin: ADMIN_TOKENS }
-const STRUCT_TOKENS = ['scrim', 'soft-mix', 'elevation-card', 'elevation-float', 'elevation-top']
-const colorTokens = (surface) => TOKENS[surface].filter((token) => !STRUCT_TOKENS.some((key) => token.endsWith(`-${key}`)))
-const PREVIEW_TOKENS = {
-  portal: {
-    canvas: 'portal-paper',
-    surface: 'portal-card',
-    inset: 'portal-inset',
-    accent: 'portal-brand-ink',
-    line: 'portal-rule',
-  },
-  admin: {
-    canvas: 'admin-canvas',
-    surface: 'admin-surface',
-    inset: 'admin-well',
-    accent: 'admin-accent-text',
-    line: 'admin-line',
-  },
-}
-const PREVIEW_KEYS = ['canvas', 'surface', 'inset', 'accent', 'line']
+const TOKENS = { portal: surfaceTokens('portal'), admin: surfaceTokens('admin') }
 
 const css = {
   portal: read('src/styles/portal.css'),
@@ -95,15 +66,8 @@ if (/\[data-theme\s*=/.test(css.portal)) {
 }
 
 const PORTAL_CONTRACT_AND_MOTION_KEYS = new Set([
-  'canvas', 'surface', 'raised', 'field', 'well', 'subtle', 'selected', 'sidebar',
-  'ink', 'ink-muted', 'on-accent', 'on-danger',
-  'line', 'line-strong', 'focus',
-  'accent', 'accent-hover', 'accent-text',
-  'success', 'warning', 'danger', 'danger-hover', 'info',
-  'scrim', 'soft-mix', 'elevation-card', 'elevation-float', 'elevation-top',
-  'surface-display-font', 'surface-radius-sm', 'surface-radius-md', 'surface-radius-lg', 'surface-radius-xl',
-  'portal-motion-fast', 'portal-motion-base', 'portal-motion-slow', 'portal-motion-reveal', 'portal-motion-stagger', 'portal-motion-distance',
-  'duration-fast', 'duration-base', 'duration-slow', 'duration-reveal', 'stagger', 'motion-distance', 'ease-enter', 'ease-exit',
+  ...CONTRACT_TOKENS,
+  ...SURFACE_MOTION_ROLES.map((role) => `portal-${role}`),
 ])
 
 function readDeclGroup(blocks, sourceName, groupLabel, matched, expectedKeys, ignoredKeys = null) {

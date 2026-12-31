@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { ChevronRight, Menu, Settings2 } from 'lucide-react'
+import { Menu, Search, Settings2 } from 'lucide-react'
 import { BrandMark } from '@/components/common/BrandMark'
 import { buttonClassName } from '@/components/ui/Button'
 import {
@@ -11,30 +11,46 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/DropdownMenu'
 import { AppearancePopover } from './AppearancePopover'
-import { NAV_ITEMS, VIEW_LABELS, type ViewId } from './adminData'
+import { NAV_ITEMS, type ViewId } from './adminData'
 
 interface WorkspaceTopbarProps {
   view: ViewId
   onNavigate: (view: ViewId) => void
   onOpenSettings: () => void
+  onOpenCommand: () => void
+  /** 命令面板快捷键提示：Mac 显示 ⌘K，其余显示 Ctrl K */
+  shortcutLabel: string
 }
 
 /**
- * 顶栏内容：左侧桌面端面包屑 / 窄屏品牌；右侧放统一的外观与夜间模式小面板入口，
- * 窄屏额外提供门户链接与页面导航菜单（底部含「设置」弹窗入口）。
+ * 顶栏内容：左侧桌面端命令面板触发器 / 窄屏品牌；右侧依次是门户链接（窄屏）、外观与夜间模式入口、导航菜单（窄屏）。
+ * 当前视图名只由页面 H1 承担，不再重复面包屑。
  */
-export function WorkspaceTopbar({ view, onNavigate, onOpenSettings }: WorkspaceTopbarProps) {
+export function WorkspaceTopbar({
+  view,
+  onNavigate,
+  onOpenSettings,
+  onOpenCommand,
+  shortcutLabel,
+}: WorkspaceTopbarProps) {
   return (
-    <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-10 xl:px-12">
       <div className="flex min-w-0 items-center gap-2.5">
         <div className="min-w-0 lg:hidden">
           <BrandMark />
         </div>
-        <nav aria-label="面包屑" className="hidden items-center gap-1.5 text-sm lg:flex">
-          <span className="text-admin-ink-muted">工作台</span>
-          <ChevronRight aria-hidden className="size-3.5 text-admin-ink-muted" />
-          <span className="font-medium text-admin-ink">{VIEW_LABELS[view]}</span>
-        </nav>
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={onOpenCommand}
+          className="hidden h-8 w-56 items-center gap-2 rounded-md border border-admin-line bg-admin-field px-2.5 text-left text-xs text-admin-ink-muted transition-colors duration-fast hover:border-admin-line-strong hover:bg-admin-surface hover:text-admin-ink lg:inline-flex xl:w-64"
+        >
+          <Search aria-hidden className="size-3.5 shrink-0" />
+          <span className="min-w-0 flex-1 truncate">搜索或跳转…</span>
+          <kbd className="shrink-0 rounded-sm border border-admin-line bg-admin-surface px-1.5 py-0.5 font-mono text-xs leading-none text-admin-ink-muted">
+            {shortcutLabel}
+          </kbd>
+        </button>
       </div>
 
       <div className="flex items-center gap-1.5 sm:gap-2">
@@ -52,7 +68,14 @@ export function WorkspaceTopbar({ view, onNavigate, onOpenSettings }: WorkspaceT
           <DropdownMenuTrigger variant="outline" size="icon" aria-label="打开导航菜单">
             <Menu aria-hidden className="size-4" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-48">
+          <DropdownMenuContent align="end" className="w-52">
+            <DropdownMenuItem
+              icon={<Search aria-hidden className="size-4" />}
+              onSelect={onOpenCommand}
+            >
+              搜索或跳转
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
             <DropdownMenuLabel>导航</DropdownMenuLabel>
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon

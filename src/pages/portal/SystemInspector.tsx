@@ -68,15 +68,15 @@ const LAYERS: readonly Layer[] = [
     file: 'admin.css · portal.css',
     status: '分叉',
     summary:
-      'Portal 只绑定唯一一套品牌体系色（不随工作台切换），Admin 则提供三套独立的工作台主题；两端的词表与取值完全独立。',
+      '两端共用一套语义角色词表、各持一套取值：Portal 只绑定唯一一套品牌体系色（不随工作台切换），Admin 提供三套独立的工作台主题。',
     tokens: [
       '--admin-canvas',
       '--admin-surface',
       '--admin-sidebar',
-      '--portal-paper',
-      '--portal-card',
-      '--portal-brand',
-      '--portal-highlight',
+      '--portal-canvas',
+      '--portal-surface',
+      '--portal-primary',
+      '--portal-tertiary',
     ],
     rules: [
       {
@@ -108,7 +108,7 @@ const LAYERS: readonly Layer[] = [
       '--canvas',
       '--surface',
       '--ink',
-      '--accent',
+      '--primary',
       '--line',
       '--focus',
       '--duration-base',
@@ -177,7 +177,7 @@ export function SystemInspector() {
     <div className="min-w-0">
       <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
         <div className="min-w-0 lg:col-span-5">
-          <p className="text-xs font-medium text-portal-ink-soft">三层令牌</p>
+          <p className="text-xs font-medium text-portal-ink-muted">三层令牌</p>
           <div
             role="tablist"
             aria-label="令牌层级"
@@ -205,15 +205,15 @@ export function SystemInspector() {
                     position > 0 && '-mt-3',
                     LAYER_INDENT[Math.min(position, LAYER_INDENT.length - 1)],
                     active
-                      ? 'z-10 border-portal-brand-ink bg-portal-card'
-                      : 'z-0 border-portal-rule bg-portal-paper hover:border-portal-rule-strong hover:bg-portal-wash',
+                      ? 'z-10 border-portal-primary-text bg-portal-surface'
+                      : 'z-0 border-portal-line bg-portal-canvas hover:border-portal-line-strong hover:bg-portal-selected',
                   )}
                 >
                   <span className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-xs text-portal-highlight">{layer.index}</span>
+                    <span className="font-mono text-xs text-portal-ink-subtle">{layer.index}</span>
                     <span
                       title={layer.file}
-                      className="truncate font-mono text-xs text-portal-ink-soft"
+                      className="truncate font-mono text-xs text-portal-ink-muted"
                     >
                       {layer.file}
                     </span>
@@ -225,7 +225,7 @@ export function SystemInspector() {
                     <span
                       className={cn(
                         'shrink-0 font-mono text-xs',
-                        active ? 'text-portal-brand-ink' : 'text-portal-ink-soft',
+                        active ? 'text-portal-primary-text' : 'text-portal-ink-muted',
                       )}
                     >
                       {layer.status}
@@ -235,10 +235,10 @@ export function SystemInspector() {
               )
             })}
           </div>
-          <p className="mt-5 text-xs leading-5 text-portal-ink-soft">
+          <p className="mt-5 text-xs leading-5 text-portal-ink-muted">
             点选或按 ↑ ↓ 切换层级，右侧同步显示该层的令牌与守护规则。
           </p>
-          <p className="mt-6 border-t border-portal-rule pt-4 text-xs leading-5 text-portal-ink-soft">
+          <p className="mt-6 border-t border-portal-line pt-4 text-xs leading-5 text-portal-ink-muted">
             <span className="font-editorial text-sm text-portal-ink">共享的是行为。</span>{' '}
             Button、Badge、Dialog、Accordion 保留同一套键盘与焦点行为，外观与节奏由所在表面的契约令牌决定。
           </p>
@@ -250,43 +250,43 @@ export function SystemInspector() {
           aria-labelledby={`system-layer-${selected.id}`}
           className="min-w-0 lg:col-span-7"
         >
-          <div className="rounded-lg border border-portal-rule bg-portal-card p-5 shadow-portal-card dark:shadow-portal-top sm:p-7">
+          <div className="rounded-lg border border-portal-line bg-portal-surface p-5 shadow-portal-card dark:shadow-portal-top sm:p-7">
             <div key={selected.id} className="animate-panel-enter">
-              <p className="font-mono text-xs tabular-nums text-portal-highlight">
+              <p className="font-mono text-xs tabular-nums text-portal-primary-text">
                 第 {selected.index} 层 · {selected.status}
               </p>
             <h3 className="mt-3 font-editorial text-2xl text-portal-ink sm:text-3xl">
               {selected.name}
             </h3>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-portal-ink-soft">{selected.summary}</p>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-portal-ink-muted">{selected.summary}</p>
 
-            <p className="mt-6 text-xs font-medium text-portal-ink-soft">令牌</p>
+            <p className="mt-6 text-xs font-medium text-portal-ink-muted">令牌</p>
             <ul className="mt-3 flex flex-wrap gap-1.5">
               {selected.tokens.map((token) => (
                 <li
                   key={token}
-                  className="rounded-sm border border-portal-rule bg-portal-inset px-2 py-1 font-mono text-xs leading-none text-portal-ink"
+                  className="rounded-sm border border-portal-line bg-portal-well px-2 py-1 font-mono text-xs leading-none text-portal-ink"
                 >
                   {token}
                 </li>
               ))}
             </ul>
 
-            <p className="mt-6 text-xs font-medium text-portal-ink-soft">
+            <p className="mt-6 text-xs font-medium text-portal-ink-muted">
               守护规则
             </p>
-            <ol className="mt-3 divide-y divide-portal-rule border-y border-portal-rule">
+            <ol className="mt-3 divide-y divide-portal-line border-y border-portal-line">
               {selected.rules.map((rule) => (
                 <li key={rule.index} className="flex gap-4 py-3">
                   <span
                     aria-hidden
-                    className="w-6 shrink-0 font-mono text-xs leading-6 text-portal-highlight"
+                    className="w-6 shrink-0 font-mono text-xs leading-6 text-portal-ink-subtle"
                   >
                     {rule.index}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm leading-6 text-portal-ink">{rule.text}</span>
-                    <span className="mt-1 block font-mono text-xs leading-5 text-portal-ink-soft">
+                    <span className="mt-1 block font-mono text-xs leading-5 text-portal-ink-muted">
                       {rule.guard}
                     </span>
                   </span>
@@ -298,12 +298,12 @@ export function SystemInspector() {
         </div>
       </div>
 
-      <div className="mt-10 border-t border-portal-rule pt-6">
+      <div className="mt-10 border-t border-portal-line pt-6">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="font-mono text-xs text-portal-ink">
-            <span className="text-portal-ink-soft">$ </span>npm run build
+            <span className="text-portal-ink-muted">$ </span>npm run build
           </p>
-          <p className="font-mono text-xs text-portal-ink-soft">
+          <p className="font-mono text-xs text-portal-ink-muted">
             每次构建依次执行 {PIPELINE.length} 道自动校验
           </p>
         </div>
@@ -312,7 +312,7 @@ export function SystemInspector() {
             <li key={step.index} className="flex min-w-0 gap-3 pt-1">
               <span
                 aria-hidden
-                className="font-mono text-xs leading-5 tabular-nums text-portal-highlight"
+                className="font-mono text-xs leading-5 tabular-nums text-portal-ink-subtle"
               >
                 {step.index}
               </span>
@@ -320,7 +320,7 @@ export function SystemInspector() {
                 <span className="block font-mono text-xs leading-5 text-portal-ink">
                   {step.command}
                 </span>
-                <span className="mt-0.5 block text-xs leading-5 text-portal-ink-soft">
+                <span className="mt-0.5 block text-xs leading-5 text-portal-ink-muted">
                   {step.detail}
                 </span>
               </span>

@@ -52,14 +52,14 @@ export function DesignPointFinder() {
 
   return (
     <div className="min-w-0">
-      <p className="font-mono text-xs leading-5 text-portal-ink-soft">
+      <p className="font-mono text-xs leading-5 text-portal-ink-muted">
         检索索引：{TOTAL_MOTIFS} 条母题 · {TOTAL_CARDS} 张卡（
         {CARD_DIMENSIONS.map((item) => item.count).join(' / ')}）· {CONTENT_KINDS.length} 类内容类型
       </p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:gap-8">
         <div className="min-w-0 lg:col-span-5">
-          <p className="text-xs font-medium text-portal-ink-soft">
+          <p className="text-xs font-medium text-portal-ink-muted">
             第 1 步 · 任务类型（Surface）
           </p>
           <SegmentedControl<TaskSurfaceId>
@@ -70,31 +70,31 @@ export function DesignPointFinder() {
             className="mt-3 flex w-full sm:w-auto"
             optionClassName="flex-1 basis-0 px-2 sm:flex-none sm:px-3"
           />
-          <p className="mt-2 text-xs leading-5 text-portal-ink-soft">
+          <p className="mt-2 text-xs leading-5 text-portal-ink-muted">
             skill 的 Surface 指区域的任务类型，不是令牌作用域；令牌轴见「四条轴」的{' '}
             <code className="font-mono text-portal-ink">language</code>。
           </p>
 
-          <dl className="mt-4 grid gap-x-4 gap-y-3 rounded-xl border border-portal-rule bg-portal-card p-4 text-xs leading-5 shadow-portal-card dark:shadow-portal-top sm:grid-cols-2">
+          <dl className="mt-4 grid gap-x-4 gap-y-3 rounded-xl border border-portal-line bg-portal-surface p-4 text-xs leading-5 shadow-portal-card dark:shadow-portal-top sm:grid-cols-2">
             <div>
-              <dt className="font-mono text-portal-ink-soft">密度</dt>
+              <dt className="font-mono text-portal-ink-muted">密度</dt>
               <dd className="mt-0.5 text-portal-ink">{surface.density}</dd>
             </div>
             <div>
-              <dt className="font-mono text-portal-ink-soft">动效预算</dt>
+              <dt className="font-mono text-portal-ink-muted">动效预算</dt>
               <dd className="mt-0.5 text-portal-ink">{surface.motion}</dd>
             </div>
             <div className="sm:col-span-2">
-              <dt className="font-mono text-portal-ink-soft">表达 / 形态自由度</dt>
+              <dt className="font-mono text-portal-ink-muted">表达 / 形态自由度</dt>
               <dd className="mt-0.5 text-portal-ink">{surface.freedom}</dd>
             </div>
             <div className="sm:col-span-2">
-              <dt className="font-mono text-portal-ink-soft">平铺（plain-by-intent）</dt>
+              <dt className="font-mono text-portal-ink-muted">平铺（plain-by-intent）</dt>
               <dd className="mt-0.5 text-portal-ink">{surface.flat}</dd>
             </div>
           </dl>
 
-          <p className="mt-6 text-xs font-medium text-portal-ink-soft">
+          <p className="mt-6 text-xs font-medium text-portal-ink-muted">
             第 2 步 · 内容类型（{CONTENT_KINDS.length}）
           </p>
           <div
@@ -119,8 +119,8 @@ export function DesignPointFinder() {
                   className={cn(
                     'rounded-lg border px-3 py-2 text-left text-sm leading-5 transition-colors duration-fast ease-enter',
                     active
-                      ? 'border-portal-brand-ink bg-portal-wash font-medium text-portal-ink'
-                      : 'border-portal-rule bg-portal-card text-portal-ink-soft hover:border-portal-rule-strong hover:bg-portal-inset hover:text-portal-ink',
+                      ? 'border-portal-primary-text bg-portal-selected font-medium text-portal-ink'
+                      : 'border-portal-line bg-portal-surface text-portal-ink-muted hover:border-portal-line-strong hover:bg-portal-well hover:text-portal-ink',
                   )}
                 >
                   {item.name}
@@ -131,49 +131,49 @@ export function DesignPointFinder() {
         </div>
 
         <div className="min-w-0 lg:col-span-7">
-          <div className="rounded-xl border border-portal-rule bg-portal-card p-5 shadow-portal-card dark:shadow-portal-top sm:p-7">
-            <p className="font-mono text-xs tabular-nums text-portal-highlight">
+          <div className="rounded-xl border border-portal-line bg-portal-surface p-5 shadow-portal-card dark:shadow-portal-top sm:p-7">
+            <p className="font-mono text-xs tabular-nums text-portal-tertiary">
               检索结果 · {surface.name} · {surface.label}
             </p>
             <h3 className="mt-3 font-editorial text-2xl text-portal-ink sm:text-3xl">{kind.name}</h3>
 
-            <dl className="mt-5 divide-y divide-portal-rule border-y border-portal-rule">
+            <dl className="mt-5 divide-y divide-portal-line border-y border-portal-line">
               <div className="grid gap-1 py-3 sm:grid-cols-12 sm:gap-4">
-                <dt className="font-mono text-xs leading-6 text-portal-ink-soft sm:col-span-3">
+                <dt className="font-mono text-xs leading-6 text-portal-ink-muted sm:col-span-3">
                   用户任务
                 </dt>
                 <dd className="text-sm leading-6 text-portal-ink sm:col-span-9">{kind.tasks}</dd>
               </div>
               <div className="grid gap-1 py-3 sm:grid-cols-12 sm:gap-4">
-                <dt className="font-mono text-xs leading-6 text-portal-ink-soft sm:col-span-3">
+                <dt className="font-mono text-xs leading-6 text-portal-ink-muted sm:col-span-3">
                   平庸默认
                 </dt>
                 <dd className="text-sm leading-6 text-portal-ink sm:col-span-9">
-                  <span className="mr-2 font-mono text-xs text-portal-highlight">避免</span>
+                  <span className="mr-2 font-mono text-xs text-portal-tertiary">避免</span>
                   {kind.defaults}
                 </dd>
               </div>
               <div className="grid gap-1 py-3 sm:grid-cols-12 sm:gap-4">
-                <dt className="font-mono text-xs leading-6 text-portal-ink-soft sm:col-span-3">
+                <dt className="font-mono text-xs leading-6 text-portal-ink-muted sm:col-span-3">
                   合理形态
                 </dt>
                 <dd className="text-sm leading-6 text-portal-ink sm:col-span-9">{shape}</dd>
               </div>
             </dl>
 
-            <p className="mt-5 text-xs font-medium text-portal-ink-soft">机制配料</p>
+            <p className="mt-5 text-xs font-medium text-portal-ink-muted">机制配料</p>
             <ul className="mt-3 flex flex-wrap gap-1.5">
               {kind.mechanism.map((item) => (
                 <li
                   key={item}
-                  className="rounded-sm border border-portal-rule bg-portal-inset px-2 py-1 font-mono text-xs leading-none text-portal-ink"
+                  className="rounded-sm border border-portal-line bg-portal-well px-2 py-1 font-mono text-xs leading-none text-portal-ink"
                 >
                   {item}
                 </li>
               ))}
             </ul>
 
-            <p className="mt-5 text-xs font-medium text-portal-ink-soft">
+            <p className="mt-5 text-xs font-medium text-portal-ink-muted">
               检索到的设计点
             </p>
             {cards.length > 0 ? (
@@ -181,67 +181,67 @@ export function DesignPointFinder() {
                 {cards.map((card) => (
                   <li
                     key={card.slug}
-                    className="rounded-lg border border-portal-rule bg-portal-inset px-3 py-2"
+                    className="rounded-lg border border-portal-line bg-portal-well px-3 py-2"
                   >
                     <p className="break-words font-mono text-xs leading-5 text-portal-ink">
                       {card.slug}
                       {card.featured ? (
-                        <span className="ml-2 text-portal-highlight" title="精选高复用卡">
+                        <span className="ml-2 text-portal-tertiary" title="精选高复用卡">
                           ★
                         </span>
                       ) : null}
                     </p>
                     <p className="mt-0.5 text-sm leading-6 text-portal-ink">{card.title}</p>
-                    <p className="mt-0.5 text-xs leading-5 text-portal-ink-soft">
+                    <p className="mt-0.5 text-xs leading-5 text-portal-ink-muted">
                       {card.role} · 借 {card.borrow}
                     </p>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="mt-3 rounded-lg border border-portal-rule bg-portal-inset px-3 py-2 text-sm leading-6 text-portal-ink">
+              <p className="mt-3 rounded-lg border border-portal-line bg-portal-well px-3 py-2 text-sm leading-6 text-portal-ink">
                 无整卡：按无卡兜底协议合成——内容任务 → 结构锚点 → 交互模型 → 可验证信息 → 母题 01–30 工艺校验 → 写清「不做什么」，并把新类型补回路由表。
               </p>
             )}
 
-            <p className="mt-5 text-xs font-medium text-portal-ink-soft">母题</p>
+            <p className="mt-5 text-xs font-medium text-portal-ink-muted">母题</p>
             <ul className="mt-3 flex flex-wrap gap-1.5">
               {motifs.map((motif) => (
                 <li
                   key={motif.id}
-                  className="rounded-sm border border-portal-rule bg-portal-inset px-2 py-1 text-xs leading-5 text-portal-ink"
+                  className="rounded-sm border border-portal-line bg-portal-well px-2 py-1 text-xs leading-5 text-portal-ink"
                 >
-                  <span className="mr-1.5 font-mono text-portal-highlight">{motif.id}</span>
+                  <span className="mr-1.5 font-mono text-portal-tertiary">{motif.id}</span>
                   {motif.name}
                 </li>
               ))}
             </ul>
 
-            <p className="mt-5 text-xs font-medium text-portal-ink-soft">
+            <p className="mt-5 text-xs font-medium text-portal-ink-muted">
               落到角色（决策链第 5–8 层）
             </p>
             <ul className="mt-3 flex flex-wrap gap-1.5">
               {kind.roles.map((role) => (
                 <li
                   key={role}
-                  className="rounded-sm border border-portal-rule bg-portal-inset px-2 py-1 font-mono text-xs leading-none whitespace-nowrap text-portal-ink"
+                  className="rounded-sm border border-portal-line bg-portal-well px-2 py-1 font-mono text-xs leading-none whitespace-nowrap text-portal-ink"
                 >
                   {role}
                 </li>
               ))}
             </ul>
 
-            <p className="mt-6 text-xs font-medium text-portal-ink-soft">
+            <p className="mt-6 text-xs font-medium text-portal-ink-muted">
               Region Inventory 行（可直接落进清单）
             </p>
-            <p className="mt-2 break-words rounded-lg border border-portal-rule bg-portal-inset px-3 py-2 font-mono text-xs leading-6 text-portal-ink">
+            <p className="mt-2 break-words rounded-lg border border-portal-line bg-portal-well px-3 py-2 font-mono text-xs leading-6 text-portal-ink">
               {`区域 | ${surface.name} | ${kind.name} | ${kind.tasks} | ${kind.defaults} → ${
                 kind.cards[0] ?? '无卡兜底'
               } | 母题 ${kind.motifs.join(' / ')}`}
             </p>
           </div>
 
-          <p className="mt-4 text-xs leading-5 text-portal-ink-soft">
+          <p className="mt-4 text-xs leading-5 text-portal-ink-muted">
             检索顺序是「内容类型 → 形态建议 → 按需借卡」，不是从 {TOTAL_CARDS}{' '}
             张卡里反推页面：先有任务与内容，才有形态，最后才选卡。
           </p>

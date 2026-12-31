@@ -1,16 +1,16 @@
 # 内容类型 × Surface 路由速查表（含检索命令）
 
-> 版本 **4.5.0** · 配套唯一设计模型权威 [`design-model.md`](design-model.md)。  
-> **用法**：在 Stage 3 填 Region Inventory 时，查本表确认平庸默认与合理形态，**直接复制右侧 `query-cards.mjs` 命令执行检索**（全库 222 张卡含 20 张工作台/状态/元素卡，支持 `--scope element` 与 `--content empty|error|skeleton|confirm|toast|undo|badge|segmented|command|batch|permission|kpi|toolbar|offline|savebar`）。
+> 版本 **4.6.0** · 配套形态模型权威 [`design-model.md`](design-model.md) 与核心原则 [`principles/core-design-principles.md`](principles/core-design-principles.md)。  
+> **用法（按需参考，非必跑）**：先按核心原则与数据拓扑推导区域骨架；仅当你想拓宽局部构图或需要元素状态参考时，复制右侧 `query-cards.mjs` 命令召回候选样例。卡片为参考底料，可按原则改造或否决，不必硬套。
 
 ## 1. 14 类内容类型路由与检索命令
 
 > 提示：在 `Operate / Read / Utility` 表面，务必加上 `--no-loop --no-collage`。
 
-| 内容类型 | `--content` | 常见平庸默认 | 合理形态（按 Surface） | 检索命令示例（可直接执行） | 典型参考卡 / 准则 |
+| 内容类型 | `--content` | 常见失败信号（非标签罪名） | 合理形态起点（按 Surface） | 参考检索命令示例（按需执行） | 典型参考卡 / 深化镜头 |
 | --- | --- | --- | --- | --- | --- |
-| 规范 / 规则 / 参数 / 清单 | `spec` | 两列 `dl`、三线表 | Persuade：叠层/步骤+联动+守护；Operate：编号筛选表+状态；Read：编号列表+锚点 | `node .agents/skills/ux-ui-craft/scripts/query-cards.mjs -s persuade -c spec --no-loop` | `teepin-portapu-stack-promises`、`heron-banchi-pattern-audit`、`longeva-clinical-step-compare`、`crevo-qiongtong-cobalt-wireframe-ledger` |
-| 数据表 / 台账 / 明细 | `table` | 普通 `<table>` 全量平铺 | Operate：列对齐、tabular 数字、筛选、行内操作、全状态；Persuade：摘要+对照 | `node .agents/skills/ux-ui-craft/scripts/query-cards.mjs -s operate -c table --no-loop --no-collage` | `goodgarms-borderless-value-matrix`、`heron-gongdu-budget-ledger`；准则 15 / 19 / 22 |
+| 规范 / 规则 / 参数 / 清单 | `spec` | 无分组左标题右长句、只有形容词无取值状态 | Persuade：叠层/步骤+联动或精良分组；Operate：分组 `dl`/编号筛选表+状态（平铺合法）；Read：编号列表+锚点 | `node .agents/skills/ux-ui-craft/scripts/query-cards.mjs -s persuade -c spec --no-loop` | `teepin-portapu-stack-promises`、`heron-banchi-pattern-audit`、`longeva-clinical-step-compare`、`crevo-qiongtong-cobalt-wireframe-ledger` |
+| 数据表 / 台账 / 明细 | `table` | 无对齐层级、无筛选反馈的裸 `<table>` | Operate：列对齐、tabular 数字、筛选、行内操作、全状态；Persuade：摘要+对照 | `node .agents/skills/ux-ui-craft/scripts/query-cards.mjs -s operate -c table --no-loop --no-collage` | `goodgarms-borderless-value-matrix`、`heron-gongdu-budget-ledger`；准则 15 / 19 / 22 |
 | 表单 / 设置 / 配置 | `form` | 无分组字段堆叠、无反馈 | 分组+label 上置+即时预览或保存/撤销状态；危险操作单独分区 | `node .agents/skills/ux-ui-craft/scripts/query-cards.mjs -s operate -c form --no-loop --no-collage` | `surface-component-playbook.md`；准则 17 / 19 |
 | 状态（空/错/载/成/无权/离线） | `status` | 空白、转圈、「出错了」 | 原因+下一步+主行动；布局匹配骨架；无权限给申请路径 | `node .agents/skills/ux-ui-craft/scripts/query-cards.mjs -s operate -c status --no-loop --no-collage` | 准则 19；`surface-component-playbook.md` |
 | 文档 / 帮助 / FAQ / 更新日志 | `docs` | 大段文字+随意折叠 | Read：目录/锚点+短段落+编号（`plain-by-intent`）；FAQ 保留状态 | `node .agents/skills/ux-ui-craft/scripts/query-cards.mjs -s read -c docs --no-loop --no-collage` | `northeasttomato-cannery-faq-modal`；准则 07 / 11 / 20 |
@@ -34,6 +34,6 @@
 | “后台工作台需要高密度但清爽克制的模块” | `query-cards.mjs --surface operate --style system-clean --no-loop --no-collage` |
 | “内容只有 2 项或 3 项，不敢上 4 列大网格” | 查看输出 `volume: any` 或 `2-set` / `3+` 的命中，绝不凑假数据 |
 
-## 3. 没有精确命中时
+## 3. 没有精确命中或样例不合适时
 
-走 [`design-model.md`](design-model.md) §8 **无卡兜底协议**（画像 → 选 Structure → 选 Interaction → 定 Evidence → 过 30 条工艺准则 → 写明不做什么 → 仅 Read/法务/设置说明允许 `plain-by-intent`）。
+这是正常情况：走 [`design-model.md`](design-model.md) §8 与 [`principles/core-design-principles.md`](principles/core-design-principles.md) §11 的**原则 + 数据拓扑推导协议**直接生成形态。若召回了卡但局部违背当前原则契约（如发丝竖线、灰底侧栏、状态颜色断裂），执行 `[PRINCIPLE_OVERRIDE]` 只借结构槽位、其余按原则改写。

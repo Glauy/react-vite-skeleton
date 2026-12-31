@@ -269,7 +269,7 @@ function PatternAuditSpecimen({ isStage, resetKey }: Omit<SpecimenProps, 'slug'>
               <button
                 type="button"
                 onClick={() => toggleFix(fixedIds.includes(selectedId) ? (AUDIT_ISSUES.find((i) => !fixedIds.includes(i.id))?.id ?? selectedId) : selectedId)}
-                className="tactile-press flex-1 rounded-sm bg-admin-accent px-2 py-1.5 text-xs font-medium text-admin-canvas transition-colors duration-fast hover:bg-admin-accent-hover"
+                className="tactile-press flex-1 rounded-sm bg-admin-primary px-2 py-1.5 text-xs font-medium text-admin-canvas transition-colors duration-fast hover:bg-admin-primary-hover"
               >
                 采纳修正
               </button>
@@ -317,7 +317,7 @@ function OpposingHeroSpecimen({ isStage, resetKey }: Omit<SpecimenProps, 'slug'>
       <div className="flex flex-col items-center text-center">
         <p className={cn('font-display font-semibold leading-none tracking-tight text-admin-ink', isStage ? 'text-2xl' : 'text-sm')}>
           秩序生于留白
-          <span className="ml-0.5 text-admin-accent-text">。</span>
+          <span className="ml-0.5 text-admin-primary-text">。</span>
         </p>
         {isStage ? (
           <p className="mt-1.5 text-xs text-admin-ink-muted">
@@ -351,7 +351,7 @@ function OpposingHeroSpecimen({ isStage, resetKey }: Omit<SpecimenProps, 'slug'>
                   : undefined
               }
             >
-              <div className={cn('h-14 rounded-sm border border-admin-line', col === 1 ? 'bg-admin-accent-soft' : 'bg-admin-well')} />
+              <div className={cn('h-14 rounded-sm border border-admin-line', col === 1 ? 'bg-admin-primary-soft' : 'bg-admin-well')} />
               <div className={cn('h-14 rounded-sm border border-admin-line', col === 2 ? 'bg-admin-warning-soft' : 'bg-admin-subtle')} />
               <div className="h-14 rounded-sm border border-admin-line bg-admin-well" />
             </div>
@@ -371,7 +371,7 @@ function PastelServiceGridSpecimen({ isStage, resetKey }: Omit<SpecimenProps, 's
   }, [resetKey])
 
   const tiles = [
-    { label: '策略', meta: '01', cls: 'bg-admin-accent-soft text-admin-accent-text' },
+    { label: '策略', meta: '01', cls: 'bg-admin-primary-soft text-admin-primary-text' },
     { label: '系统', meta: '02', cls: 'bg-admin-success-soft text-admin-success' },
     { label: '排印', meta: '03', cls: 'bg-admin-warning-soft text-admin-warning' },
     { label: '动效', meta: '04', cls: 'bg-admin-subtle text-admin-ink' },
@@ -565,7 +565,7 @@ function BorderlessMatrixSpecimen({ isStage, resetKey }: Omit<SpecimenProps, 'sl
                 dimmed ? 'opacity-45' : 'opacity-100',
               )}
             >
-              <span className="font-mono text-xs tabular-nums text-admin-accent-text">{col.num}</span>
+              <span className="font-mono text-xs tabular-nums text-admin-primary-text">{col.num}</span>
               <p className="mt-0.5 text-xs font-medium text-admin-ink">{col.title}</p>
               {isStage ? <p className="mt-0.5 text-xs text-admin-ink-muted">{col.desc}</p> : null}
             </div>
@@ -630,7 +630,7 @@ function InterruptedManifestoSpecimen({ isStage, resetKey }: Omit<SpecimenProps,
 
 /* 7. op-master-detail-inspector —— 主从分栏实时检视台 */
 const MD_ITEMS = [
-  { id: '01', name: '令牌对比度守卫', status: '已通过', detail: '692 组前景色/底色实时达标，无裸色值渗透。' },
+  { id: '01', name: '令牌对比度守卫', status: '已通过', detail: '788 组前景色/底色实时达标，无裸色值渗透。' },
   { id: '02', name: '动效减弱降级', status: '待核验', detail: 'prefers-reduced-motion 下所有位移收拢至 opacity。' },
   { id: '03', name: '双表面隔离边界', status: '已通过', detail: 'Admin 与 Portal 词表独立，零跨表面引用。' },
 ]
@@ -652,7 +652,7 @@ function MasterDetailSpecimen({ isStage, resetKey }: Omit<SpecimenProps, 'slug'>
           const cls = cn(
             'flex flex-1 items-center gap-1.5 rounded-sm border-l-2 px-2 text-left transition-colors duration-fast',
             isCurrent
-              ? 'border-admin-accent bg-admin-surface shadow-admin-card'
+              ? 'border-admin-primary bg-admin-surface shadow-admin-card'
               : 'border-transparent bg-admin-canvas hover:bg-admin-surface',
           )
           const inner = (
@@ -699,7 +699,7 @@ function MasterDetailSpecimen({ isStage, resetKey }: Omit<SpecimenProps, 'slug'>
           <p className="mt-1.5 text-xs font-semibold text-admin-ink">{active.name}</p>
           {isStage ? <p className="mt-1 text-xs leading-5 text-admin-ink-muted">{active.detail}</p> : null}
         </div>
-        <span className="h-1.5 w-16 rounded-full bg-admin-accent-soft" />
+        <span className="h-1.5 w-16 rounded-full bg-admin-primary-soft" />
       </div>
     </div>
   )
@@ -785,7 +785,7 @@ function FilterToolbarSpecimen({ isStage, resetKey }: Omit<SpecimenProps, 'slug'
               setTag('全部')
               setTerm('')
             }}
-            className="inline-flex items-center gap-0.5 text-admin-accent-text hover:underline"
+            className="inline-flex items-center gap-0.5 text-admin-primary-text hover:underline"
           >
             <X aria-hidden className="size-3" />
             清除全部
@@ -853,7 +853,7 @@ function EmptyStateActionSpecimen({ isStage, resetKey }: Omit<SpecimenProps, 'sl
           <Icon aria-hidden className="size-3.5" />
         </span>
         <p className="text-xs font-medium text-admin-ink">{mode.title}</p>
-        <span className="mt-0.5 rounded-sm bg-admin-accent px-2.5 py-1 text-xs font-medium text-admin-canvas">
+        <span className="mt-0.5 rounded-sm bg-admin-primary px-2.5 py-1 text-xs font-medium text-admin-canvas">
           {mode.cta}
         </span>
       </div>

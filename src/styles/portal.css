@@ -1,53 +1,68 @@
 /*
  * Portal 表面令牌（Persuade 门户）：编辑式、纸面感、固定品牌表达优先。
- * - 词表：paper / card / inset / wash / inverse / ink / ink-soft / rule / brand / highlight / 状态 / 编辑体
- * - 门户只守住唯一品牌体系色（浅色与暗色各一组），不响应 Admin 的 data-theme 切换，确保品牌调性不被工作台主题污染
- * - 仅在 [data-surface='portal'] 作用域生效，同时把共享原语契约改绑到 Portal 令牌
+ *
+ * 分层：
+ *   1 契约绑定      共享角色 --canvas / --primary … 同名绑定到 --portal-*
+ *   2 动效契约      --portal-motion-* → --duration-* / --stagger / --motion-distance / --ease-*
+ *   3 色值          固定品牌 × 浅/暗，每块按六家族分组（位置 / 文字 / 边线 / 主色 / 三级强调 / 反白 / 状态 / 工具与结构）
+ *   4 文本选中      高亮色浅染
+ *   5 工具类注册    @theme inline 注册 portal-* 工具类、阴影、编辑体与展示字号
+ *
+ * 词表：与 Admin 共用同一套角色名（canvas / surface / well / ink / line / primary …），只换取值。
+ * 本表面独有的扩展角色：primary-container / tertiary 系列（三级强调）/ inverse 系列（反白带）。
+ * 门户只守住唯一品牌体系色（浅色与暗色各一组），不响应 Admin 的 data-theme 切换，确保品牌调性不被工作台主题污染。
  */
 
+/* ---------- 第 1 层 · 契约绑定（同名绑定，不做同义词翻译） ---------- */
 [data-surface='portal'] {
-  /* 契约改绑：共享原语在 Portal 下自动换成 Portal 的皮肤（品牌色、编辑体标题、更柔的圆角与阴影） */
-  --canvas: var(--portal-paper);
-  --surface: var(--portal-card);
-  --raised: var(--portal-card);
-  --field: var(--portal-card);
-  --well: var(--portal-inset);
-  --subtle: var(--portal-inset);
-  --selected: var(--portal-wash);
-  --sidebar: var(--portal-inset);
+  /* Neutral · 位置 */
+  --canvas: var(--portal-canvas);
+  --surface: var(--portal-surface);
+  --raised: var(--portal-raised);
+  --field: var(--portal-field);
+  --well: var(--portal-well);
+  --subtle: var(--portal-subtle);
+  --selected: var(--portal-selected);
 
+  /* Neutral · 文字与边线 */
   --ink: var(--portal-ink);
-  --ink-muted: var(--portal-ink-soft);
-  --on-accent: var(--portal-on-brand);
-  --on-danger: var(--portal-on-danger);
+  --ink-muted: var(--portal-ink-muted);
+  --ink-subtle: var(--portal-ink-subtle);
+  --line: var(--portal-line);
+  --line-strong: var(--portal-line-strong);
 
-  --line: var(--portal-rule);
-  --line-strong: var(--portal-rule-strong);
-  --focus: var(--portal-focus);
+  /* Primary */
+  --primary: var(--portal-primary);
+  --primary-hover: var(--portal-primary-hover);
+  --primary-text: var(--portal-primary-text);
+  --on-primary: var(--portal-on-primary);
 
-  --accent: var(--portal-brand);
-  --accent-hover: var(--portal-brand-hover);
-  --accent-text: var(--portal-brand-ink);
-
+  /* Status */
   --success: var(--portal-success);
   --warning: var(--portal-warning);
   --danger: var(--portal-danger);
   --danger-hover: var(--portal-danger-hover);
+  --on-danger: var(--portal-on-danger);
   --info: var(--portal-info);
 
+  /* 工具与结构 */
+  --focus: var(--portal-focus);
   --scrim: var(--portal-scrim);
   --soft-mix: var(--portal-soft-mix);
   --elevation-card: var(--portal-elevation-card);
   --elevation-float: var(--portal-elevation-float);
   --elevation-top: var(--portal-elevation-top);
 
+  /* 结构参数 */
   --surface-display-font: var(--stack-fraunces);
   --surface-radius-sm: 6px;
   --surface-radius-md: 10px;
   --surface-radius-lg: 16px;
   --surface-radius-xl: 24px;
+}
 
-  /* 动效契约（Persuade 性格：编辑式、分段、滚动驱动；与 Admin 的节奏分叉） */
+/* ---------- 第 2 层 · 动效契约（Persuade 性格：编辑式、分段、滚动驱动；与 Admin 的节奏分叉） ---------- */
+[data-surface='portal'] {
   --portal-motion-fast: 140ms;
   --portal-motion-base: 220ms;
   --portal-motion-slow: 420ms;
@@ -62,37 +77,57 @@
   --motion-distance: var(--portal-motion-distance);
   --ease-enter: var(--ease-editorial);
   --ease-exit: var(--ease-out-expo);
+}
 
-  /* Portal 唯一品牌体系 × 浅色：高明度冷纸、深靛墨、墨钴蓝品牌、赭石高亮 */
-  --portal-paper: #f7f8fa;
-  --portal-card: #fffefe;
-  --portal-inset: #edf0f4;
-  --portal-wash: #e2e7ee;
-  --portal-inverse: #131720;
+/* ---------- 第 3 层 · 色值（固定品牌 × 浅/暗） ---------- */
 
+/* Portal 品牌 × 浅色：高明度冷纸、深靛墨、墨钴蓝品牌、赭石高亮 */
+[data-surface='portal'] {
+  /* 位置：门户只有纸 / 卡 / 凹槽三档底，不设独立抬升档——raised、field 与 surface 同值，subtle 与 well 同值 */
+  --portal-canvas: #f7f8fa;
+  --portal-surface: #fffefe;
+  --portal-raised: #fffefe;
+  --portal-field: #fffefe;
+  --portal-well: #edf0f4;
+  --portal-subtle: #edf0f4;
+  --portal-selected: #e2e7ee;
+
+  /* 文字与边线 */
   --portal-ink: #161b24;
-  --portal-ink-soft: #4c5462;
-  --portal-on-brand: #f7f8fa;
+  --portal-ink-muted: #4c5462;
+  --portal-ink-subtle: #5e6572;
+  --portal-line: #dde2e9;
+  --portal-line-strong: #6f7785;
+
+  /* 主色 */
+  --portal-primary: #1d3d7a;
+  --portal-primary-hover: #162f60;
+  --portal-primary-text: #1a376f;
+  --portal-on-primary: #f7f8fa;
+  --portal-primary-container: #e3ecf9;
+  --portal-on-primary-container: #162f60;
+
+  /* 三级强调（眉题 / 序号 / 划词） */
+  --portal-tertiary: #963a18;
+  --portal-tertiary-container: #f7ebe2;
+  --portal-on-tertiary-container: #6d2610;
+
+  /* 反白带 */
+  --portal-inverse-surface: #131720;
+  --portal-inverse-line: #323947;
   --portal-on-inverse: #f6f7f9;
   --portal-on-inverse-soft: #b8c0cc;
 
-  --portal-rule: #dde2e9;
-  --portal-rule-strong: #6f7785;
-  --portal-inverse-rule: #323947;
-  --portal-focus: #1d3d7a;
-
-  --portal-brand: #1d3d7a;
-  --portal-brand-hover: #162f60;
-  --portal-brand-ink: #1a376f;
-  --portal-highlight: #963a18;
-
+  /* 状态 */
   --portal-success: #1b5c33;
   --portal-warning: #7d4409;
   --portal-danger: #a3201a;
   --portal-danger-hover: #871813;
-  --portal-info: #1a506e;
   --portal-on-danger: #fffefe;
+  --portal-info: #1a506e;
 
+  /* 工具与结构 */
+  --portal-focus: #1d3d7a;
   --portal-scrim: rgb(22 27 36 / 0.44);
   --portal-soft-mix: 10%;
   --portal-elevation-card: 0 1px 2px rgb(22 27 36 / 0.05), 0 12px 32px -16px rgb(22 27 36 / 0.11);
@@ -101,41 +136,168 @@
   --portal-elevation-top: none;
 }
 
-/* Portal 唯一品牌体系 × 暗色：墨黑纸、暖白字、柔雾钴蓝品牌、杏色高亮 */
+/* Portal 品牌 × 暗色：墨黑纸、暖白字、柔雾钴蓝品牌、杏色高亮 */
 html.dark [data-surface='portal'] {
-  --portal-paper: #0d1016;
-  --portal-card: #141922;
-  --portal-inset: #1b212c;
-  --portal-wash: #232b38;
-  --portal-inverse: #eef0f4;
+  /* 位置 */
+  --portal-canvas: #0d1016;
+  --portal-surface: #141922;
+  --portal-raised: #141922;
+  --portal-field: #141922;
+  --portal-well: #1b212c;
+  --portal-subtle: #1b212c;
+  --portal-selected: #232b38;
 
+  /* 文字与边线 */
   --portal-ink: #eaedf2;
-  --portal-ink-soft: #a5aec0;
-  --portal-on-brand: #090e1a;
+  --portal-ink-muted: #a5aec0;
+  --portal-ink-subtle: #8b96a8;
+  --portal-line: #252d3b;
+  --portal-line-strong: #6e788a;
+
+  /* 主色 */
+  --portal-primary: #7ea4e8;
+  --portal-primary-hover: #96b6ee;
+  --portal-primary-text: #9bb8ed;
+  --portal-on-primary: #090e1a;
+  --portal-primary-container: #1b2b47;
+  --portal-on-primary-container: #dce7fa;
+
+  /* 三级强调 */
+  --portal-tertiary: #eba374;
+  --portal-tertiary-container: #3a2519;
+  --portal-on-tertiary-container: #f4c9ad;
+
+  /* 反白带 */
+  --portal-inverse-surface: #eef0f4;
+  --portal-inverse-line: #cfd5df;
   --portal-on-inverse: #151922;
   --portal-on-inverse-soft: #49505f;
 
-  --portal-rule: #252d3b;
-  --portal-rule-strong: #6e788a;
-  --portal-inverse-rule: #cfd5df;
-  --portal-focus: #90b2ee;
-
-  --portal-brand: #7ea4e8;
-  --portal-brand-hover: #96b6ee;
-  --portal-brand-ink: #9bb8ed;
-  --portal-highlight: #eba374;
-
+  /* 状态 */
   --portal-success: #6ed08d;
   --portal-warning: #eeb65d;
   --portal-danger: #f78d84;
   --portal-danger-hover: #faa8a1;
-  --portal-info: #7ec5e6;
   --portal-on-danger: #190a09;
+  --portal-info: #7ec5e6;
 
+  /* 工具与结构 */
+  --portal-focus: #90b2ee;
   --portal-scrim: rgb(0 0 0 / 0.65);
   --portal-soft-mix: 16%;
   --portal-elevation-card: 0 1px 0 rgb(255 255 255 / 0.04), 0 16px 40px -24px rgb(0 0 0 / 0.6);
   --portal-elevation-float:
     0 24px 64px -16px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.08);
   --portal-elevation-top: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+/* ---------- 第 4 层 · 文本选中色：三级强调色的浅染，与 selected 底区分（默认见 base.css） ---------- */
+[data-surface='portal'] ::selection {
+  background-color: color-mix(in oklch, var(--portal-tertiary) 20%, var(--portal-canvas));
+  color: var(--portal-ink);
+}
+
+html.dark [data-surface='portal'] ::selection {
+  background-color: color-mix(in oklch, var(--portal-tertiary) 30%, var(--portal-canvas));
+  color: var(--portal-ink);
+}
+
+/* ---------- 第 5 层 · portal-* 工具类注册（编辑体、编辑式标题阶梯、纸面配色与软底） ---------- */
+@theme inline {
+  --font-editorial: var(--stack-fraunces);
+
+  /* 位置 */
+  --color-portal-canvas: var(--portal-canvas);
+  --color-portal-surface: var(--portal-surface);
+  --color-portal-raised: var(--portal-raised);
+  --color-portal-field: var(--portal-field);
+  --color-portal-well: var(--portal-well);
+  --color-portal-subtle: var(--portal-subtle);
+  --color-portal-selected: var(--portal-selected);
+
+  /* 文字与边线 */
+  --color-portal-ink: var(--portal-ink);
+  --color-portal-ink-muted: var(--portal-ink-muted);
+  --color-portal-ink-subtle: var(--portal-ink-subtle);
+  --color-portal-line: var(--portal-line);
+  --color-portal-line-strong: var(--portal-line-strong);
+
+  /* 主色 */
+  --color-portal-primary: var(--portal-primary);
+  --color-portal-primary-hover: var(--portal-primary-hover);
+  --color-portal-primary-text: var(--portal-primary-text);
+  --color-portal-on-primary: var(--portal-on-primary);
+  --color-portal-primary-container: var(--portal-primary-container);
+  --color-portal-on-primary-container: var(--portal-on-primary-container);
+
+  /* 三级强调 */
+  --color-portal-tertiary: var(--portal-tertiary);
+  --color-portal-tertiary-container: var(--portal-tertiary-container);
+  --color-portal-on-tertiary-container: var(--portal-on-tertiary-container);
+
+  /* 反白带 */
+  --color-portal-inverse-surface: var(--portal-inverse-surface);
+  --color-portal-inverse-line: var(--portal-inverse-line);
+  --color-portal-on-inverse: var(--portal-on-inverse);
+  --color-portal-on-inverse-soft: var(--portal-on-inverse-soft);
+
+  /* 状态 */
+  --color-portal-success: var(--portal-success);
+  --color-portal-warning: var(--portal-warning);
+  --color-portal-danger: var(--portal-danger);
+  --color-portal-danger-hover: var(--portal-danger-hover);
+  --color-portal-on-danger: var(--portal-on-danger);
+  --color-portal-info: var(--portal-info);
+
+  /* 软底（比例 --portal-soft-mix 随明暗切换） */
+  --color-portal-primary-soft: color-mix(
+    in oklch,
+    var(--portal-primary-text) var(--portal-soft-mix),
+    transparent
+  );
+  --color-portal-tertiary-soft: color-mix(
+    in oklch,
+    var(--portal-tertiary) var(--portal-soft-mix),
+    transparent
+  );
+  --color-portal-success-soft: color-mix(
+    in oklch,
+    var(--portal-success) var(--portal-soft-mix),
+    transparent
+  );
+  --color-portal-warning-soft: color-mix(
+    in oklch,
+    var(--portal-warning) var(--portal-soft-mix),
+    transparent
+  );
+  --color-portal-danger-soft: color-mix(
+    in oklch,
+    var(--portal-danger) var(--portal-soft-mix),
+    transparent
+  );
+  --color-portal-info-soft: color-mix(
+    in oklch,
+    var(--portal-info) var(--portal-soft-mix),
+    transparent
+  );
+
+  /* 工具与阴影 */
+  --color-portal-focus: var(--portal-focus);
+  --color-portal-scrim: var(--portal-scrim);
+  --shadow-portal-card: var(--portal-elevation-card);
+  --shadow-portal-float: var(--portal-elevation-float);
+  --shadow-portal-top: var(--portal-elevation-top);
+
+  /* Portal 专属展示字号：编辑式标题阶梯，不与 Admin 的 text-xs…3xl 共用 */
+  --text-portal-display: clamp(2.5rem, 6vw, 4.5rem);
+  --text-portal-display--line-height: 1.02;
+  --text-portal-display--letter-spacing: -0.025em;
+  --text-portal-title: clamp(1.875rem, 3.4vw, 2.875rem);
+  --text-portal-title--line-height: 1.1;
+  --text-portal-title--letter-spacing: -0.02em;
+  --text-portal-lead: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --text-portal-lead--line-height: 1.75;
+  --text-portal-eyebrow: 0.75rem;
+  --text-portal-eyebrow--line-height: 1;
+  --text-portal-eyebrow--letter-spacing: 0.18em;
 }

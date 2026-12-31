@@ -3,7 +3,7 @@ import {
   GitBranch,
   History,
   LayoutDashboard,
-  LayoutGrid,
+  SwatchBook,
   type LucideIcon,
 } from 'lucide-react'
 import type { AccordionItem } from '@/components/ui/Accordion'
@@ -50,11 +50,11 @@ export const VIEW_LABELS: Record<ViewId, string> = {
 }
 
 export const VIEW_DESCRIPTIONS: Record<ViewId, string> = {
-  overview: '项目状态与近期动态。',
+  overview: '查看状态分布、平均进度与最近动态。',
   projects: '筛选、批量管理与编辑项目。',
   activity: '当前会话内的操作记录。',
   workflows: '研发泳道、阶段门禁、双表面隔离边界与自动化校验闭环。',
-  'design-points': '222 张真实设计点卡片的微缩构图预览、提示词体检与实测审校。',
+  'design-points': '222 张真实设计点卡片：按维度与预览保真度（实机 / 专属蓝图 / 通用示意）分组，支持提示词体检、检索与实测审校。',
 }
 
 export const NAV_ITEMS: readonly { id: ViewId; label: string; icon: LucideIcon }[] = [
@@ -62,11 +62,15 @@ export const NAV_ITEMS: readonly { id: ViewId; label: string; icon: LucideIcon }
   { id: 'projects', label: '项目', icon: FolderKanban },
   { id: 'activity', label: '活动', icon: History },
   { id: 'workflows', label: '流程', icon: GitBranch },
-  { id: 'design-points', label: '设计点', icon: LayoutGrid },
+  { id: 'design-points', label: '设计点', icon: SwatchBook },
 ]
 
+/**
+ * 业务状态只映射状态色家族（success / warning / danger）与中性色；
+ * primary 只服务行动与选中（主按钮、侧栏指示条、链接），不得借作状态色——否则状态点会跟同行进度色混淆。
+ */
 export const STATUS_META: Record<ProjectStatus, { label: string; tone: BadgeTone }> = {
-  active: { label: '进行中', tone: 'accent' },
+  active: { label: '进行中', tone: 'success' },
   review: { label: '待确认', tone: 'warning' },
   archived: { label: '已归档', tone: 'neutral' },
 }

@@ -88,7 +88,7 @@ export function AppShell({
                 sidebarState.willCollapse
                   ? 'bg-admin-warning'
                   : sidebarState.isResizing
-                    ? 'bg-admin-accent'
+                    ? 'bg-admin-primary'
                     : 'bg-transparent group-hover:bg-admin-line-strong group-focus-visible:bg-admin-focus',
               )}
             />
@@ -99,7 +99,7 @@ export function AppShell({
                 sidebarState.willCollapse
                   ? 'bg-admin-warning'
                   : sidebarState.isResizing
-                    ? 'bg-admin-accent'
+                    ? 'bg-admin-primary'
                     : 'bg-transparent group-hover:bg-admin-line-strong group-focus-visible:bg-admin-focus',
               )}
             />

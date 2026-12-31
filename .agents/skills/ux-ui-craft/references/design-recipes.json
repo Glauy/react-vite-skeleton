@@ -1,11 +1,11 @@
 {
-  "version": "4.2.0",
+  "version": "4.6.0",
   "note": "8 curated visual direction recipes (Font Pairing + Fluid Type Scale + Micro-Tinted Neutral Palette Direction + Ink/Radius Personality + 3-Dial Art Direction) aligned with color-direction-playbook.md and page-archetypes.json. Always adapt to existing project tokens when Foundation Decision is Inherit or Repair.",
   "colorDirectionRules": {
-    "lightCanvasLuminance": "Operate >= 97.5% HSL-L; Editorial paper >= 95.5% HSL-L with < 2% whisper tint (avoid muddy gray-green slabs)",
-    "inkAlphaHierarchy": "Derive secondary (~66%), meta (~46%), strong rule (~22%), hairline (~9%), subtle well (~4%) from the theme-tinted ink hue",
+    "lightCanvasLuminance": "Follow host token contract & figure-ground strategy (A receded ground on near-white canvas / B white cards lifted on warm paper canvas / C borderless open plane); avoid darkening sidebars into heavy gray slabs or muddy gray-green backdrops",
+    "inkAlphaHierarchy": "Derive ink steps from theme-tinted ink hue, verified on real backgrounds: readable text >= 4.5:1 (typically ~70% for secondary and ~56-62% for meta on light grounds), strong control border >= 3:1 or ~20-28%, structural hairline ~10-14%, subtle well ~3-5%",
     "softMixCeiling": "Operate <= 10% light / <= 15% dark; Editorial <= 12% light / <= 18% dark",
-    "statusPresentation": "Prefer unboxed 6px dot + crisp text (plain variant) for normal states; keep saturated soft badges strictly for exceptions/alerts",
+    "statusPresentation": "Color + text/icon dual-encoding with aligned semantics (prefer status-hue dot/icon + matching semantic-tone text meeting >= 4.5:1 for routine states; avoid pill soup; keep tinted badges for exceptions per host contract)",
     "singleAccentDominance": "One hero hue per screen: active states and primary CTA share the theme accent instead of introducing a competing info blue"
   },
   "dials": {
@@ -16,9 +16,18 @@
   "recipes": [
     {
       "id": "swiss-architectural",
-      "surfaces": ["persuade", "experience", "read", "operate"],
+      "surfaces": [
+        "persuade",
+        "experience",
+        "read",
+        "operate"
+      ],
       "mood": "冷静、结构化、建筑图纸感、设计系统/作品档案/研发工具/B2B 基础设施",
-      "dials": { "variance": 3, "density": 3, "motion": 2 },
+      "dials": {
+        "variance": 3,
+        "density": 3,
+        "motion": 2
+      },
       "fonts": {
         "display": "Space Grotesk or Geist (tight tracking -0.03em, upright only)",
         "body": "Inter or IBM Plex Sans (45-70ch measure)",
@@ -31,7 +40,7 @@
         "meta": "0.75rem–0.8125rem"
       },
       "paletteDirection": {
-        "canvas": "Cool architectural micro-tinted off-white (L >= 97.5%, < 2% tint) or deep slate graphite in dark mode",
+        "canvas": "Cool architectural micro-tinted off-white (high luminance per host contract, < 2% tint) or deep slate graphite in dark mode",
         "surface": "1-step brightness elevation + 1px hairline rule (no drop-shadow card soup)",
         "ink": "Cool slate-indigo ink (WCAG >= 7:1 primary, >= 4.5:1 muted; derived alpha hierarchy)",
         "accent": "1 disciplined technical accent (deep cobalt, pine-teal, or pure ink monochrome) for active state + primary CTA"
@@ -47,9 +56,17 @@
     },
     {
       "id": "warm-paper-editorial",
-      "surfaces": ["persuade", "experience", "read"],
+      "surfaces": [
+        "persuade",
+        "experience",
+        "read"
+      ],
       "mood": "克制人文、纸本刊物感、独立出版/品牌叙事/工作室/设计门户",
-      "dials": { "variance": 4, "density": 2, "motion": 3 },
+      "dials": {
+        "variance": 4,
+        "density": 2,
+        "motion": 3
+      },
       "fonts": {
         "display": "Newsreader, Instrument Serif, or Fraunces (true italic Latin only; never pseudo-italic for CJK!)",
         "body": "Inter or Source Sans 3 (relaxed leading 1.65, 45-65ch measure)",
@@ -78,9 +95,17 @@
     },
     {
       "id": "mineral-calm-neutral",
-      "surfaces": ["persuade", "operate", "read"],
+      "surfaces": [
+        "persuade",
+        "operate",
+        "read"
+      ],
       "mood": "矿物中性、低焦虑、理性专业信任感、测评诊断/科学说明/高客单价服务",
-      "dials": { "variance": 2, "density": 3, "motion": 2 },
+      "dials": {
+        "variance": 2,
+        "density": 3,
+        "motion": 2
+      },
       "fonts": {
         "display": "Plus Jakarta Sans or Inter (calm medium/semibold weight, minimal theatrical contrast)",
         "body": "Inter or Source Sans 3 (clear hierarchy, relaxed 1.6 leading)",
@@ -109,9 +134,16 @@
     },
     {
       "id": "midnight-theatre-contrast",
-      "surfaces": ["persuade", "experience"],
+      "surfaces": [
+        "persuade",
+        "experience"
+      ],
       "mood": "深浅强反差剧场感、旗舰发布/产品演示/高记忆点专题站",
-      "dials": { "variance": 4, "density": 2, "motion": 3 },
+      "dials": {
+        "variance": 4,
+        "density": 2,
+        "motion": 3
+      },
       "fonts": {
         "display": "Geist, Space Grotesk, or Satoshi (crisp tight tracking -0.03em)",
         "body": "Inter or Geist Sans (clean high-legibility contrast across dark & light bands)",
@@ -124,7 +156,7 @@
         "meta": "0.75rem–0.8125rem"
       },
       "paletteDirection": {
-        "canvas": "Alternating full-bleed bands: deep tinted midnight slate (L ~6-8%, never flat #000) <-> crisp micro-tinted off-white (L >= 97.5%)",
+        "canvas": "Alternating full-bleed bands: deep tinted midnight slate (L ~6-8%, never flat #000) <-> crisp micro-tinted off-white (high luminance per host contract)",
         "surface": "Dark bands use +4% luminance frame with 1px rim highlight; light bands use hairline borders",
         "ink": "Chalk off-white on dark bands / deep slate ink on light bands (both WCAG >= 7:1)",
         "accent": "1 crisp luminous hero hue carried identically across dark and light bands"
@@ -140,9 +172,17 @@
     },
     {
       "id": "precision-dark-instrument",
-      "surfaces": ["experience", "operate", "persuade"],
+      "surfaces": [
+        "experience",
+        "operate",
+        "persuade"
+      ],
       "mood": "精密仪器与光学静奢感、硬件设备/声学光学/创意软件/参数检视台",
-      "dials": { "variance": 3, "density": 3, "motion": 3 },
+      "dials": {
+        "variance": 3,
+        "density": 3,
+        "motion": 3
+      },
       "fonts": {
         "display": "Syne, Space Grotesk, or Geist (clean geometric precision)",
         "body": "Inter or Geist Sans",
@@ -171,9 +211,18 @@
     },
     {
       "id": "tactile-cardstock-craft",
-      "surfaces": ["persuade", "experience", "read", "utility"],
+      "surfaces": [
+        "persuade",
+        "experience",
+        "read",
+        "utility"
+      ],
       "mood": "温润手作纸感、轻盈触觉反馈、工具目录/资源合集/创意订阅站",
-      "dials": { "variance": 4, "density": 3, "motion": 2 },
+      "dials": {
+        "variance": 4,
+        "density": 3,
+        "motion": 2
+      },
       "fonts": {
         "display": "Fraunces, Instrument Serif, or Space Grotesk (characterful but disciplined)",
         "body": "Inter or DM Sans (clean scannability inside Bento cells)",
@@ -202,9 +251,16 @@
     },
     {
       "id": "airy-linen-spatial",
-      "surfaces": ["persuade", "experience"],
+      "surfaces": [
+        "persuade",
+        "experience"
+      ],
       "mood": "松弛空气感、光影画廊漫游、空间体验/文旅住宿/展馆/线下服务",
-      "dials": { "variance": 5, "density": 1, "motion": 3 },
+      "dials": {
+        "variance": 5,
+        "density": 1,
+        "motion": 3
+      },
       "fonts": {
         "display": "Cormorant Garamond, Newsreader, or Instrument Serif (airy light-medium weight)",
         "body": "Inter or Source Sans 3 (generous leading 1.7)",
@@ -233,9 +289,16 @@
     },
     {
       "id": "calm-operational-workbench",
-      "surfaces": ["operate", "utility"],
+      "surfaces": [
+        "operate",
+        "utility"
+      ],
       "mood": "高效、稳定、长时间使用不疲劳、SaaS 后台/运营控制台/CRM/审批流",
-      "dials": { "variance": 1, "density": 4, "motion": 2 },
+      "dials": {
+        "variance": 1,
+        "density": 4,
+        "motion": 2
+      },
       "fonts": {
         "display": "Inter or Plus Jakarta Sans (semibold, crisp hierarchy without theatrical display)",
         "body": "Inter (14px table cells ok, 16px form inputs mandatory for iOS)",
@@ -248,16 +311,16 @@
         "meta": "0.75rem"
       },
       "paletteDirection": {
-        "canvas": "High-luminance cool/warm tinted neutral gray (L >= 97.5% light / L ~6-8% dark)",
-        "surface": "Flat elevated surface + 1px structural divider (avoid heavy shadows and card-in-card soup)",
+        "canvas": "Clean tinted neutral canvas (luminance per host contract; ground surfaces recede close to canvas rather than darkening into gray slabs)",
+        "surface": "Lifted primary work surface + subtle outline border + soft dual-layer tinted shadow; flat hairline dividers only for data rows (no card-in-card)",
         "ink": "Theme-tinted crisp neutral ink with alpha-derived muted hierarchy",
-        "accent": "Single functional action accent; unboxed 6px dot + crisp text for routine statuses"
+        "accent": "Single functional accent for primary CTA/selection; dual-encoded status with semantic text/icon and dot"
       },
       "radiusScale": "Crisp-utility: 4 / 6 / 8 / 10px",
       "materialLanguage": {
         "finish": "Ultra-clean glare-free neutral surface, zero decorative grain or gradients",
-        "edge": "Directional 1px hairlines (border-y / divide-y) avoiding heavy closed card soup",
-        "elevation": "Flat content planes; calibrated glass-bar/shadow reserved strictly for sticky topbar & floating overlays",
+        "edge": "Low-presence 1px outline on lifted work surfaces + light row dividers only where scan alignment needs them (avoid full-screen border-y grids)",
+        "elevation": "Calibrated dual-layer tinted shadow on primary lifted surfaces; stronger elevation reserved for sticky bars and floating overlays",
         "tactile": "Immediate functional feedback (<= 180ms), zero theatrical hover motion on static rows"
       },
       "antiDefault": "Zero marketing heroes, zero looping marquees, zero decorative gradients, zero nested card-in-card soup, zero pill-soup statuses."

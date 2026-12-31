@@ -59,32 +59,32 @@ export function ChainExplorer() {
                 className={cn(
                   'w-full rounded-lg border px-4 py-3 text-left transition-colors duration-fast ease-enter',
                   active
-                    ? 'border-portal-brand-ink bg-portal-card shadow-portal-card dark:shadow-portal-top'
-                    : 'border-portal-rule bg-portal-inset hover:border-portal-rule-strong hover:bg-portal-wash',
+                    ? 'border-portal-primary-text bg-portal-surface shadow-portal-card dark:shadow-portal-top'
+                    : 'border-portal-line bg-portal-well hover:border-portal-line-strong hover:bg-portal-selected',
                 )}
               >
                 <span className="flex items-center justify-between gap-3">
                   <span className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs text-portal-highlight">{layer.index}</span>
+                    <span className="font-mono text-xs text-portal-tertiary">{layer.index}</span>
                     <span className="font-editorial text-xl text-portal-ink">{layer.name}</span>
                   </span>
                   <span
                     className={cn(
                       'shrink-0 font-mono text-xs',
-                      layer.scope === 'global' ? 'text-portal-brand-ink' : 'text-portal-ink-soft',
+                      layer.scope === 'global' ? 'text-portal-primary-text' : 'text-portal-ink-muted',
                     )}
                   >
                     {SCOPE_LABEL[layer.scope]}
                   </span>
                 </span>
-                <span className="mt-1 block text-sm leading-6 text-portal-ink-soft">
+                <span className="mt-1 block text-sm leading-6 text-portal-ink-muted">
                   {layer.question}
                 </span>
               </button>
             )
           })}
         </div>
-        <p className="mt-5 text-xs leading-5 text-portal-ink-soft">
+        <p className="mt-5 text-xs leading-5 text-portal-ink-muted">
           点选或按 ↑ ↓ 切换层级。前三层与区域是全局绑定，定了就不用重做决定；页面里真正要做的是后四层。
         </p>
       </div>
@@ -95,43 +95,43 @@ export function ChainExplorer() {
         aria-labelledby={`chain-layer-${selected.id}`}
         className="min-w-0 lg:col-span-7"
       >
-        <div className="rounded-xl border border-portal-rule bg-portal-card p-5 shadow-portal-card dark:shadow-portal-top sm:p-7">
-          <p className="font-mono text-portal-eyebrow text-portal-highlight uppercase">
+        <div className="rounded-xl border border-portal-line bg-portal-surface p-5 shadow-portal-card dark:shadow-portal-top sm:p-7">
+          <p className="font-mono text-portal-eyebrow text-portal-tertiary uppercase">
             第 {selected.index} 层 · {SCOPE_LABEL[selected.scope]}
           </p>
           <h3 className="mt-3 font-editorial text-2xl text-portal-ink sm:text-3xl">
             {selected.name}
           </h3>
-          <p className="mt-3 max-w-xl text-base leading-7 text-portal-ink-soft">
+          <p className="mt-3 max-w-xl text-base leading-7 text-portal-ink-muted">
             {selected.question}
           </p>
 
-          <dl className="mt-6 divide-y divide-portal-rule border-y border-portal-rule">
+          <dl className="mt-6 divide-y divide-portal-line border-y border-portal-line">
             <div className="grid gap-1 py-3 sm:grid-cols-12 sm:gap-4">
-              <dt className="font-mono text-xs leading-6 text-portal-ink-soft sm:col-span-3">谁定</dt>
+              <dt className="font-mono text-xs leading-6 text-portal-ink-muted sm:col-span-3">谁定</dt>
               <dd className="text-sm leading-6 text-portal-ink sm:col-span-9">{selected.decidedBy}</dd>
             </div>
             <div className="grid gap-1 py-3 sm:grid-cols-12 sm:gap-4">
-              <dt className="font-mono text-xs leading-6 text-portal-ink-soft sm:col-span-3">
+              <dt className="font-mono text-xs leading-6 text-portal-ink-muted sm:col-span-3">
                 决定什么
               </dt>
               <dd className="text-sm leading-6 text-portal-ink sm:col-span-9">{selected.decides}</dd>
             </div>
             <div className="grid gap-1 py-3 sm:grid-cols-12 sm:gap-4">
-              <dt className="font-mono text-xs leading-6 text-portal-ink-soft sm:col-span-3">例子</dt>
+              <dt className="font-mono text-xs leading-6 text-portal-ink-muted sm:col-span-3">例子</dt>
               <dd className="font-mono text-xs leading-6 text-portal-ink sm:col-span-9">
                 {selected.example}
               </dd>
             </div>
             <div className="grid gap-1 py-3 sm:grid-cols-12 sm:gap-4">
-              <dt className="font-mono text-xs leading-6 text-portal-ink-soft sm:col-span-3">
+              <dt className="font-mono text-xs leading-6 text-portal-ink-muted sm:col-span-3">
                 能否往下覆盖
               </dt>
               <dd className="text-sm leading-6 text-portal-ink sm:col-span-9">{selected.override}</dd>
             </div>
           </dl>
 
-          <p className="mt-5 text-xs leading-5 text-portal-ink-soft">
+          <p className="mt-5 text-xs leading-5 text-portal-ink-muted">
             一条硬规则：<span className="text-portal-ink">下层不能替上层做决定。</span>
             把悬停写成某个位置色，就是让第 7 层的决定跑到了第 5 层，对比度会随位置漂移，只能靠补丁规则兜底。
           </p>

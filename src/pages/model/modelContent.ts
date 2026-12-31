@@ -29,11 +29,11 @@ export const CHAIN_LAYERS: readonly ChainLayer[] = [
     index: '01',
     name: '气质',
     scope: 'global',
-    question: '这个区域什么性格？',
+    question: '这个表面什么性格？',
     decidedBy: '项目按区域定',
-    decides: '字体、圆角、阴影、动效节奏、状态层比例',
-    example: 'editorial（编辑式）/ workbench（工作台）',
-    override: '只能换一种语言，不能局部改值',
+    decides: '字体、圆角、阴影、动效节奏、软底比例',
+    example: 'portal（门户）/ admin（工作台）',
+    override: '只能换表面，不能局部改值',
   },
   {
     id: 'hue',
@@ -43,8 +43,8 @@ export const CHAIN_LAYERS: readonly ChainLayer[] = [
     question: '什么色相与色温？',
     decidedBy: '用户或产品定',
     decides: '中性色温、主色色相、状态色相',
-    example: '三套主题（见下一节）',
-    override: '切换主题，不改语言与明暗',
+    example: '三套主题（见下一节）；Portal 固定品牌',
+    override: '切换主题，不改表面与明暗',
   },
   {
     id: 'mode',
@@ -64,9 +64,9 @@ export const CHAIN_LAYERS: readonly ChainLayer[] = [
     scope: 'global',
     question: '这是哪个区域？',
     decidedBy: '应用层区域表',
-    decides: '选哪种语言、用什么外壳、页面元信息',
-    example: 'site（/）→ editorial；console（/admin）→ workbench',
-    override: '页面不能自己换语言',
+    decides: '选哪个表面（data-surface）、用什么外壳、页面元信息',
+    example: 'site（/）→ portal；console（/admin）→ admin',
+    override: '页面不能自己换表面',
   },
   {
     id: 'place',
@@ -76,7 +76,7 @@ export const CHAIN_LAYERS: readonly ChainLayer[] = [
     question: '这块是面板、凹槽还是浮层？',
     decidedBy: '页面或组件作者',
     decides: '选一个位置角色',
-    example: 'canvas / panel / raised / inset / field',
+    example: 'canvas / surface / raised / field / well / subtle / selected',
     override: '只选角色，不改值',
   },
   {
@@ -86,8 +86,8 @@ export const CHAIN_LAYERS: readonly ChainLayer[] = [
     scope: 'page',
     question: '它是正文、主操作还是边框？',
     decidedBy: '组件作者',
-    decides: '选前景、动作或边界角色',
-    example: 'ink / accent / line / focus',
+    decides: '选文字、主色、状态或边界角色',
+    example: 'ink / primary / line / focus',
     override: '只选角色，不改值',
   },
   {
@@ -95,10 +95,10 @@ export const CHAIN_LAYERS: readonly ChainLayer[] = [
     index: '07',
     name: '状态',
     scope: 'page',
-    question: '悬停、选中、聚焦、禁用？',
+    question: '悬停、选中、聚焦、危险？',
     decidedBy: '组件作者',
-    decides: '叠状态层，或切显式状态令牌',
-    example: 'state-hover / state-selected / accent-hover',
+    decides: '切显式状态令牌（不靠透明度凑）',
+    example: 'subtle / selected / primary-hover / danger-hover',
     override: '相对宿主，不占位置',
   },
   {
@@ -106,11 +106,11 @@ export const CHAIN_LAYERS: readonly ChainLayer[] = [
     index: '08',
     name: '内容',
     scope: 'page',
-    question: '图表与数据用什么色？',
+    question: '遮罩与内容强调用什么色？',
     decidedBy: '内容本身',
-    decides: '内容色与遮罩',
-    example: 'chart-1..5 / scrim',
-    override: '不锁死在一个语言里',
+    decides: '遮罩与内容强调色',
+    example: 'scrim / primary / 状态色',
+    override: '不锁死在一个表面里',
   },
 ]
 
@@ -126,16 +126,16 @@ export interface AxisSpec {
 
 export const AXES: readonly AxisSpec[] = [
   {
-    id: 'language',
-    name: '视觉语言',
-    attribute: 'data-language',
+    id: 'surface',
+    name: '表面',
+    attribute: 'data-surface',
     values: [
-      { id: 'editorial', label: 'editorial 编辑式' },
-      { id: 'workbench', label: 'workbench 工作台' },
+      { id: 'admin', label: 'admin 工作台' },
+      { id: 'portal', label: 'portal 门户' },
     ],
     decidedBy: '项目按区域定',
-    controls: '字体、圆角、阴影、动效节奏、状态层比例',
-    note: '一个项目可以只用一种语言；同一语言下所有页面共享同一套结构决策。',
+    controls: '字体、圆角、阴影、动效节奏、软底比例',
+    note: '一个项目可以只用一种表面；同一表面下所有页面共享同一套结构决策。',
   },
   {
     id: 'theme',
@@ -144,7 +144,7 @@ export const AXES: readonly AxisSpec[] = [
     values: THEMES.map((theme) => ({ id: theme.id, label: `${theme.label} · ${theme.hint}` })),
     decidedBy: '用户或产品定',
     controls: '中性色温、主色色相、状态色相',
-    note: '同一主题在两个语言各有一套完整色值，不是同一张色卡。',
+    note: '同一主题在两个表面各有一套完整取值，不是同一张色卡；Portal 固定品牌，不响应主题切换。',
   },
   {
     id: 'mode',
@@ -173,12 +173,12 @@ export const AXES: readonly AxisSpec[] = [
   },
 ]
 
-export type Dialect = 'editorial' | 'workbench'
+export type SurfaceScope = 'admin' | 'portal'
 
 export interface RoleSlot {
   name: string
   note: string
-  dialect?: Dialect
+  surface?: SurfaceScope
 }
 
 export interface RoleGroup {
@@ -188,34 +188,39 @@ export interface RoleGroup {
   slots: readonly RoleSlot[]
 }
 
+/**
+ * 词表 = 共享角色（六家族，两个表面同名绑定）+ 表面扩展（只加不改名）。
+ * 与 scripts/token-registry.mjs 和 src/styles/*.css 保持一致。
+ */
 export const ROLE_GROUPS: readonly RoleGroup[] = [
   {
     id: 'place',
     layer: '第 5 层 · 位置',
-    name: '位置角色',
+    name: '位置（Neutral）',
     slots: [
       { name: 'canvas', note: '页面底' },
-      { name: 'panel', note: '卡片 / 面板' },
+      { name: 'surface', note: '卡片 / 面板' },
       { name: 'raised', note: '浮层' },
-      { name: 'inset', note: '凹槽 / 底轨' },
       { name: 'field', note: '输入底' },
+      { name: 'well', note: '凹槽 / 底轨' },
+      { name: 'subtle', note: '轻悬停底' },
+      { name: 'selected', note: '选中 / 当前底' },
     ],
   },
   {
     id: 'ink',
     layer: '第 6 层 · 元素',
-    name: '文字角色',
+    name: '文字（Neutral）',
     slots: [
       { name: 'ink', note: '正文' },
       { name: 'ink-muted', note: '次要文字' },
-      { name: 'on-accent', note: '主操作上的文字' },
-      { name: 'on-danger', note: '危险实底上的文字' },
+      { name: 'ink-subtle', note: '第三级文字' },
     ],
   },
   {
     id: 'line',
     layer: '第 6 层 · 元素',
-    name: '线',
+    name: '边线与焦点',
     slots: [
       { name: 'line', note: '发丝线' },
       { name: 'line-strong', note: '控件 / 强描边' },
@@ -223,47 +228,48 @@ export const ROLE_GROUPS: readonly RoleGroup[] = [
     ],
   },
   {
-    id: 'accent',
+    id: 'primary',
     layer: '第 6 层 · 元素',
-    name: '主色',
+    name: '主色（Primary）',
     slots: [
-      { name: 'accent', note: '主操作实底' },
-      { name: 'accent-hover', note: '主操作悬停' },
-      { name: 'accent-text', note: '主色文字与链接' },
+      { name: 'primary', note: '主操作实底' },
+      { name: 'primary-hover', note: '主操作悬停' },
+      { name: 'primary-text', note: '主色文字与链接' },
+      { name: 'on-primary', note: '主操作上的文字' },
     ],
   },
   {
     id: 'status',
     layer: '第 6 层 · 元素',
-    name: '状态色',
+    name: '状态（Status）',
     slots: [
       { name: 'success', note: '成功' },
       { name: 'warning', note: '警告' },
       { name: 'danger', note: '危险 / 错误' },
       { name: 'danger-hover', note: '危险悬停' },
+      { name: 'on-danger', note: '危险实底上的文字' },
       { name: 'info', note: '信息' },
     ],
   },
   {
-    id: 'content',
-    layer: '第 8 层 · 内容',
-    name: '内容色',
+    id: 'tool',
+    layer: '第 6 层 · 元素',
+    name: '工具（Tools）',
     slots: [
-      { name: 'chart-1', note: '图表 1' },
-      { name: 'chart-2', note: '图表 2' },
-      { name: 'chart-3', note: '图表 3' },
-      { name: 'chart-4', note: '图表 4' },
-      { name: 'chart-5', note: '图表 5' },
+      { name: 'focus', note: '焦点环' },
       { name: 'scrim', note: '遮罩' },
     ],
   },
   {
-    id: 'state',
+    id: 'derived',
     layer: '第 7 层 · 状态',
-    name: '状态层',
+    name: '软底（派生）',
     slots: [
-      { name: 'state-hover', note: '悬停层（叠在宿主上）' },
-      { name: 'state-selected', note: '选中层（叠在宿主上）' },
+      { name: 'primary-soft', note: '主色软底' },
+      { name: 'success-soft', note: '成功软底' },
+      { name: 'warning-soft', note: '警告软底' },
+      { name: 'danger-soft', note: '危险软底' },
+      { name: 'info-soft', note: '信息软底' },
     ],
   },
   {
@@ -290,33 +296,37 @@ export const ROLE_GROUPS: readonly RoleGroup[] = [
     ],
   },
   {
-    id: 'dialect',
-    layer: '方言 · 只加不改名',
-    name: '方言角色',
+    id: 'surface',
+    layer: '表面扩展 · 只加不改名',
+    name: '表面扩展角色',
     slots: [
-      { name: 'highlight', note: '眉题 / 序号 / 强调', dialect: 'editorial' },
-      { name: 'inverse', note: '反白收尾带', dialect: 'editorial' },
-      { name: 'on-inverse', note: '反白带上的文字', dialect: 'editorial' },
-      { name: 'inverse-rule', note: '反白带上的线', dialect: 'editorial' },
-      { name: 'sidebar', note: '侧栏底', dialect: 'workbench' },
+      { name: 'sidebar', note: '侧栏底', surface: 'admin' },
+      { name: 'primary-container', note: '品牌浅底容器', surface: 'portal' },
+      { name: 'on-primary-container', note: '品牌容器上的文字', surface: 'portal' },
+      { name: 'tertiary', note: '三级强调 / 眉题', surface: 'portal' },
+      { name: 'tertiary-container', note: '三级强调浅底', surface: 'portal' },
+      { name: 'on-tertiary-container', note: '三级强调容器上的文字', surface: 'portal' },
+      { name: 'inverse-surface', note: '反白带底', surface: 'portal' },
+      { name: 'inverse-line', note: '反白带上的线', surface: 'portal' },
+      { name: 'on-inverse', note: '反白带上的文字', surface: 'portal' },
+      { name: 'on-inverse-soft', note: '反白带上的次要文字', surface: 'portal' },
     ],
   },
 ]
 
-/** 实现参数：留在语言内部，不对设计师暴露成设计点 */
+/** 实现参数：留在表面内部，不对设计师暴露成设计点 */
 export const EXCLUDED_SLOTS: readonly { name: string; note: string }[] = [
   { name: 'soft-mix', note: '软底混合比例' },
-  { name: 'state-mix', note: '状态层混合比例' },
 ]
 
-const dialectGroup = ROLE_GROUPS.find((group) => group.id === 'dialect')
+const surfaceGroup = ROLE_GROUPS.find((group) => group.id === 'surface')
 
-export const CANONICAL_COUNT = ROLE_GROUPS.filter((group) => group.id !== 'dialect').reduce(
+export const CANONICAL_COUNT = ROLE_GROUPS.filter((group) => group.id !== 'surface').reduce(
   (total, group) => total + group.slots.length,
   0,
 )
 
-export const DIALECT_COUNT = dialectGroup?.slots.length ?? 0
+export const DIALECT_COUNT = surfaceGroup?.slots.length ?? 0
 
 /** Portal 固定品牌（浅/暗 2 组） + Admin 主题数 × 2 明暗 */
 export const VALUE_GROUP_COUNT = 2 + THEMES.length * 2
@@ -324,8 +334,8 @@ export const VALUE_GROUP_COUNT = 2 + THEMES.length * 2
 export interface AreaSpec {
   id: string
   prefix: string
-  language: Dialect
-  languageLabel: string
+  surface: SurfaceScope
+  surfaceLabel: string
   layout: string
   robots: string
   example: string
@@ -335,8 +345,8 @@ export const AREAS: readonly AreaSpec[] = [
   {
     id: 'site',
     prefix: '/',
-    language: 'editorial',
-    languageLabel: '编辑式',
+    surface: 'portal',
+    surfaceLabel: '门户',
     layout: '编辑式壳层：页头 / 分区导航 / 收尾带 / 页脚',
     robots: 'index, follow',
     example: '当前示例：Portal 门户页',
@@ -344,8 +354,8 @@ export const AREAS: readonly AreaSpec[] = [
   {
     id: 'console',
     prefix: '/admin',
-    language: 'workbench',
-    languageLabel: '工作台',
+    surface: 'admin',
+    surfaceLabel: '工作台',
     layout: 'AppShell：侧栏 / 吸顶顶栏 / 主区',
     robots: 'noindex, nofollow',
     example: '当前示例：Admin 管理端',
@@ -358,45 +368,46 @@ export interface MigrationRow {
   to: string
 }
 
+/** 已执行的统一：每行对应一次改名或一次收编（2026-12-30 落地） */
 export const MIGRATION: readonly MigrationRow[] = [
   {
-    from: 'data-surface / SurfaceId',
-    issue: '一词四义：视觉语言、页面区域、令牌作用域，还与 --surface 撞名',
-    to: 'data-language / LanguageId = editorial | workbench',
+    from: 'paper / card / inset / wash',
+    issue: '门户自造一套中性词表，与 Admin 的 canvas / surface / well / selected 同义不同名',
+    to: '统一为 canvas / surface / well / selected，只换取值',
   },
   {
-    from: '区域判定散在三处',
-    issue: 'router 按路径算、页面自己声明、AppShell 硬编码，三处可以漂移',
-    to: '应用层区域表，唯一来源；区域选语言',
+    from: 'brand / brand-ink / highlight',
+    issue: '主色与三级强调在两个表面叫不同名字，共享原语需要一层翻译',
+    to: 'primary / primary-text / tertiary；契约同名绑定 var(--admin-*) / var(--portal-*)',
   },
   {
-    from: 'portal.css / admin.css',
-    issue: '以场所命名，项目没有门户或后台时名字落空',
-    to: 'languages/editorial.css / workbench.css',
+    from: 'ink-soft / rule / rule-strong / inverse-rule',
+    issue: '文字与边线各有别名',
+    to: 'ink-muted / line / line-strong / inverse-line',
   },
   {
-    from: '--portal-* / --admin-* 两套词表',
-    issue: '同义词表 + 退化映射：raised / field 指向 card，well / subtle / sidebar 指向 inset',
-    to: '一套 44 个核心槽位；语言只绑值，方言角色带前缀',
+    from: 'accent / accent-hover / accent-text / on-accent',
+    issue: '主色叫 accent，与组件库语义撞名',
+    to: 'primary / primary-hover / primary-text / on-primary',
   },
   {
-    from: 'subtle / selected',
-    issue: '位置与状态混在一个词表，hover 与选中共用一个 token',
-    to: '位置：canvas / panel / raised / inset / field；状态：state-hover / state-selected',
+    from: 'Portal 契约翻译块（raised→card、well→inset…）',
+    issue: '同义词翻译 + 退化映射，改一处要同步两套名字',
+    to: '同名绑定；门户没有的档位声明为取值相等（raised = surface、subtle = well）',
   },
   {
-    from: ':root 绑定 Admin',
-    issue: '一种语言被当成默认值，作用域外按 Admin 渲染',
-    to: 'data-language 挂在 html，由防闪烁脚本与主题一起写入；CSS 不设默认',
+    from: 'chart-1…5',
+    issue: 'Admin 独有且无消费者，Portal 没有对应角色',
+    to: '移出词表；出现真实图表消费者时按同一词表补入',
   },
   {
-    from: 'THEMES[].preview[surface]',
-    issue: '设计系统常量知道页面区域',
-    to: 'preview[language][mode]',
+    from: '模型页的 panel / inset / state-hover',
+    issue: '文档里还有第三套词表，与实现不一致',
+    to: '与本页词表一致：surface / well / selected / subtle',
   },
   {
-    from: 'ThemeSwitcher 的 surface prop',
-    issue: '共享组件被迫知道自己在哪个区域',
-    to: 'language prop，或从 data-language 作用域读',
+    from: 'check-ui 与 check-themes 各抄一份词表',
+    issue: '两份令牌清单会悄悄漂移',
+    to: '唯一来源 scripts/token-registry.mjs',
   },
 ]

@@ -7,9 +7,9 @@ export function AxisGrid() {
       {AXES.map((axis) => (
         <article
           key={axis.id}
-          className="flex min-w-0 flex-col rounded-xl border border-portal-rule bg-portal-card p-5 shadow-portal-card dark:shadow-portal-top"
+          className="flex min-w-0 flex-col rounded-xl border border-portal-line bg-portal-surface p-5 shadow-portal-card dark:shadow-portal-top"
         >
-          <p className="font-mono text-portal-eyebrow text-portal-highlight uppercase">
+          <p className="font-mono text-portal-eyebrow text-portal-tertiary uppercase">
             {axis.attribute}
           </p>
           <h3 className="mt-3 font-editorial text-2xl text-portal-ink">{axis.name}</h3>
@@ -18,7 +18,7 @@ export function AxisGrid() {
             {axis.values.map((value) => (
               <li
                 key={value.id}
-                className="rounded-sm border border-portal-rule bg-portal-inset px-2 py-1 font-mono text-xs leading-none text-portal-ink"
+                className="rounded-sm border border-portal-line bg-portal-well px-2 py-1 font-mono text-xs leading-none text-portal-ink"
               >
                 {value.label}
               </li>
@@ -27,16 +27,16 @@ export function AxisGrid() {
 
           <dl className="mt-5 space-y-2 text-xs leading-5">
             <div className="flex gap-2">
-              <dt className="w-14 shrink-0 font-mono text-portal-ink-soft">谁定</dt>
+              <dt className="w-14 shrink-0 font-mono text-portal-ink-muted">谁定</dt>
               <dd className="min-w-0 text-portal-ink">{axis.decidedBy}</dd>
             </div>
             <div className="flex gap-2">
-              <dt className="w-14 shrink-0 font-mono text-portal-ink-soft">管什么</dt>
+              <dt className="w-14 shrink-0 font-mono text-portal-ink-muted">管什么</dt>
               <dd className="min-w-0 text-portal-ink">{axis.controls}</dd>
             </div>
           </dl>
 
-          <p className="mt-4 border-t border-portal-rule pt-3 text-xs leading-5 text-portal-ink-soft">
+          <p className="mt-4 border-t border-portal-line pt-3 text-xs leading-5 text-portal-ink-muted">
             {axis.note}
           </p>
         </article>

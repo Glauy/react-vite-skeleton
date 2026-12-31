@@ -44,7 +44,7 @@ npm run dev
 2. 同步以下位置：
    - `src/styles/portal.css`（单品牌浅/暗色，禁止 `[data-theme=]` 分支）与 `src/styles/admin.css`（三套主题 × 浅/暗色；`foundation.css` 只放字体栈 / 曲线，不放语义色）
    - `docs/reference/themes.md`（§4–§7 色值表、§8 结构令牌、§9 预览色板）
-   - `src/constants/theme.ts` 的 `PORTAL_BRAND_PREVIEW` 与 `THEMES[].preview`（对齐 `paper/card/inset/brand-ink/rule` 与 `canvas/surface/well/accent-text/line`）
+   - `src/constants/theme.ts` 的 `PORTAL_BRAND_PREVIEW` 与 `THEMES[].preview`（对齐 `canvas/surface/well/primary-text/line` 与 `canvas/surface/well/primary-text/line`）
    - 若新增 Admin 主题 id：`src/types/theme.ts` 与 `index.html` 的 `validThemes`
 3. 运行 `npm run check:themes` 与 `npm run check:ui`（`npm run build` 已前置），再到 Admin 顶栏「外观与夜间模式」面板里实时确认主题切换，以及确认 Portal 首页保持品牌体系不被污染。
 

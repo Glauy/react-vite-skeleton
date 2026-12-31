@@ -1,6 +1,6 @@
 # 设计点参考库 · 222 张领域变体与 Blueprints
 
-> 这是 [`../core-design-points.md`](../core-design-points.md)（31 个跨领域核心设计点母题）的**扩展变体库 / 构图实例 / 提示词底料**，不是必须套用的模板清单，也不是页面本身。**使用时机：先完成 [`../ux-architecture-playbook.md`](../ux-architecture-playbook.md) 的 UX/IA/任务流与 UX Contract，并按 [`../page-archetypes.md`](../page-archetypes.md) 定下整页极性节奏与组装蓝图后，**按需来这里找 1–3 张变体，不要从 222 张卡反推页面或替页面决定 IA/流程；设计点仅辅助，冲突时 UX Contract 优先。
+> 这是**按需检索的局部设计点参考样例库**（角色占位提示词底料），不是核心原则，更不是必须套用的模板。最高层依据是 [`../principles/core-design-principles.md`](../principles/core-design-principles.md)（P1–P10 不可豁免），形态推导见 [`../design-model.md`](../design-model.md)。样例与核心原则冲突时，按原则改造或放弃样例（`[PRINCIPLE_OVERRIDE]`）。**使用时机：先完成 [`../ux-architecture-playbook.md`](../ux-architecture-playbook.md) 的 UX/IA/任务流与 UX Contract，并按 [`../page-archetypes.md`](../page-archetypes.md) 定下整页极性节奏与组装蓝图后，**按需来这里找 1–3 张变体，不要从 222 张卡反推页面或替页面决定 IA/流程；设计点仅辅助，冲突时 UX Contract 优先。
 >
 > **纯 UX/UI 提示词库**：每张卡只描述可迁移的 UX/UI 结构、构图比例、层级、交互手感、动效与避坑红线；**不含来源品牌/站点/产品名、行业名词、示例文案、虚构业务数据或品牌化颜色名**。卡片中的标题词、主视觉、人物/产品图、数据指标、证言、列表、表单、页脚等全部是**内容角色占位**，使用时必须映射为目标项目真实内容与语义 token。`slug` 前缀只是来源追溯 ID，不属于提示词内容，使用时可忽略。跨领域复用按机制/内容形态/状态量/Surface 动效预算判断，不按行业限制，也不照搬任何来源案例。
 > - **旧项目**：先完成 [`../optimization-playbook.md`](../optimization-playbook.md) 的审查与根因诊断，再决定是否需要从本库参考/替换某个区域的模式；L1 级微调（字距、留白、颜色、状态）不需要也不应该翻本库。

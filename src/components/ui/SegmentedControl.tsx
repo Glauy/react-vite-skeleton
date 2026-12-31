@@ -62,12 +62,15 @@ export function SegmentedControl<T extends string>({
     }
     const containerRect = container.getBoundingClientRect()
     const activeRect = active.getBoundingClientRect()
+    // 浮层入场时祖先可能带 scale（menu-surface 0.96 / overlay-panel 0.98），getBoundingClientRect 会把缩放算进去；
+    // 用渲染宽度 / 布局宽度还原缩放比并换算回布局坐标系，否则首帧测量出的指示块会偏小、贴不住选中项边界
+    const scale = container.offsetWidth > 0 ? containerRect.width / container.offsetWidth : 1
     const next: ThumbRect = {
       // 指示块以绝对定位 left/top 0 贴在容器 padding box，减去边框宽度才是同一坐标系
-      x: activeRect.left - containerRect.left - container.clientLeft,
-      y: activeRect.top - containerRect.top - container.clientTop,
-      width: activeRect.width,
-      height: activeRect.height,
+      x: (activeRect.left - containerRect.left) / scale - container.clientLeft,
+      y: (activeRect.top - containerRect.top) / scale - container.clientTop,
+      width: activeRect.width / scale,
+      height: activeRect.height / scale,
     }
     setThumb((previous) =>
       previous &&

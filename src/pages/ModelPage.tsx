@@ -20,7 +20,7 @@ import {
 const STATS = [
   { value: String(AXES.length), label: '条正交轴' },
   { value: String(CANONICAL_COUNT), label: '个核心槽位' },
-  { value: String(DIALECT_COUNT), label: '个方言角色' },
+  { value: String(DIALECT_COUNT), label: '个表面扩展' },
   { value: String(VALUE_GROUP_COUNT), label: '组色值' },
 ] as const
 
@@ -52,7 +52,7 @@ function SectionIntro({
         <div className="flex items-baseline gap-3">
           <span
             aria-hidden
-            className="shrink-0 font-mono text-xs tabular-nums text-portal-ink-soft"
+            className="shrink-0 font-mono text-xs tabular-nums text-portal-ink-muted"
           >
             {index}
           </span>
@@ -61,7 +61,7 @@ function SectionIntro({
           </h2>
         </div>
       </div>
-      <p className="max-w-2xl text-base leading-7 text-portal-ink-soft lg:col-span-6">{lead}</p>
+      <p className="max-w-2xl text-base leading-7 text-portal-ink-muted lg:col-span-6">{lead}</p>
     </div>
   )
 }
@@ -74,13 +74,13 @@ export function ModelPage() {
   useDocumentMeta({
     title: `设计模型：八层决策链 | ${SITE.name}`,
     description:
-      '从页面到值的设计决策链：先按任务类型与内容类型检索设计点，再落到四条正交轴、四十四核心槽位、五个方言角色与十二组色值。',
+      `从页面到值的设计决策链：先按任务类型与内容类型检索设计点，再落到四条正交轴、${CANONICAL_COUNT} 个共享角色、${DIALECT_COUNT} 个表面扩展与 ${VALUE_GROUP_COUNT} 组色值。`,
     robots: 'index, follow',
   })
 
   return (
-    <div className="min-h-dvh bg-portal-paper text-portal-ink">
-      <header className="sticky top-0 z-20 border-b border-portal-rule bg-portal-paper">
+    <div className="min-h-dvh bg-portal-canvas text-portal-ink">
+      <header className="sticky top-0 z-20 border-b border-portal-line bg-portal-canvas">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <Link to="/" className="min-w-0 rounded-sm">
             <BrandMark />
@@ -89,14 +89,14 @@ export function ModelPage() {
             <Link
               to="/"
               viewTransition
-              className="inline-flex min-h-6 items-center rounded-sm py-1 text-portal-ink-soft transition-colors duration-fast hover:text-portal-ink"
+              className="inline-flex min-h-6 items-center rounded-sm py-1 text-portal-ink-muted transition-colors duration-fast hover:text-portal-ink"
             >
               门户
             </Link>
             <Link
               to="/admin"
               viewTransition
-              className="inline-flex min-h-6 items-center rounded-sm py-1 font-medium text-portal-brand-ink underline-offset-4 hover:underline"
+              className="inline-flex min-h-6 items-center rounded-sm py-1 font-medium text-portal-primary-text underline-offset-4 hover:underline"
             >
               管理端
             </Link>
@@ -105,23 +105,23 @@ export function ModelPage() {
       </header>
 
       <main id="main-content" tabIndex={-1} className="scroll-mt-16 outline-none">
-        <section className="border-b border-portal-rule">
+        <section className="border-b border-portal-line">
           <div className="mx-auto w-full max-w-6xl px-4 pt-14 pb-14 sm:px-6 sm:pt-20 sm:pb-16 lg:px-8 lg:pt-24">
-            <p className="animate-reveal stagger-1 font-mono text-portal-eyebrow text-portal-highlight uppercase">
+            <p className="animate-reveal stagger-1 font-mono text-portal-eyebrow text-portal-tertiary uppercase">
               Design Model · 设计模型
             </p>
             <h1 className="mt-6 max-w-4xl animate-reveal-clip stagger-2 font-editorial text-portal-display text-balance text-portal-ink">
               从页面到值，
-              <em className="inline-block not-italic text-portal-brand-ink">一条八层决策链。</em>
+              <em className="inline-block not-italic text-portal-primary-text">一条八层决策链。</em>
             </h1>
-            <p className="mt-6 max-w-2xl animate-reveal stagger-3 text-portal-lead text-portal-ink-soft">
+            <p className="mt-6 max-w-2xl animate-reveal stagger-3 text-portal-lead text-portal-ink-muted">
               设计点不是平铺的一堆令牌：先按任务类型与内容类型检索出合理形态、可借的卡与母题，再落到决策链的角色上；值只由四条正交的轴绑定，页面与组件只选角色，不写值，也不写业务。
             </p>
 
-            <dl className="mt-10 grid max-w-2xl animate-reveal stagger-4 grid-cols-2 gap-x-6 gap-y-6 border-t border-portal-rule pt-6 sm:grid-cols-4">
+            <dl className="mt-10 grid max-w-2xl animate-reveal stagger-4 grid-cols-2 gap-x-6 gap-y-6 border-t border-portal-line pt-6 sm:grid-cols-4">
               {STATS.map((stat) => (
                 <div key={stat.label} className="min-w-0">
-                  <dt className="font-mono text-xs text-portal-ink-soft">{stat.label}</dt>
+                  <dt className="font-mono text-xs text-portal-ink-muted">{stat.label}</dt>
                   <dd className="mt-1 font-editorial text-3xl tabular-nums text-portal-ink">
                     {stat.value}
                   </dd>
@@ -131,13 +131,13 @@ export function ModelPage() {
 
             <nav
               aria-label="本页分区"
-              className="mt-8 flex animate-reveal stagger-5 flex-wrap items-center gap-x-5 gap-y-2 border-t border-portal-rule pt-5 text-sm"
+              className="mt-8 flex animate-reveal stagger-5 flex-wrap items-center gap-x-5 gap-y-2 border-t border-portal-line pt-5 text-sm"
             >
               {SECTIONS.map((section) => (
                 <a
                   key={section.id}
                   href={`#${section.id}`}
-                  className="inline-flex min-h-6 items-center rounded-sm py-1 text-portal-ink-soft underline decoration-portal-rule-strong decoration-1 underline-offset-4 transition-colors duration-fast hover:text-portal-ink hover:decoration-portal-brand-ink"
+                  className="inline-flex min-h-6 items-center rounded-sm py-1 text-portal-ink-muted underline decoration-portal-line-strong decoration-1 underline-offset-4 transition-colors duration-fast hover:text-portal-ink hover:decoration-portal-primary-text"
                 >
                   {section.label}
                 </a>
@@ -149,7 +149,7 @@ export function ModelPage() {
         <section
           id="chain"
           aria-labelledby="chain-title"
-          className="scroll-mt-20 border-t border-portal-rule py-16 sm:py-20"
+          className="scroll-mt-20 border-t border-portal-line py-16 sm:py-20"
         >
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
             <SectionIntro
@@ -167,7 +167,7 @@ export function ModelPage() {
         <section
           id="regions"
           aria-labelledby="regions-title"
-          className="scroll-mt-20 border-t border-portal-rule bg-portal-inset py-16 sm:py-20"
+          className="scroll-mt-20 border-t border-portal-line bg-portal-well py-16 sm:py-20"
         >
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
             <SectionIntro
@@ -185,14 +185,14 @@ export function ModelPage() {
         <section
           id="axes"
           aria-labelledby="axes-title"
-          className="scroll-mt-20 border-t border-portal-rule py-16 sm:py-20"
+          className="scroll-mt-20 border-t border-portal-line py-16 sm:py-20"
         >
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
             <SectionIntro
               id="axes-title"
               index="03"
               title="四条正交的轴，值只从它们来。"
-              lead="视觉语言决定性格，配色决定色相，明暗决定亮度，动效偏好横切全部八层。页面与组件只选角色，不碰这些轴，也不按主题 id 写分支。"
+              lead="表面决定性格，配色决定色相，明暗决定亮度，动效偏好横切全部八层。页面与组件只选角色，不碰这些轴，也不按主题 id 写分支。"
             />
             <div className="mt-10">
               <AxisGrid />
@@ -203,14 +203,14 @@ export function ModelPage() {
         <section
           id="roles"
           aria-labelledby="roles-title"
-          className="scroll-mt-20 border-t border-portal-rule bg-portal-inset py-16 sm:py-20"
+          className="scroll-mt-20 border-t border-portal-line bg-portal-well py-16 sm:py-20"
         >
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
             <SectionIntro
               id="roles-title"
               index="04"
               title={`${CANONICAL_COUNT} 个槽位，一套词表。`}
-              lead="角色是设计系统对外的唯一接口：描述用途，不描述颜色，也不描述业务。语言只绑定值、只加方言角色，不改槽位的名；同一个决定不允许有两个名字。"
+              lead="角色是设计系统对外的唯一接口：描述用途，不描述颜色，也不描述业务。表面只绑定值、只加扩展角色，不改共享角色的名；同一个决定不允许有两个名字。"
             />
             <div className="mt-10">
               <RoleVocab />
@@ -221,14 +221,14 @@ export function ModelPage() {
         <section
           id="values"
           aria-labelledby="values-title"
-          className="scroll-mt-20 border-t border-portal-rule py-16 sm:py-20"
+          className="scroll-mt-20 border-t border-portal-line py-16 sm:py-20"
         >
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
             <SectionIntro
               id="values-title"
               index="05"
               title={`${VALUE_GROUP_COUNT} 组值，一个不少。`}
-              lead="色值表是「语言 × 主题 × 明暗」的投影：两个语言 × 三套主题 × 浅暗两组。结构参数按语言各一份，不随主题或明暗变化。"
+              lead="色值表是「表面 × 主题 × 明暗」的投影：Portal 固定品牌 2 组 + Admin 三套主题 × 浅暗 6 组。结构参数按表面各一份，不随主题或明暗变化。"
             />
             <div className="mt-10">
               <ValueMatrix />
@@ -239,14 +239,14 @@ export function ModelPage() {
         <section
           id="areas"
           aria-labelledby="areas-title"
-          className="scroll-mt-20 border-t border-portal-rule bg-portal-inset py-16 sm:py-20"
+          className="scroll-mt-20 border-t border-portal-line bg-portal-well py-16 sm:py-20"
         >
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
             <SectionIntro
               id="areas-title"
               index="06"
-              title="区域选语言，页面只选角色。"
-              lead="区域是应用层的概念：一组路由、一个外壳、一条元信息。它决定这一片用哪种视觉语言；页面里不再出现语言名，只出现角色。"
+              title="区域选表面，页面只选角色。"
+              lead="区域是应用层的概念：一组路由、一个外壳、一条元信息。它决定这一片用哪种表面；页面里不再出现表面名，只出现角色。"
             />
             <div className="mt-10">
               <AreaMap />
@@ -257,7 +257,7 @@ export function ModelPage() {
         <section
           id="inventory"
           aria-labelledby="inventory-title"
-          className="scroll-mt-20 border-t border-portal-rule py-16 sm:py-20"
+          className="scroll-mt-20 border-t border-portal-line py-16 sm:py-20"
         >
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
             <SectionIntro
@@ -275,14 +275,14 @@ export function ModelPage() {
         <section
           id="migration"
           aria-labelledby="migration-title"
-          className="scroll-mt-20 border-t border-portal-rule bg-portal-inset py-16 sm:py-20"
+          className="scroll-mt-20 border-t border-portal-line bg-portal-well py-16 sm:py-20"
         >
           <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
             <SectionIntro
               id="migration-title"
               index="08"
-              title="把映射表收成一条词表。"
-              lead="下面是把当前实现迁到这套模型的对照：每个改名的背后，都是一个被收编的重复决定。"
+              title="同义词已收编为一条词表。"
+              lead="下面每行对应一次改名或一次收编：同义词、退化映射与重复维护的词表都已消失，每个改名的背后都是一个被收编的重复决定。"
             />
             <div className="mt-10">
               <MigrationTable />
@@ -291,26 +291,26 @@ export function ModelPage() {
         </section>
       </main>
 
-      <footer className="border-t border-portal-rule">
+      <footer className="border-t border-portal-line">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <div className="min-w-0">
             <BrandMark />
-            <p className="mt-3 max-w-xl text-xs leading-5 text-portal-ink-soft">
-              设计模型页只消费 portal-* 角色，不声明作用域；解析链的终点是 src/styles/ 里的语言绑定与主题色值。
+            <p className="mt-3 max-w-xl text-xs leading-5 text-portal-ink-muted">
+              设计模型页只消费 portal-* 角色，不声明作用域；解析链的终点是 src/styles/ 里的表面绑定与主题色值。
             </p>
           </div>
           <nav aria-label="页脚导航" className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
             <Link
               to="/"
               viewTransition
-              className="inline-flex min-h-6 items-center rounded-sm py-1 text-portal-ink-soft transition-colors duration-fast hover:text-portal-ink"
+              className="inline-flex min-h-6 items-center rounded-sm py-1 text-portal-ink-muted transition-colors duration-fast hover:text-portal-ink"
             >
               返回门户
             </Link>
             <Link
               to="/admin"
               viewTransition
-              className="inline-flex min-h-6 items-center rounded-sm py-1 font-medium text-portal-brand-ink underline-offset-4 hover:underline"
+              className="inline-flex min-h-6 items-center rounded-sm py-1 font-medium text-portal-primary-text underline-offset-4 hover:underline"
             >
               进入管理端
             </Link>

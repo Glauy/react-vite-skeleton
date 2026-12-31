@@ -1,12 +1,12 @@
 import type { ComponentProps } from 'react'
 import { cn } from '@/lib/cn'
 
-export type BadgeTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info'
+export type BadgeTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info'
 export type BadgeVariant = 'soft' | 'plain'
 
 const SOFT_TONES: Record<BadgeTone, string> = {
   neutral: 'bg-well text-ink-muted',
-  accent: 'bg-accent-soft text-accent-text',
+  primary: 'bg-primary-soft text-primary-text',
   success: 'bg-success-soft text-success',
   warning: 'bg-warning-soft text-warning',
   danger: 'bg-danger-soft text-danger',
@@ -15,11 +15,21 @@ const SOFT_TONES: Record<BadgeTone, string> = {
 
 const PLAIN_DOT_TONES: Record<BadgeTone, string> = {
   neutral: 'bg-line-strong',
-  accent: 'bg-accent',
+  primary: 'bg-primary',
   success: 'bg-success',
   warning: 'bg-warning',
   danger: 'bg-danger',
   info: 'bg-info',
+}
+
+/* plain 模式文字同时着色：颜色只留在 6px 圆点上会分辨不出状态，文字着色后依然不加胶囊底 */
+const PLAIN_TEXT_TONES: Record<BadgeTone, string> = {
+  neutral: 'text-ink-muted',
+  primary: 'text-primary-text',
+  success: 'text-success',
+  warning: 'text-warning',
+  danger: 'text-danger',
+  info: 'text-info',
 }
 
 export interface BadgeProps extends ComponentProps<'span'> {
@@ -46,7 +56,7 @@ export function Badge({
       <span
         className={cn(
           'inline-flex shrink-0 items-center gap-1.5 text-xs font-medium whitespace-nowrap',
-          tone === 'neutral' ? 'text-ink-muted' : 'text-ink',
+          PLAIN_TEXT_TONES[tone],
           className,
         )}
         {...props}

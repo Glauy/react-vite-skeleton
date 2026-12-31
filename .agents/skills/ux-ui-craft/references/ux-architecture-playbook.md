@@ -238,14 +238,14 @@
 
 > 对旧项目：先写 `UX 诊断`（任务/IA/内容/流程/状态/核心聚焦问题 + 证据 + 根因 + 优先级），再写 UX Contract 的变更部分；UX 问题未澄清前不要进入视觉重设计。
 
-## 8. 从 Design System 地基、UX 交接到视觉、动效与设计点（顺序不能反；五道门卫）
+## 8. 从 Design System 地基、UX 交接到原则空间骨架、视觉与按需参考（顺序不能反；五道门卫）
 
 0. **Stage 0.5 · Gate S · Design System Foundation Gate（与 Stage 1 可并行；Stage 2/整页构建前必须 PASS）**：独立 Design System Reviewer 只读检查 Foundation Audit/Decision/Contract——事实源与生成物边界、Token 三层/语义/状态/主题、对比度、共享原语/重复组件/私造控件、样式架构/override、Inherit/Repair/Rebuild/Isolate & Migrate 决策与迁移/回滚/保护项、护栏/例外；未 PASS 回 Stage 0.5，需要用户决策或 3 轮不过 BLOCK；**不在脏底座/平行系统上直接页面补丁**。
 1. **Gate A · UX Focus Gate（必须过，且需 Gate S 通过后才能进 Stage 2）**：独立 UX Reviewer 只读检查 UX Contract 的主任务/Focus Contract（单焦点/单主行动/3 秒测试）、IA/导航、页面组织、**交互形式**、内容优先级与真实性、关键状态、**状态与空间关系清单（视图/Tab/分区、状态变化、跨屏延续对象、高频操作）**、a11y/响应式；通过才可进入视觉，REWORK 回 Stage 1。
-2. **再定视觉方向**：按 `modern-craft-floor.md` 的 Direction Plan/反默认确定艺术方向、视觉层级、字体/色彩/材质/图像与 **Motion direction（表面动效性格 + authored moment）**；**映射到 Foundation Contract 的语义 Token/原语与动效令牌，不另起平行体系**；按 `surface-component-playbook.md` §0 校验 Operate/Portal/Read/Utility 边界与 Surface Map。
+2. **先定原则空间契约，再定视觉方向**：先按 [`principles/core-design-principles.md`](principles/core-design-principles.md) P1–P8 写出主焦点、图底明度策略（陪衬后退/纸底白卡/开放无框）、接近律间距比、字阶反差、色彩面积与状态双编码（6 行 Spatial Contract）；再用 `modern-craft-floor.md` Direction Plan 与 `visual-direction-and-materiality.md` 确定字体/色彩/材质/图像与 Motion direction；**映射到 Foundation Contract 语义 Token，不另起平行体系**；按 `surface-component-playbook.md` §0 校验表面边界。
 3. **Gate B1 · Visual Direction Gate（方向方案后、整页构建前）**：独立 Visual Reviewer 只读审查 Direction Plan、色彩/字体/布局/材质/动效方向是否专业、是否贴合产品/品牌/Surface、是否反默认、是否清晰可行、是否与 Foundation Contract/Token 架构一致；**方向方案不过不得大建**；REWORK 回 Stage 2 改方向后重审。
 3.5. **Stage 2.5 · Motion Plan → Gate M · Motion & Continuity Gate（B1 后、整页构建前必须 PASS）**：按 `motion-and-choreography.md` 把 UX 的状态/空间清单映射成 Motion Plan（反馈/连续性/编排；路由/视图/浮层/列表/展开/主题/滚动/减弱动效/令牌/降级）；独立 Visual Reviewer 按 §9.4.1 审查；未 PASS 不得整页构建；Prompt-only 同样审并标注未渲染。
-4. **设计点辅助（在已通过的方向内）**：先用 `content-type-routing.md` 做 **Region Inventory**（每个区域 → Surface → 内容类型 → 用户任务 → 默认实现 → 选定机制；默认 `dl`/`ul`/`table`/`p`/`form` 的区域换成机制或标 `plain-by-intent`），再用 `core-design-points.md` 31 母题作为具象化/防漏清单，选 4–8 个相关点；需要具体构图/交互变体时再查 222 卡，无合适卡时按 `content-type-routing.md` §5 兜底协议合成。**设计点只能增强视觉/交互表达，不能反向改坏 UX Contract/Foundation Contract/已通过方向/Motion Plan；冲突时 UX/Foundation/方向/Motion Contract 优先**。
+4. **形态推导与按需参考（在已通过的原则空间契约与 UX 方向内）**：先按 `design-model.md` 用「主任务 + 数据拓扑 + 核心原则」推导各区域形态并填 **Region Inventory**（语义 `table`/`dl`/`ul` 完全合法，平铺需求标 `plain-by-intent` 即可，不强行换装置）。**默认无需检索卡片**；仅在需要拓宽构图或参考特殊交互装置时按 `content-type-routing.md` 命令查 1–2 张参考卡，或从 `core-design-points.md` 按需选深化镜头。无合适卡时走 `design-model.md` §8 原则正常推导协议。**样例只增强表达，不能反向改坏核心原则、UX Contract、Foundation Contract 与 Motion Plan；冲突时按 S0–S4 优先级裁决**。
 5. **实现/原型 → Gate B2 · Visual Craft & Render Gate（完成后、交付或进下一页前）**：Implement 由独立 Visual Reviewer 按 `modern-craft-floor.md` §5 审查真实渲染（焦点、视觉方向落实、色彩、字体、间距/衔接、材质/图像/细节、状态/hover/动效连续性、多宽度/多主题/a11y、反廉价/内容真实、性能、Token/原语消费、与 UX Contract/Foundation Contract/Motion Plan 一致）；**Prompt-only 走 Gate B2-P 规格评审**（审提示词包/规格/验收清单的自洽与可执行，标注未渲染，执行后仍须真实渲染 B2）；PASS 才交付/推进下一页；REWORK 回 Stage 2/3 或实现后重审。
 6. **实现与验证**：先按任务流走查（能否完成、找得到、状态完整、无死路），再按视觉/响应/无障碍/反廉价/动效连续性 Gate 0–4 验证真实渲染（Prompt-only 交付执行后验收清单，不声称已验证渲染）。
 
@@ -396,7 +396,7 @@
 - ...
 
 ### 6. 返工范围与下一步
-- 需回退阶段：[Stage 0.5 Design System Foundation / Stage 1 UX / Stage 2 视觉方向 / Stage 3 设计点/实现 / 实现]
+- 需回退阶段：[Stage 0.5 Design System Foundation / Stage 1 UX / Stage 2 原则空间骨架与视觉方向 / Stage 3 形态推导与按需参考 / 实现]
 - 允许修改范围：... ｜ 不得改动（保护项）：...
 - 下一轮提交物：[要求补充的截图/方案/状态]
 - 若 BLOCK：需用户决策事项与选项/代价：...

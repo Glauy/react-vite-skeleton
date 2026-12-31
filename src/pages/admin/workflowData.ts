@@ -275,7 +275,7 @@ export const LANE_DEFINITIONS: readonly LaneDefinition[] = [
         command: 'node .agents/skills/ux-ui-craft/scripts/audit-ui.mjs src && npm run build',
         checks: [
           { id: 'c-s1-1', label: 'audit-ui.mjs src 输出 0 ERROR 且清除不合理 WARN' },
-          { id: 'c-s1-2', label: '8 组主题一致性与 692 组对比度矩阵全部通过' },
+          { id: 'c-s1-2', label: '8 组主题一致性与 788 组对比度矩阵全部通过' },
         ],
       },
       {
@@ -301,8 +301,8 @@ export const LANE_DEFINITIONS: readonly LaneDefinition[] = [
         pillar: '支柱 ④ 独立终审',
         kind: 'active',
         question: '有无边框套娃、装饰格纹底纸、多重红红撞车、断截小连线或首屏半截裁切？',
-        deliverable: '7 维视觉检视 + 全主题（含暖绒典藏）浅/暗与 320–1440 截图核查',
-        redline: '未切到暖色/深色主题实看首屏与底边裁切前，严禁放行。',
+        deliverable: '7 维视觉检视 + 三套工作台主题浅/暗与 320–1440 截图核查',
+        redline: '未切到三套主题的浅色 / 深色实看首屏与底边裁切前，严禁放行。',
         checks: [
           { id: 'c-s3-1', label: '与同壳层其它视图语法一致、无框套框、无同色系语义撞车' },
           { id: 'c-s3-2', label: '320 / 390 / 768 / 1440 首屏完整呼吸，无底边半截文字栏' },
@@ -361,7 +361,7 @@ export const AUTOMATED_GATE_ITEMS: readonly AutomatedGateItem[] = [
     id: 'ui',
     label: '护栏与对比度',
     command: 'npm run check:ui',
-    badge: '692 组',
+    badge: '788 组',
   },
   {
     id: 'audit',

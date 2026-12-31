@@ -33,6 +33,8 @@ interface ProjectListProps {
   emptyTitle: string
   emptyDescription: string
   emptyAction?: ReactNode
+  /** 桌面端在列表上方补一行列标签（项目 / 负责人·更新 / 状态 / 进度）；多选列表因复选框列偏移不启用 */
+  columnLabels?: boolean
 }
 
 /**
@@ -52,6 +54,7 @@ export function ProjectList({
   emptyTitle,
   emptyDescription,
   emptyAction,
+  columnLabels = false,
 }: ProjectListProps) {
   const { reduced } = useMotion()
   const orderKey = projects.map((project) => project.id).join('|')
@@ -72,7 +75,20 @@ export function ProjectList({
   }
 
   return (
-    <ul ref={listRef} className="divide-y divide-admin-line">
+    <>
+      {columnLabels ? (
+        <div
+          aria-hidden
+          className="hidden items-center gap-4 border-b border-admin-line px-4 py-2 text-xs text-admin-ink-subtle sm:px-5 md:flex"
+        >
+          <span className="min-w-0 flex-1">项目</span>
+          <span className="w-28 shrink-0">负责人 · 更新</span>
+          <span className="w-20 shrink-0">状态</span>
+          <span className="w-28 shrink-0">进度</span>
+          <span className="w-8 shrink-0" />
+        </div>
+      ) : null}
+      <ul ref={listRef} className="divide-y divide-admin-line">
       {projects.map((project) => {
         const statusMeta = STATUS_META[project.status]
         const archived = project.status === 'archived'
@@ -82,7 +98,7 @@ export function ProjectList({
             key={project.id}
             data-flip-id={project.id}
             className={cn(
-              'flex flex-col gap-3 px-4 py-4 transition-colors duration-fast last:rounded-b-lg sm:px-5 md:flex-row md:items-center md:gap-4 md:py-3.5',
+              'group flex flex-col gap-3 px-4 py-4 transition-colors duration-fast last:rounded-b-lg sm:px-5 md:flex-row md:items-center md:gap-4 md:py-4',
               selected ? 'bg-admin-well' : 'hover:bg-admin-subtle',
             )}
           >
@@ -98,7 +114,7 @@ export function ProjectList({
                   className={cn(
                     'mt-0.5 grid size-4 shrink-0 place-items-center rounded-sm border transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-focus md:mt-0',
                     selected
-                      ? 'border-admin-accent bg-admin-accent text-admin-on-accent'
+                      ? 'border-admin-primary bg-admin-primary text-admin-on-primary'
                       : 'border-admin-line-strong bg-admin-field hover:border-admin-ink',
                   )}
                 >
@@ -137,7 +153,7 @@ export function ProjectList({
 
                 <p
                   title={project.summary}
-                  className="mt-0.5 min-w-0 text-xs leading-5 wrap-anywhere text-admin-ink-muted md:truncate"
+                  className="mt-0.5 min-w-0 text-sm leading-5 wrap-anywhere text-admin-ink-muted md:truncate"
                 >
                   {project.summary}
                 </p>
@@ -171,12 +187,13 @@ export function ProjectList({
                   style={{ transform: `scaleX(${project.progress / 100})` }}
                 />
               </div>
-              <span className="w-8 shrink-0 text-right text-xs font-medium tabular-nums text-admin-ink-muted">
+              <span className="w-8 shrink-0 text-right text-xs font-medium tabular-nums text-admin-ink-subtle">
                 {project.progress}%
               </span>
             </div>
 
-            <div className="hidden md:flex md:w-8 md:shrink-0 md:justify-end">
+            {/* 行操作在桌面端悬停 / 聚焦时才出现，避免每行常驻 ⋯ 造成视觉噪音 */}
+            <div className="hidden md:flex md:w-8 md:shrink-0 md:justify-end md:opacity-0 md:transition-opacity md:duration-fast md:group-hover:opacity-100 md:group-focus-within:opacity-100">
               <RowMenu
                 project={project}
                 archived={archived}
@@ -188,7 +205,8 @@ export function ProjectList({
           </li>
         )
       })}
-    </ul>
+      </ul>
+    </>
   )
 }
 

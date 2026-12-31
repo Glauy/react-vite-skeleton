@@ -23,7 +23,7 @@ import {
   DESIGN_SURFACE_LABELS,
   type DesignPointCard,
 } from './designPointsCatalog'
-import { hasFeaturedSpecimen } from './FeaturedSpecimens'
+import { FIDELITY_META, getPreviewFidelity } from './designPointMeta'
 import type { CardReviewEntry, CardReviewStatus } from './useCardReviews'
 
 type StageViewport = 'desktop' | 'tablet' | 'mobile'
@@ -137,6 +137,8 @@ export function DesignPointDialog({
   if (!card) return null
 
   const dimension = DESIGN_DIMENSIONS.find((item) => item.id === card.dimension)
+  const fidelity = getPreviewFidelity(card)
+  const isSpecimen = fidelity === 'specimen'
   const risks: string[] = []
   if (card.hasLiteralColor) {
     risks.push(
@@ -154,13 +156,12 @@ export function DesignPointDialog({
     <Dialog
       open={open}
       onOpenChange={onOpenChange}
-      size="lg"
-      className="max-w-3xl"
+      size="xl"
       title={
         <span className="flex flex-wrap items-center gap-2">
           <span>{card.title}</span>
           {card.featured ? (
-            <Badge tone="accent">
+            <Badge tone="primary">
               <Star aria-hidden className="size-3" />
               精选
             </Badge>
@@ -221,20 +222,23 @@ export function DesignPointDialog({
         <div>
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              {hasFeaturedSpecimen(card.slug) ? (
-                <span className="inline-flex items-center gap-1 rounded-sm bg-admin-accent-soft px-2 py-0.5 font-medium text-admin-accent-text">
-                  实机组件
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1 rounded-sm bg-admin-well px-2 py-0.5 font-medium text-admin-ink-muted">
-                  结构原型
-                </span>
-              )}
+              <span
+                title={FIDELITY_META[fidelity].description}
+                className={cn(
+                  'inline-flex items-center gap-1 rounded-sm px-2 py-0.5 font-medium',
+                  isSpecimen
+                    ? 'bg-admin-primary-soft text-admin-primary-text'
+                    : 'bg-admin-well text-admin-ink-muted',
+                )}
+              >
+                {FIDELITY_META[fidelity].label}
+              </span>
               <span className="text-admin-ink-muted">
                 动效预算：{MOTION_BUDGET_LABELS[card.motionBudget] ?? card.motionBudget}
               </span>
             </div>
 
+            {isSpecimen ? (
             <div className="flex items-center gap-1.5">
               <div
                 role="group"
@@ -275,25 +279,38 @@ export function DesignPointDialog({
                 重置
               </button>
             </div>
+            ) : null}
           </div>
 
-          {/* 轻量 DOM 隔离舞台：CSS Containment 替代重型 iframe，共享主题且可即时响应视口宽度 */}
-          <div className="flex justify-center rounded-md border border-admin-line bg-admin-well p-2.5 sm:p-3">
-            <div
-              className={cn(
-                'transition-all duration-base ease-enter',
-                STAGE_VIEWPORTS.find((v) => v.id === viewport)?.widthCls ?? 'w-full',
-              )}
-            >
-              <DesignCardPreview card={card} size="stage" resetKey={resetKey} />
+          {fidelity === 'schematic' ? (
+            /* 通用示意是同族共用的一张图，放大展示会被误读成这张卡的独立构图，所以直接收起 */
+            <div className="rounded-md border border-dashed border-admin-line-strong bg-admin-well px-4 py-4 text-xs leading-5 text-admin-ink-muted">
+              <p className="font-medium text-admin-ink">没有独立预览</p>
+              <p className="mt-1">
+                生成器按标题关键词把它归入「{card.previewKind}」结构族，同族多张卡共用同一张示意，不代表本卡独有构图，因此不在此放大展示；请以下方结构化拆解与原始提示词为准。
+              </p>
             </div>
-          </div>
+          ) : (
+            /* 轻量 DOM 隔离舞台：CSS Containment 替代重型 iframe，共享主题且可即时响应视口宽度 */
+            <div className="flex justify-center rounded-md border border-admin-line bg-admin-well p-2.5 sm:p-3">
+              <div
+                className={cn(
+                  'transition-all duration-base ease-enter',
+                  STAGE_VIEWPORTS.find((v) => v.id === viewport)?.widthCls ?? 'w-full',
+                )}
+              >
+                <DesignCardPreview card={card} size="stage" resetKey={resetKey} />
+              </div>
+            </div>
+          )}
 
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-admin-ink-muted">
             <span>
-              {hasFeaturedSpecimen(card.slug)
-                ? '独立实机组件（CSS Containment 隔离舞台，零 iframe）：直接点击、输入或切换视口宽度即可验收。'
-                : `原型：${card.previewKind}${card.ratioHint ? ` · 比例/节奏 ${card.ratioHint}` : ''}（零 iframe 轻量承载）：支持切换视口宽度与局部交互，非该卡像素级终稿。`}
+              {isSpecimen
+                ? '实机标本（CSS Containment 隔离舞台，零 iframe）：直接点击、输入或切换视口宽度即可验收。'
+                : fidelity === 'blueprint'
+                  ? `专属结构蓝图：按该卡结构手绘的示意，非像素级终稿${card.ratioHint ? ` · 比例/节奏 ${card.ratioHint}` : ''}。`
+                  : '同族共用示意已收起，避免误读为独立构图。'}
             </span>
             <span className="font-mono">{card.sourceRef}</span>
           </div>
@@ -358,7 +375,7 @@ export function DesignPointDialog({
           <button
             type="button"
             onClick={() => setRawOpen((prev) => !prev)}
-            className="font-medium text-admin-accent-text underline-offset-4 hover:underline"
+            className="font-medium text-admin-primary-text underline-offset-4 hover:underline"
           >
             {rawOpen ? '收起原始提示词' : '展开原始提示词'}
           </button>

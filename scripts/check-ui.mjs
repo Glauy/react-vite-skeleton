@@ -2,7 +2,9 @@
 /**
  * 设计系统护栏（零依赖，build 前置执行）：
  * 1) 对比度：分别扫描 admin.css（3 套主题 × 浅/暗）与 portal.css（固定品牌 × 浅/暗）的允许配对。
- * 2) 表面隔离：两个表面的契约绑定完整、词表不混用、取值确实分叉（品牌色 / 纸面 / 圆角 / 标题字体 / 软底比例），且 portal.css 禁止出现 [data-theme=]。
+ * 2) 表面隔离：两个表面的契约绑定完整且同名（--primary: var(--admin-primary) / var(--portal-primary)，禁止同义词翻译）、
+ *    词表不混用（词表唯一来源见 scripts/token-registry.mjs）、取值确实分叉（品牌色 / 纸面 / 圆角 / 标题字体 / 软底比例），
+ *    且 portal.css 禁止出现 [data-theme=]。
  * 3) 源码守卫：禁止裸色值、局部 --token、按主题 id 分支、!important 越界、未登记任意值、重复原语，
  *    以及跨表面误用令牌（Portal 文件不得出现 admin- 令牌或契约颜色类，Admin 文件不得出现 portal- 令牌，共享原语不得写表面专属令牌）。
  *
@@ -10,6 +12,13 @@
  */
 import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
+import {
+  CONTRACT_ROLES,
+  CONTRACT_TOKENS,
+  SURFACE_MOTION_ROLES,
+  THEME_IDS,
+  surfaceTokens,
+} from './token-registry.mjs'
 
 const root = process.cwd()
 const errors = []
@@ -39,37 +48,9 @@ const foundationCss = readFileSync(path.join(root, 'src/styles/foundation.css'),
 const adminBlocks = parseCssBlocks(adminCss)
 const portalBlocks = parseCssBlocks(portalCss)
 
-const THEME_IDS = ['studio-slate', 'warm-editorial', 'nordic-emerald']
-
-/* ---------- 令牌词表 ---------- */
-const ADMIN_TOKENS = [
-  'admin-canvas', 'admin-surface', 'admin-raised', 'admin-field', 'admin-well', 'admin-subtle', 'admin-selected', 'admin-sidebar',
-  'admin-ink', 'admin-ink-muted', 'admin-on-accent', 'admin-on-danger',
-  'admin-line', 'admin-line-strong', 'admin-focus',
-  'admin-accent', 'admin-accent-hover', 'admin-accent-text',
-  'admin-success', 'admin-warning', 'admin-danger', 'admin-danger-hover', 'admin-info',
-  'admin-chart-1', 'admin-chart-2', 'admin-chart-3', 'admin-chart-4', 'admin-chart-5',
-  'admin-scrim', 'admin-soft-mix', 'admin-elevation-card', 'admin-elevation-float', 'admin-elevation-top',
-]
-const PORTAL_TOKENS = [
-  'portal-paper', 'portal-card', 'portal-inset', 'portal-wash', 'portal-inverse',
-  'portal-ink', 'portal-ink-soft', 'portal-on-brand', 'portal-on-inverse', 'portal-on-inverse-soft',
-  'portal-rule', 'portal-rule-strong', 'portal-inverse-rule', 'portal-focus',
-  'portal-brand', 'portal-brand-hover', 'portal-brand-ink', 'portal-highlight',
-  'portal-success', 'portal-warning', 'portal-danger', 'portal-danger-hover', 'portal-info', 'portal-on-danger',
-  'portal-scrim', 'portal-soft-mix', 'portal-elevation-card', 'portal-elevation-float', 'portal-elevation-top',
-]
-const CONTRACT_TOKENS = [
-  'canvas', 'surface', 'raised', 'field', 'well', 'subtle', 'selected', 'sidebar',
-  'ink', 'ink-muted', 'on-accent', 'on-danger',
-  'line', 'line-strong', 'focus',
-  'accent', 'accent-hover', 'accent-text',
-  'success', 'warning', 'danger', 'danger-hover', 'info',
-  'scrim', 'soft-mix', 'elevation-card', 'elevation-float', 'elevation-top',
-  'surface-display-font', 'surface-radius-sm', 'surface-radius-md', 'surface-radius-lg', 'surface-radius-xl',
-  'duration-fast', 'duration-base', 'duration-slow', 'duration-reveal',
-  'stagger', 'motion-distance', 'ease-enter', 'ease-exit',
-]
+/* ---------- 令牌词表（唯一来源：scripts/token-registry.mjs） ---------- */
+const ADMIN_TOKENS = surfaceTokens('admin')
+const PORTAL_TOKENS = surfaceTokens('portal')
 
 function blocksForTheme(blocks, id, mode) {
   return blocks.filter((block) => {
@@ -99,9 +80,7 @@ if (/\[data-theme\s*=/.test(portalCss)) {
   fail('portal.css: Portal 门户必须守住单一品牌体系，禁止声明 [data-theme=...] 主题分支')
 }
 
-const PORTAL_MOTION_KEYS = [
-  'portal-motion-fast', 'portal-motion-base', 'portal-motion-slow', 'portal-motion-reveal', 'portal-motion-stagger', 'portal-motion-distance',
-]
+const PORTAL_MOTION_KEYS = SURFACE_MOTION_ROLES.map((role) => `portal-${role}`)
 
 function readDeclGroup(matched, sourceName, groupLabel, expectedKeys, ignoredKeys = null) {
   if (matched.length === 0) {
@@ -176,6 +155,15 @@ for (const [key, value] of Object.entries(portalContract)) {
     fail(`portal.css: 契约 --${key} 绑定值 ${value} 必须引用 Portal 令牌、地基原语（字体 / 缓动）或像素值`)
   }
 }
+// 同名绑定：契约角色只能绑定到同名的表面令牌，禁止同义词翻译（例如 --primary: var(--portal-brand)）
+for (const role of CONTRACT_ROLES) {
+  for (const [surface, contract] of [['admin', adminContract], ['portal', portalContract]]) {
+    const expected = `var(--${surface}-${role})`
+    if (contract[role] !== expected) {
+      fail(`${surface}.css: 契约 --${role} 必须同名绑定 ${expected}（当前：${contract[role] ?? '缺失'}）`)
+    }
+  }
+}
 
 /* ---------- 对比度 ---------- */
 function luminance(hex) {
@@ -225,8 +213,8 @@ function checkSoft(label, decls, fg, surface, alpha) {
 /* Admin：沿用工作台允许配对矩阵 */
 const ADMIN_SURFACES = ['admin-canvas', 'admin-surface', 'admin-raised', 'admin-field', 'admin-well', 'admin-subtle', 'admin-selected', 'admin-sidebar']
 const ADMIN_SOFT_SURFACES = ['admin-surface', 'admin-canvas', 'admin-raised', 'admin-field', 'admin-well', 'admin-subtle']
-const ADMIN_TEXT_FG = ['admin-ink', 'admin-ink-muted', 'admin-accent-text', 'admin-success', 'admin-warning', 'admin-danger', 'admin-info']
-const ADMIN_SOFT_FG = ['admin-accent-text', 'admin-success', 'admin-warning', 'admin-danger', 'admin-info']
+const ADMIN_TEXT_FG = ['admin-ink', 'admin-ink-muted', 'admin-ink-subtle', 'admin-primary-text', 'admin-success', 'admin-warning', 'admin-danger', 'admin-info']
+const ADMIN_SOFT_FG = ['admin-primary-text', 'admin-success', 'admin-warning', 'admin-danger', 'admin-info']
 
 for (const id of THEME_IDS) {
   for (const mode of ['light', 'dark']) {
@@ -236,7 +224,7 @@ for (const id of THEME_IDS) {
     for (const surface of ADMIN_SURFACES) {
       for (const fg of ADMIN_TEXT_FG) checkPair(label, decls, fg, surface, TEXT_MIN)
     }
-    for (const bg of ['admin-accent', 'admin-accent-hover']) checkPair(label, decls, 'admin-on-accent', bg, TEXT_MIN)
+    for (const bg of ['admin-primary', 'admin-primary-hover']) checkPair(label, decls, 'admin-on-primary', bg, TEXT_MIN)
     for (const bg of ['admin-danger', 'admin-danger-hover']) checkPair(label, decls, 'admin-on-danger', bg, TEXT_MIN)
     for (const fg of ADMIN_SOFT_FG) {
       for (const surface of ADMIN_SOFT_SURFACES) checkSoft(label, decls, fg, surface, alpha)
@@ -249,13 +237,13 @@ for (const id of THEME_IDS) {
 }
 
 /* Portal：编辑式表面允许配对矩阵 */
-const PORTAL_SURFACES = ['portal-paper', 'portal-card', 'portal-inset', 'portal-wash']
+const PORTAL_SURFACES = ['portal-canvas', 'portal-surface', 'portal-well', 'portal-selected', 'portal-primary-container', 'portal-tertiary-container']
 const PORTAL_TEXT_FG = [
-  'portal-ink', 'portal-ink-soft', 'portal-brand-ink', 'portal-highlight',
+  'portal-ink', 'portal-ink-muted', 'portal-ink-subtle', 'portal-primary-text', 'portal-tertiary',
   'portal-success', 'portal-warning', 'portal-danger', 'portal-info',
 ]
-const PORTAL_SOFT_FG = ['portal-brand-ink', 'portal-highlight', 'portal-success', 'portal-warning', 'portal-danger', 'portal-info']
-const PORTAL_SOFT_SURFACES = ['portal-paper', 'portal-card']
+const PORTAL_SOFT_FG = ['portal-primary-text', 'portal-tertiary', 'portal-success', 'portal-warning', 'portal-danger', 'portal-info']
+const PORTAL_SOFT_SURFACES = ['portal-canvas', 'portal-surface']
 
 for (const mode of ['light', 'dark']) {
   const decls = portal[mode]
@@ -264,15 +252,17 @@ for (const mode of ['light', 'dark']) {
   for (const surface of PORTAL_SURFACES) {
     for (const fg of PORTAL_TEXT_FG) checkPair(label, decls, fg, surface, TEXT_MIN)
   }
-  for (const bg of ['portal-brand', 'portal-brand-hover']) checkPair(label, decls, 'portal-on-brand', bg, TEXT_MIN)
+  for (const bg of ['portal-primary', 'portal-primary-hover']) checkPair(label, decls, 'portal-on-primary', bg, TEXT_MIN)
+  checkPair(label, decls, 'portal-on-primary-container', 'portal-primary-container', TEXT_MIN)
+  checkPair(label, decls, 'portal-on-tertiary-container', 'portal-tertiary-container', TEXT_MIN)
   for (const bg of ['portal-danger', 'portal-danger-hover']) checkPair(label, decls, 'portal-on-danger', bg, TEXT_MIN)
-  for (const bg of ['portal-paper', 'portal-card']) {
+  for (const bg of ['portal-canvas', 'portal-surface']) {
     checkPair(label, decls, 'portal-focus', bg, NON_TEXT_MIN)
-    checkPair(label, decls, 'portal-rule-strong', bg, NON_TEXT_MIN)
+    checkPair(label, decls, 'portal-line-strong', bg, NON_TEXT_MIN)
   }
-  checkPair(label, decls, 'portal-rule-strong', 'portal-inset', NON_TEXT_MIN)
+  checkPair(label, decls, 'portal-line-strong', 'portal-well', NON_TEXT_MIN)
   for (const fg of ['portal-on-inverse', 'portal-on-inverse-soft']) {
-    checkPair(label, decls, fg, 'portal-inverse', TEXT_MIN)
+    checkPair(label, decls, fg, 'portal-inverse-surface', TEXT_MIN)
   }
   for (const fg of PORTAL_SOFT_FG) {
     for (const surface of PORTAL_SOFT_SURFACES) checkSoft(label, decls, fg, surface, alpha)
@@ -281,10 +271,10 @@ for (const mode of ['light', 'dark']) {
 
 /* ---------- 表面分叉检查：两套令牌不能只是改个前缀 ---------- */
 const DIVERGENCE_RULES = [
-  ['主色（admin accent vs portal brand）', 'admin-accent', 'portal-brand'],
-  ['主色文字（admin accent-text vs portal brand-ink）', 'admin-accent-text', 'portal-brand-ink'],
-  ['页面底色（admin canvas vs portal paper）', 'admin-canvas', 'portal-paper'],
-  ['卡片表面（admin surface vs portal card）', 'admin-surface', 'portal-card'],
+  ['主色（admin primary vs portal primary）', 'admin-primary', 'portal-primary'],
+  ['主色文字（admin primary-text vs portal primary-text）', 'admin-primary-text', 'portal-primary-text'],
+  ['页面底色（admin canvas vs portal canvas）', 'admin-canvas', 'portal-canvas'],
+  ['卡片表面（admin surface vs portal surface）', 'admin-surface', 'portal-surface'],
   ['软底混合比例（admin soft-mix vs portal soft-mix）', 'admin-soft-mix', 'portal-soft-mix'],
 ]
 for (const id of THEME_IDS) {
@@ -313,6 +303,27 @@ if (adminContract['ease-enter'] === portalContract['ease-enter']) {
 if (/--(?:admin|portal)-[a-z-]+\s*:\s*#/.test(foundationCss)) {
   fail('foundation.css: 语义颜色令牌必须留在 admin.css / portal.css，不得写进共享地基')
 }
+// 表面专属工具类由各自表面文件注册：foundation.css 只注册契约角色
+if (/--(?:color-(?:admin|portal)-|text-portal-)[a-z0-9-]*\s*:|--font-editorial\s*:/.test(foundationCss)) {
+  fail('foundation.css: 不得注册表面专属工具类（admin-* / portal-* / text-portal-* / font-editorial 各自放在 admin.css / portal.css）')
+}
+if (!/--color-admin-canvas\s*:/.test(adminCss) || !/--color-portal-canvas\s*:/.test(portalCss)) {
+  fail('表面工具类注册缺失: admin.css 必须注册 --color-admin-*，portal.css 必须注册 --color-portal-*')
+}
+// 动画令牌含 var(--duration-* / --ease-*) 引用，必须 inline 才能在元素所在表面求值；时长一律取契约而非写死毫秒
+const animationsRaw = readFileSync(path.join(root, 'src/styles/animations.css'), 'utf8')
+const animationsClean = animationsRaw.replace(/\/\*[\s\S]*?\*\//g, '')
+for (const block of animationsClean.matchAll(/(@theme\s+(?:inline\s+)?)\{([^{}]*)\}/g)) {
+  if (!block[2].includes('--animate-')) continue
+  if (!block[1].includes('inline')) {
+    fail('animations.css: --animate-* 必须声明在 @theme inline 中（普通 @theme 会在 :root 把时长 / 缓动求值成 Admin 的值）')
+  }
+  for (const decl of block[2].matchAll(/--animate-([a-z0-9-]+)\s*:\s*([^;]+);/g)) {
+    if (!decl[2].includes('var(--duration-')) {
+      fail(`animations.css: --animate-${decl[1]} 时长必须引用契约 var(--duration-*)，不得写死毫秒（当前：${decl[2].trim()}）`)
+    }
+  }
+}
 
 /* ---------- 色彩方向下限护栏（防发闷画布 / 胶囊汤软底 / 模板默认色回流） ---------- */
 function hslLightness(hex) {
@@ -339,7 +350,7 @@ for (const id of THEME_IDS) {
   }
 }
 {
-  const portalLightL = hslLightness(portal.light['portal-paper'])
+  const portalLightL = hslLightness(portal.light['portal-canvas'])
   if (portalLightL < 95.5) {
     fail(`纸面发闷: portal × brand × light 纸面亮度为 ${portalLightL.toFixed(1)}%（要求 ≥ 95.5%）`)
   }
@@ -347,6 +358,145 @@ for (const id of THEME_IDS) {
     const value = Number.parseFloat(portal[mode]['portal-soft-mix'])
     if (value > cap) {
       fail(`软底过重: portal × brand × ${mode} --portal-soft-mix = ${value}%（要求 ≤ ${cap}%）`)
+    }
+  }
+}
+
+/* ---------- 工作台配色结构护栏（主题必须是真主题：材质可分、主色成形、台阶可读、三级文字不塌） ---------- */
+function hexToOklch(hex) {
+  const [r, g, b] = [1, 3, 5]
+    .map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
+  const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s
+  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s
+  const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s
+  const hue = ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360
+  return { L: L * 100, C: Math.hypot(A, B), h: hue, a: A * 100, b: B * 100 }
+}
+function hueDistance(a, b) {
+  const d = Math.abs(a - b) % 360
+  return d > 180 ? 360 - d : d
+}
+function neutralDeltaE(a, b) {
+  const A = hexToOklch(a)
+  const B = hexToOklch(b)
+  return Math.hypot(A.L - B.L, A.a - B.a, A.b - B.b)
+}
+// 中性面彩度上限：大面积表面读作中性纸白（well / line 允许略高一点温度，暗色表面允许略高一点材质色）
+const NEUTRAL_CHROMA_CAPS = {
+  light: {
+    'admin-canvas': 0.008,
+    'admin-surface': 0.004,
+    'admin-field': 0.008,
+    'admin-subtle': 0.012,
+    'admin-sidebar': 0.012,
+    'admin-well': 0.015,
+    'admin-line': 0.015,
+  },
+  dark: {
+    'admin-canvas': 0.014,
+    'admin-surface': 0.014,
+    'admin-field': 0.014,
+    'admin-subtle': 0.014,
+    'admin-sidebar': 0.014,
+    'admin-well': 0.016,
+    'admin-line': 0.016,
+  },
+}
+for (const id of THEME_IDS) {
+  for (const mode of ['light', 'dark']) {
+    const decls = admin[id][mode]
+    const label = `admin × ${id} × ${mode}`
+    const primary = hexToOklch(decls['admin-primary'])
+    const ink = hexToOklch(decls['admin-ink'])
+    if (primary.C < 0.09) fail(`主色发灰: ${label} admin-primary 彩度 C = ${primary.C.toFixed(3)}（要求 ≥ 0.09）`)
+    if (primary.C - ink.C < 0.07) {
+      fail(`主色与墨色未拉开: ${label} 主色彩度 ${primary.C.toFixed(3)} − 墨色彩度 ${ink.C.toFixed(3)} < 0.07`)
+    }
+    for (const status of ['success', 'warning', 'danger', 'info']) {
+      const diff = hueDistance(primary.h, hexToOklch(decls[`admin-${status}`]).h)
+      if (diff < 30) fail(`主色 / 状态撞色: ${label} admin-primary 与 admin-${status} 色相差 ${diff.toFixed(0)}°（要求 ≥ 30°）`)
+    }
+    // 状态色彼此可分：色相拉开 ≥ 40°，或明度差 ≥ 15（防「橄榄绿 success 与琥珀 warning 同为土色深」这类近色深）
+    const statusColors = ['success', 'warning', 'danger', 'info'].map((name) => ({
+      name,
+      ...hexToOklch(decls[`admin-${name}`]),
+    }))
+    for (let i = 0; i < statusColors.length; i += 1) {
+      for (let j = i + 1; j < statusColors.length; j += 1) {
+        const a = statusColors[i]
+        const b = statusColors[j]
+        const gap = hueDistance(a.h, b.h)
+        const lightGap = Math.abs(a.L - b.L)
+        if (gap < 40 && lightGap < 15) {
+          fail(`状态色彼此难辨: ${label} ${a.name} 与 ${b.name} 色相差 ${gap.toFixed(0)}°（< 40°）且明度差 ${lightGap.toFixed(1)}（< 15）`)
+        }
+      }
+    }
+    const textGap = Math.abs(hexToOklch(decls['admin-ink-muted']).L - hexToOklch(decls['admin-ink-subtle']).L)
+    if (textGap < 6) fail(`文字三级塌缩: ${label} ink-muted 与 ink-subtle 明度差 ${textGap.toFixed(1)}（要求 ≥ 6）`)
+    const lineContrast = contrast(decls['admin-line'], decls['admin-surface'])
+    const minLine = mode === 'light' ? 1.4 : 1.35
+    if (lineContrast < minLine) {
+      fail(`边线过弱: ${label} admin-line / admin-surface = ${lineContrast.toFixed(2)}:1（要求 ≥ ${minLine}:1）`)
+    }
+    const lineRaised = contrast(decls['admin-line'], decls['admin-raised'])
+    if (lineRaised < 1.3) fail(`浮层边线过弱: ${label} admin-line / admin-raised = ${lineRaised.toFixed(2)}:1（要求 ≥ 1.3:1）`)
+    const lineWell = contrast(decls['admin-line'], decls['admin-well'])
+    if (lineWell < 1.2) fail(`凹槽内边线过弱: ${label} admin-line / admin-well = ${lineWell.toFixed(2)}:1（要求 ≥ 1.2:1）`)
+    for (const [token, cap] of Object.entries(NEUTRAL_CHROMA_CAPS[mode])) {
+      const chroma = hexToOklch(decls[token]).C
+      if (chroma > cap) {
+        fail(`材质过彩: ${label} ${token} 彩度 C = ${chroma.toFixed(3)}（要求 ≤ ${cap}，大面积中性面不得变成彩色面板）`)
+      }
+    }
+    const wellChroma = hexToOklch(decls['admin-well']).C
+    if (wellChroma < 0.004) {
+      fail(`材质失温: ${label} admin-well 彩度 C = ${wellChroma.toFixed(3)}（要求 ≥ 0.004，纸面必须保留温度而不是纯灰）`)
+    }
+    const subtleGap = Math.abs(hexToOklch(decls['admin-subtle']).L - hexToOklch(decls['admin-surface']).L)
+    if (subtleGap < 4) fail(`悬停档不可辨: ${label} subtle 与 surface 明度差 ${subtleGap.toFixed(1)}（要求 ≥ 4）`)
+    const subtleRaisedGap = Math.abs(hexToOklch(decls['admin-subtle']).L - hexToOklch(decls['admin-raised']).L)
+    if (subtleRaisedGap < 2.5) {
+      fail(`浮层内悬停档不可辨: ${label} subtle 与 raised 明度差 ${subtleRaisedGap.toFixed(1)}（要求 ≥ 2.5）`)
+    }
+  }
+}
+for (const mode of ['light', 'dark']) {
+  for (let i = 0; i < THEME_IDS.length; i += 1) {
+    for (let j = i + 1; j < THEME_IDS.length; j += 1) {
+      const distance = neutralDeltaE(admin[THEME_IDS[i]][mode]['admin-well'], admin[THEME_IDS[j]][mode]['admin-well'])
+      if (distance < 1.2) {
+        fail(
+          `主题材质不可分: ${mode} ${THEME_IDS[i]} vs ${THEME_IDS[j]} admin-well 色差 ΔE ${distance.toFixed(2)}（要求 ≥ 1.2）`,
+        )
+      }
+    }
+  }
+}
+// 三套主题必须覆盖暖 / 冷两端（well 色相最大跨度 ≥ 120°），否则只是同一张纸换主色
+const wellHues = THEME_IDS.map((id) => hexToOklch(admin[id].light['admin-well']).h)
+let wellHueSpan = 0
+for (let i = 0; i < wellHues.length; i += 1) {
+  for (let j = i + 1; j < wellHues.length; j += 1) {
+    wellHueSpan = Math.max(wellHueSpan, hueDistance(wellHues[i], wellHues[j]))
+  }
+}
+if (wellHueSpan < 120) {
+  fail(`主题温度单一: 三套主题 admin-well 色相最大跨度 ${wellHueSpan.toFixed(0)}°（要求 ≥ 120°，主题必须覆盖暖纸与冷纸）`)
+}
+// 主色是主题辨识的主载体：三套主色色相两两相距 ≥ 45°
+for (let i = 0; i < THEME_IDS.length; i += 1) {
+  for (let j = i + 1; j < THEME_IDS.length; j += 1) {
+    const gap = hueDistance(
+      hexToOklch(admin[THEME_IDS[i]].light['admin-primary']).h,
+      hexToOklch(admin[THEME_IDS[j]].light['admin-primary']).h,
+    )
+    if (gap < 45) {
+      fail(`主色不可分: ${THEME_IDS[i]} vs ${THEME_IDS[j]} admin-primary 色相差 ${gap.toFixed(0)}°（要求 ≥ 45°）`)
     }
   }
 }
@@ -376,6 +526,49 @@ for (const match of animationsCss.matchAll(/--animate-([a-z0-9-]+)\s*:/g)) {
     fail(`死令牌: animations.css 注册了 --animate-${name}，但源码里没有任何 animate-${name} 使用`)
   }
 }
+// 三级文字必须真实消费：注册了 ink-subtle 却没人用，等于三级文字塌回两级
+const adminPageSources = sourceFiles
+  .filter((file) => {
+    const relative = rel(file)
+    return relative === 'src/pages/AdminPage.tsx' || relative.startsWith('src/pages/admin/')
+  })
+  .map((file) => readFileSync(file, 'utf8'))
+  .join('\n')
+if (!/\btext-admin-ink-subtle\b/.test(adminPageSources)) {
+  fail('三级文字未使用: Admin 源码没有任何 text-admin-ink-subtle（ink-subtle 必须承担时间 / 计数 / 序号等第三级信息）')
+}
+
+// 业务状态只消费状态色家族或中性色：主色（primary）只给行动与选中，不得借作状态 tone
+{
+  const adminDataSource = readFileSync(path.join(root, 'src/pages/admin/adminData.tsx'), 'utf8')
+  const metaStart = adminDataSource.indexOf('export const STATUS_META')
+  const metaAssign = metaStart >= 0 ? adminDataSource.indexOf('=', metaStart) : -1
+  const metaOpen = metaAssign >= 0 ? adminDataSource.indexOf('{', metaAssign) : -1
+  let metaEnd = -1
+  let depth = 0
+  for (let i = metaOpen; i >= 0 && i < adminDataSource.length; i += 1) {
+    if (adminDataSource[i] === '{') depth += 1
+    else if (adminDataSource[i] === '}') {
+      depth -= 1
+      if (depth === 0) {
+        metaEnd = i
+        break
+      }
+    }
+  }
+  if (metaStart < 0 || metaEnd < 0) {
+    fail('状态映射守卫: 未找到 adminData.tsx 中的 STATUS_META 定义')
+  } else {
+    const metaBody = adminDataSource.slice(metaOpen, metaEnd + 1)
+    const allowedTones = new Set(['success', 'warning', 'danger', 'info', 'neutral'])
+    for (const match of metaBody.matchAll(/tone:\s*'([a-z]+)'/g)) {
+      if (!allowedTones.has(match[1])) {
+        fail(`状态色误用: STATUS_META 使用了 tone '${match[1]}'（业务状态只能用 success / warning / danger / info 或 neutral，主色只给行动与选中）`)
+      }
+    }
+  }
+}
+
 // 减弱动效必须同时有 CSS 规则与运行时写入者（MotionProvider 写 html[data-motion]）
 if (!animationsCss.includes("html[data-motion='reduced']")) {
   fail("减弱动效缺失: animations.css 必须提供 html[data-motion='reduced'] 规则")
@@ -387,16 +580,15 @@ if (!tsxSources.includes('dataset.motion')) {
 // 已登记的任意 Tailwind 值例外（key 为相对路径）。新增前先查例外协议并同步 docs。
 const ARBITRARY_ALLOWLIST = {
   'src/components/ui/Button.tsx': ['active:scale-[0.98]'],
-  'src/components/ui/Dialog.tsx': ['max-h-[min(86dvh,52rem)]', '[&_svg]:size-4'],
+  'src/components/ui/Dialog.tsx': ['max-h-[min(86dvh,52rem)]'],
+  'src/components/ui/CommandPalette.tsx': ['max-h-[min(68dvh,30rem)]'],
+  'src/components/ui/SectionedDialog.tsx': ['max-h-[min(88dvh,40rem)]'],
   'src/components/ui/DropdownMenu.tsx': ['[&_svg]:size-4'],
   'src/components/ui/fieldStyles.ts': [
     'focus:shadow-[0_0_0_3px_color-mix(in_oklch,var(--focus)_20%,transparent)]',
     'focus:shadow-[0_0_0_3px_color-mix(in_oklch,var(--danger)_var(--soft-mix),transparent)]',
   ],
   'src/components/ui/SearchField.tsx': ['[&::-webkit-search-cancel-button]:appearance-none'],
-  'src/pages/AdminPage.tsx': [
-    'xl:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)]',
-  ],
 }
 
 const COLOR_ALLOW = new Set(['src/constants/theme.ts'])
@@ -415,6 +607,10 @@ const PRIMITIVE_FILES = new Set([
   'SearchField.tsx',
   'Badge.tsx',
   'Dialog.tsx',
+  'ConfirmDialog.tsx',
+  'Sheet.tsx',
+  'SectionedDialog.tsx',
+  'CommandPalette.tsx',
   'DropdownMenu.tsx',
   'SegmentedControl.tsx',
   'Accordion.tsx',
@@ -425,12 +621,12 @@ const ARBITRARY_RE =
 
 const CONTRACT_UTILITY_RE = new RegExp(
   `(?<![\\w-])(?:(?:[a-z-]+):)*(?:bg|text|border|divide|ring|outline|fill|stroke|from|via|to|decoration|placeholder|caret|accent)-(${[
-    'canvas', 'surface', 'raised', 'field', 'well', 'subtle', 'selected', 'sidebar',
-    'ink-muted', 'ink', 'on-accent', 'on-danger',
+    'canvas', 'surface', 'raised', 'field', 'well', 'subtle', 'selected',
+    'ink-subtle', 'ink-muted', 'ink', 'on-primary', 'on-danger',
     'line-strong', 'line', 'focus',
-    'accent-hover', 'accent-text', 'accent-soft', 'accent',
+    'primary-hover', 'primary-text', 'primary-soft', 'primary',
     'success-soft', 'success', 'warning-soft', 'warning', 'danger-hover', 'danger-soft', 'danger', 'info-soft', 'info',
-    'scrim', 'chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5',
+    'scrim',
   ].join('|')})(?![\\w-])|(?<![\\w-])(?:(?:[a-z-]+):)*shadow-(?:card|float|top)(?![\\w-])`,
   'g',
 )
@@ -481,7 +677,7 @@ for (const file of sourceFiles) {
     }
     if (!THEME_ID_ALLOW.has(relative)) {
       for (const match of text.matchAll(
-        /['"`](?:studio-slate|warm-editorial|nordic-emerald)['"`]|(?:theme|preset|dataset\.theme)\s*===?\s*['"](?:studio-slate|warm-editorial|nordic-emerald)['"]/g,
+        /['"`](?:sandstone|ivory|nordic-mist)['"`]|(?:theme|preset|dataset\.theme)\s*===?\s*['"](?:sandstone|ivory|nordic-mist)['"]/g,
       )) {
         fail(`按主题 id 写分支: ${relative} 出现 ${match[0]}（改用语义令牌或 THEMES 元数据）`)
       }

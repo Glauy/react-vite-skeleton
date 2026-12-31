@@ -105,7 +105,7 @@ Primitive（基础色板/尺度：仅主题定义与生成器使用）
 ### 5.3 语义、状态与主题
 - **状态 token**：hover / pressed / selected / disabled / read-only / invalid / loading / focus-visible 应有语义规则或可组合规则，而不是每个页面自由调透明度/颜色。
 - **主题轴**：浅/深、多主题、密度、圆角、品牌通过共享变量 + `data-*` 驱动；主题切换至少改变 60–85% 大面积画布/表面/墨色/材质关系，不是只换按钮色；全组主题最多 1 个 `默认` 标记。
-- **圆角/间距/边框纪律**：圆角阶梯严格递增、同视图 ≤3 档、内≤外；紧凑控件显式 8–10px 圆角防全局 `round` 药丸化；结构分隔用退让边框/浅线，强边框只给控件/焦点；边框与阴影互斥（另见 [`surface-component-playbook.md`](surface-component-playbook.md) §2.9）。
+- **圆角/间距/边界纪律**：圆角阶梯递增（3–4 档、内≤外），紧凑控件显式小圆角防全局 `round` 药丸化；结构分隔优先留白与低存在感浅线，强边框只给控件/焦点；边界与阴影按 Z 轴层级协同（浅轮廓边可配双层柔影，禁重黑边+大黑影叠死，见 [`surface-component-playbook.md`](surface-component-playbook.md) §2.9 与原则手册 P7）。
 - **对比度**：token 组合结果要实测（正文/placeholder ≥4.5:1；大字/边界/focus/图表线 ≥3:1）；不靠估算或“颜色看起来够深”。
 
 ### 5.4 硬规则

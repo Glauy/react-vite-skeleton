@@ -19,7 +19,7 @@ const ROWS: readonly InventoryRow[] = [
     fallback: '居中大标题 + 双按钮',
     mechanism: '编辑式大字 + 分段揭示 + 事实行',
     points: ['provence-serif-editorial-hero', '母题 01 / 05 / 25'],
-    roles: ['canvas', 'ink', 'accent-text', 'highlight', 'display-font'],
+    roles: ['canvas', 'ink', 'primary-text', 'tertiary', 'display-font'],
   },
   {
     region: '#chain 决策链',
@@ -29,7 +29,7 @@ const ROWS: readonly InventoryRow[] = [
     fallback: '两列 dl',
     mechanism: '八层叠栈 + 联动面板（tablist）+ 守护规则',
     points: ['teepin-portapu-stack-promises', 'heron-banchi-pattern-audit', '母题 31'],
-    roles: ['panel', 'inset', 'line', 'ink', 'accent-text', 'state-selected'],
+    roles: ['surface', 'well', 'line', 'ink', 'primary-text', 'selected'],
   },
   {
     region: '#roles 槽位词表',
@@ -39,7 +39,7 @@ const ROWS: readonly InventoryRow[] = [
     fallback: '长表格',
     mechanism: '分段筛选 + 分组卡片 + 发丝列表 + 来源计数',
     points: ['crevo-qiongtong-cobalt-wireframe-ledger', '母题 22 / 09'],
-    roles: ['panel', 'inset', 'line', 'ink-muted', 'accent-text'],
+    roles: ['surface', 'well', 'line', 'ink-muted', 'primary-text'],
   },
   {
     region: '#values 色值矩阵',
@@ -49,7 +49,7 @@ const ROWS: readonly InventoryRow[] = [
     fallback: '三线表',
     mechanism: '主题行卡 + 四格色板 + 图例',
     points: ['goodgarms-borderless-value-matrix', '母题 12 / 15'],
-    roles: ['canvas', 'panel', 'inset', 'accent'],
+    roles: ['canvas', 'surface', 'well', 'primary'],
   },
   {
     region: '#regions 设计点检索',
@@ -59,7 +59,7 @@ const ROWS: readonly InventoryRow[] = [
     fallback: '下拉 + 列表',
     mechanism: '分段 + 单选组 + 联动结果面板',
     points: ['northeasttomato-sku-catalog-grid', '母题 22 / 19'],
-    roles: ['field', 'panel', 'inset', 'state-selected', 'focus'],
+    roles: ['field', 'surface', 'well', 'selected', 'focus'],
   },
   {
     region: '#migration 迁移',
@@ -77,23 +77,23 @@ const ROWS: readonly InventoryRow[] = [
 export function RegionInventory() {
   return (
     <div className="min-w-0">
-      <div className="hidden gap-4 border-y border-portal-rule py-3 font-mono text-xs text-portal-ink-soft md:grid md:grid-cols-12">
+      <div className="hidden gap-4 border-y border-portal-line py-3 font-mono text-xs text-portal-ink-muted md:grid md:grid-cols-12">
         <span className="md:col-span-3">区域 · 任务类型 / 内容类型 / 任务</span>
         <span className="md:col-span-5">默认实现 → 选定机制 · 借用的设计点</span>
         <span className="md:col-span-4">落到角色</span>
       </div>
 
-      <ol className="divide-y divide-portal-rule border-y border-portal-rule md:border-t-0">
+      <ol className="divide-y divide-portal-line border-y border-portal-line md:border-t-0">
         {ROWS.map((row) => (
           <li key={row.region} className="grid gap-3 py-4 md:grid-cols-12 md:gap-4">
             <div className="min-w-0 md:col-span-3">
               <p className="font-mono text-xs leading-5 text-portal-ink">{row.region}</p>
-              <p className="mt-1 text-xs leading-5 text-portal-ink-soft">
+              <p className="mt-1 text-xs leading-5 text-portal-ink-muted">
                 {row.surface} · {row.kind} · {row.task}
               </p>
             </div>
             <div className="min-w-0 md:col-span-5">
-              <p className="text-sm leading-6 text-portal-ink-soft">
+              <p className="text-sm leading-6 text-portal-ink-muted">
                 <span className="font-mono text-xs">默认</span> {row.fallback} →{' '}
                 <span className="text-portal-ink">{row.mechanism}</span>
               </p>
@@ -101,7 +101,7 @@ export function RegionInventory() {
                 {row.points.map((point) => (
                   <li
                     key={point}
-                    className="rounded-sm border border-portal-rule bg-portal-inset px-2 py-1 font-mono text-xs leading-none whitespace-nowrap text-portal-ink"
+                    className="rounded-sm border border-portal-line bg-portal-well px-2 py-1 font-mono text-xs leading-none whitespace-nowrap text-portal-ink"
                   >
                     {point}
                   </li>
@@ -113,7 +113,7 @@ export function RegionInventory() {
                 {row.roles.map((role) => (
                   <li
                     key={role}
-                    className="rounded-sm border border-portal-rule bg-portal-card px-2 py-1 font-mono text-xs leading-none whitespace-nowrap text-portal-ink-soft"
+                    className="rounded-sm border border-portal-line bg-portal-surface px-2 py-1 font-mono text-xs leading-none whitespace-nowrap text-portal-ink-muted"
                   >
                     {role}
                   </li>
@@ -124,7 +124,7 @@ export function RegionInventory() {
         ))}
       </ol>
 
-      <p className="mt-5 text-xs leading-5 text-portal-ink-soft">
+      <p className="mt-5 text-xs leading-5 text-portal-ink-muted">
         这张清单就是 Stage 3 第一步的 Region Inventory：每个区域先写画像（任务类型 / 内容类型 / 任务），再写「默认实现 → 选定机制」，再写借了哪张卡、哪条母题，最后落到哪些角色。没有卡可借时按无卡兜底协议合成，不退回默认 HTML。
       </p>
     </div>

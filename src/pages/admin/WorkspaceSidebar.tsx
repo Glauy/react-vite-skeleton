@@ -134,7 +134,10 @@ export function WorkspaceSidebar({
                 height: indicator.height,
                 transform: `translate3d(0, ${indicator.y}px, 0)`,
               }}
-            />
+            >
+              {/* 2px 主色指示条：选中态由「色块」收敛为「低彩底 + 精确光标」，不再是最抢眼的色面 */}
+              <span className="absolute top-1/2 left-0 h-4 w-0.5 -translate-y-1/2 rounded-full bg-admin-primary-text" />
+            </span>
           ) : null}
           {NAV_ITEMS.map((item) => {
             const active = item.id === view
@@ -169,11 +172,11 @@ export function WorkspaceSidebar({
                     <>
                       <span className="truncate">{item.label}</span>
                       {item.id === 'projects' ? (
-                        <span className="ml-auto shrink-0 text-xs font-medium tabular-nums text-admin-ink-muted">
+                        <span className="ml-auto shrink-0 text-xs font-medium tabular-nums text-admin-ink-subtle">
                           {projectCount}
                         </span>
                       ) : item.id === 'design-points' ? (
-                        <span className="ml-auto shrink-0 text-xs font-medium tabular-nums text-admin-ink-muted">
+                        <span className="ml-auto shrink-0 text-xs font-medium tabular-nums text-admin-ink-subtle">
                           {DESIGN_POINTS_TOTAL}
                         </span>
                       ) : null}
@@ -225,11 +228,6 @@ export function WorkspaceSidebar({
           <Settings2 aria-hidden className="size-4 shrink-0" />
           {!collapsed ? <span className="truncate">设置</span> : null}
         </button>
-        {!collapsed ? (
-          <p className="mt-1.5 px-2.5 text-xs leading-5 text-admin-ink-muted">
-            本地预览：示例数据刷新即重置
-          </p>
-        ) : null}
       </div>
     </div>
   )

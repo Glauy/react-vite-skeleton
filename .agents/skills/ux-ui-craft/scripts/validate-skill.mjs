@@ -5,6 +5,7 @@
  * - SKILL.md size budget (keeps router lean <= 18 KB)
  * - Frontmatter description <= 200 chars
  * - Version alignment across canonical entry files
+ * - Core principles handbook exists, covers P1-P10, and is linked from SKILL.md
  * - All 222 cards present in cards-index.json with zero duplicates or dead slugs
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
@@ -13,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const SKILL_ROOT = path.resolve(__dirname, '..')
-const EXPECTED_VERSION = '4.5.0'
+const EXPECTED_VERSION = '4.6.0'
 const EXPECTED_CARDS = 222
 const MAX_SKILL_MD_BYTES = 18 * 1024
 
@@ -53,6 +54,20 @@ for (const rel of [
 ]) {
   const text = readFileSync(path.join(SKILL_ROOT, rel), 'utf8')
   if (!text.includes(EXPECTED_VERSION)) fail(`${rel} missing version ${EXPECTED_VERSION}`)
+}
+
+// 2.5 Core principles layer guard (prevents regression back to card-first routing)
+const principlesRel = 'references/principles/core-design-principles.md'
+if (!existsSync(path.join(SKILL_ROOT, principlesRel))) {
+  fail('Missing core principles handbook: ' + principlesRel)
+} else {
+  const pText = readFileSync(path.join(SKILL_ROOT, principlesRel), 'utf8')
+  for (let i = 1; i <= 10; i += 1) {
+    if (!pText.includes('P' + i + ' ·')) fail(principlesRel + ' missing principle P' + i)
+  }
+}
+if (!skillText.includes('references/principles/core-design-principles.md')) {
+  fail('SKILL.md must link to references/principles/core-design-principles.md')
 }
 
 // 3. Zero broken relative markdown links

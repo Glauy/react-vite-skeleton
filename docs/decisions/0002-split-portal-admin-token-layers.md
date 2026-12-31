@@ -2,6 +2,8 @@
 
 日期：2026-12-29
 
+> 后续（2026-12-30）：本决定确立的「三层 + 双表面取值分叉」保留，但**两套独立词表与契约翻译**已按 [03-token-naming.md](../design/03-token-naming.md) 收编为「一套角色名、两套取值、同名契约绑定」。下文中的旧词表（`paper/card/inset/brand/highlight/accent/chart…`）为当时记录，当前权威词表见 [design-system.md](../reference/design-system.md) §3 与 `scripts/token-registry.mjs`。
+
 ## 背景
 
 [0001](0001-foundation-repair-and-dual-surface.md) 把 Portal 与 Admin 定为「同一套语义令牌承载两种页面范式」，两个页面共用 `themes.css` 的 34 个语义色、同一套字体 / 圆角 / 动效预算。实际效果是：门户被迫长成管理端的样子——冷灰工作台台阶、6px 圆角、120ms 反馈、无衬线标题，任何编辑式表达（纸面色、衬线大标题、品牌高亮、更大的圆角与更慢的揭示节奏）要么挤进工作台令牌，要么在页面里写特例。共享在基础层把两种设计语言锁成一种，门户因此显得廉价。

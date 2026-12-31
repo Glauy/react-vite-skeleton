@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Pencil, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
-import { Dialog } from '@/components/ui/Dialog'
 import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
+import { Sheet } from '@/components/ui/Sheet'
 import { Textarea } from '@/components/ui/Textarea'
 import type { Project, ProjectFormValues, ProjectStatus } from './adminData'
 
-interface ProjectFormDialogProps {
-  /** 受控开关：关闭后 Dialog 保持挂载跑完退场过渡，再卸载 */
+interface ProjectFormSheetProps {
+  /** 受控开关：关闭后 Sheet 保持挂载跑完退场过渡，再卸载 */
   open: boolean
   mode: 'create' | 'edit'
   initial: Project | null
@@ -17,16 +16,17 @@ interface ProjectFormDialogProps {
 }
 
 /**
- * 新建 / 编辑项目表单。常驻挂载、按 open 打开：打开瞬间用传入的初始值重置字段，
- * 关闭时保留最后一次内容直到 Dialog 退场结束；Dialog 负责焦点归还。
+ * 新建 / 编辑项目表单，以右侧抽屉（Sheet）承载：不打断列表上下文，又比确认框容纳更多字段。
+ * 常驻挂载、按 open 打开：打开瞬间用传入的初始值重置字段，
+ * 关闭时保留最后一次内容直到 Sheet 退场结束；焦点归还由 Sheet 的模态内核负责。
  */
-export function ProjectFormDialog({
+export function ProjectFormSheet({
   open,
   mode,
   initial,
   onClose,
   onSubmit,
-}: ProjectFormDialogProps) {
+}: ProjectFormSheetProps) {
   const [name, setName] = useState(initial?.name ?? '')
   const [status, setStatus] = useState<ProjectStatus>(initial?.status ?? 'active')
   const [progress, setProgress] = useState(String(initial?.progress ?? 0))
@@ -75,7 +75,7 @@ export function ProjectFormDialog({
   }
 
   return (
-    <Dialog
+    <Sheet
       open={open}
       onOpenChange={(next) => {
         if (!next) onClose()
@@ -86,7 +86,7 @@ export function ProjectFormDialog({
           ? '保存后项目会移动到列表顶部，并反映在状态概览与最近活动中。'
           : '填写基础信息，创建后会出现在列表顶部。'
       }
-      icon={isEdit ? <Pencil aria-hidden className="size-4" /> : <Plus aria-hidden className="size-4" />}
+      size="md"
       footer={
         <>
           <Button variant="outline" onClick={onClose}>
@@ -98,7 +98,7 @@ export function ProjectFormDialog({
         </>
       }
     >
-      <form id={formId} noValidate onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
+      <form id={formId} noValidate onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label htmlFor="project-name" className="mb-1.5 block text-xs font-medium text-admin-ink">
             项目名称
@@ -144,7 +144,10 @@ export function ProjectFormDialog({
         </div>
 
         <div>
-          <label htmlFor="project-progress" className="mb-1.5 block text-xs font-medium text-admin-ink">
+          <label
+            htmlFor="project-progress"
+            className="mb-1.5 block text-xs font-medium text-admin-ink"
+          >
             进度（%）
           </label>
           <Input
@@ -156,23 +159,38 @@ export function ProjectFormDialog({
             step={5}
             value={progress}
             onChange={(event) => setProgress(event.target.value)}
+            aria-describedby="project-progress-hint"
           />
+          <span id="project-progress-hint" className="mt-1.5 block text-xs text-admin-ink-muted">
+            0–100，按 5 的倍数调整
+          </span>
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="project-summary" className="mb-1.5 block text-xs font-medium text-admin-ink">
+          <label
+            htmlFor="project-summary"
+            className="mb-1.5 block text-xs font-medium text-admin-ink"
+          >
             说明
+            <span className="ml-1.5 font-normal text-admin-ink-muted">选填</span>
           </label>
           <Textarea
             id="project-summary"
-            rows={3}
+            rows={4}
             value={summary}
             onChange={(event) => setSummary(event.target.value)}
-            placeholder="一句话说明这个项目要解决什么（选填）"
+            placeholder="一句话说明这个项目要解决什么"
             maxLength={120}
+            aria-describedby="project-summary-count"
           />
+          <span
+            id="project-summary-count"
+            className="mt-1.5 block text-right text-xs tabular-nums text-admin-ink-muted"
+          >
+            {summary.length} / 120
+          </span>
         </div>
       </form>
-    </Dialog>
+    </Sheet>
   )
 }

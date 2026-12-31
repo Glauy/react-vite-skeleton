@@ -1,6 +1,6 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { ArrowUpRight, Check, ChevronRight, Minus, Plus, User, X } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronRight, Minus, Plus, X } from 'lucide-react'
 import { AppShell } from '@/components/layouts/AppShell'
 import { Accordion } from '@/components/ui/Accordion'
 import { Button, buttonClassName } from '@/components/ui/Button'
@@ -10,16 +10,17 @@ import { SITE } from '@/constants/site'
 import { useDocumentMeta } from '@/hooks/useDocumentMeta'
 import { cn } from '@/lib/cn'
 import { withViewTransition } from '@/lib/motion'
-import { ActivityView } from './admin/ActivityView'
+import { ActivityAvatar, ActivityView } from './admin/ActivityView'
 import { BatchActionDock } from './admin/BatchActionDock'
 import { DesignPointsView } from './admin/DesignPointsView'
 import { ProjectDetail } from './admin/ProjectDetail'
-import { ProjectFormDialog } from './admin/ProjectFormDialog'
+import { ProjectFormSheet } from './admin/ProjectFormSheet'
 import { ProjectList } from './admin/ProjectList'
 import { SettingsDialog } from './admin/SettingsDialog'
 import { StatusOverview } from './admin/StatusOverview'
 import { UndoNotice } from './admin/UndoNotice'
 import { WorkflowsView } from './admin/WorkflowsView'
+import { WorkspaceCommandPalette } from './admin/WorkspaceCommandPalette'
 import { WorkspaceSidebar } from './admin/WorkspaceSidebar'
 import { WorkspaceTopbar } from './admin/WorkspaceTopbar'
 import {
@@ -80,6 +81,7 @@ export function AdminPage() {
   const [query, setQuery] = useState('')
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set())
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [commandOpen, setCommandOpen] = useState(false)
   const [editor, setEditor] = useState<ProjectEditor | null>(null)
   const [announcement, setAnnouncement] = useState('')
   const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null)
@@ -87,6 +89,23 @@ export function AdminPage() {
   const headingRef = useRef<HTMLHeadingElement>(null)
   const projectSeqRef = useRef(0)
   const activitySeqRef = useRef(0)
+  const shortcutLabel =
+    typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
+      ? '⌘K'
+      : 'Ctrl K'
+
+  // ⌘K / Ctrl+K 呼出或收起命令面板；输入框内同样可用，避免浏览器默认的地址栏 / 搜索快捷键抢焦点
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() !== 'k' || (!event.metaKey && !event.ctrlKey) || event.altKey) {
+        return
+      }
+      event.preventDefault()
+      setCommandOpen((open) => !open)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
 
   const activeNav: ViewId = detailId ? 'projects' : view
   const detailProject = detailId
@@ -111,6 +130,7 @@ export function AdminPage() {
   })
   const overviewProjects = projects.slice(0, 4)
   const visibleActivities = activities.slice(0, 5)
+  const projectByName = new Map(projects.map((project) => [project.name, project]))
   const hasActiveFilter = filter !== 'all' || query.trim() !== ''
   const selectedProjects = visibleProjects.filter((project) => selectedIds.has(project.id))
   const selectedCount = selectedProjects.length
@@ -394,12 +414,14 @@ export function AdminPage() {
           view={activeNav}
           onNavigate={handleNavigate}
           onOpenSettings={() => setSettingsOpen(true)}
+          onOpenCommand={() => setCommandOpen(true)}
+          shortcutLabel={shortcutLabel}
         />
       }
     >
       <div
         className={cn(
-          'mx-auto w-full max-w-6xl px-4 pt-6 sm:px-6 lg:px-8 lg:pt-8',
+          'mx-auto w-full max-w-6xl px-4 pt-6 sm:px-6 lg:px-10 lg:pt-10 xl:px-12',
           view === 'projects' && !detailProject && selectedCount > 0 ? 'pb-24' : 'pb-12',
         )}
       >
@@ -434,17 +456,17 @@ export function AdminPage() {
           本地预览：示例数据仅保存在当前会话，刷新即重置。
         </p>
 
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-6">
           <div className="min-w-0">
             <h1
               ref={headingRef}
               id="admin-view-title"
               tabIndex={-1}
-              className="font-display text-2xl font-semibold tracking-tight outline-none sm:text-3xl"
+              className="font-display text-3xl font-semibold tracking-tight text-admin-ink outline-none"
             >
               {detailProject ? '项目详情' : VIEW_LABELS[view]}
             </h1>
-            <p className="mt-1.5 max-w-2xl text-sm leading-6 text-admin-ink-muted">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-admin-ink-muted">
               {detailProject
                 ? '查看项目详情、进度与相关动态；编辑、归档或删除后会即时反映到列表、概览与活动记录。'
                 : VIEW_DESCRIPTIONS[view]}
@@ -491,24 +513,24 @@ export function AdminPage() {
           />
         ) : view === 'overview' ? (
           <>
-            <div className="mt-6 min-w-0">
+            <div className="mt-10 min-w-0 sm:mt-12">
               <StatusOverview projects={projects} onSelectFilter={handleSelectOverviewFilter} />
             </div>
 
-            <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)]">
+            <div className="mt-8 grid items-stretch gap-6 sm:mt-10 xl:grid-cols-3 xl:gap-8">
               <section
                 aria-labelledby="recent-projects-title"
-                className="flex min-w-0 flex-col border-t border-admin-line pt-4"
+                className="flex min-w-0 flex-col rounded-lg border border-admin-line bg-admin-surface shadow-admin-card xl:col-span-2"
               >
-                <div className="flex items-center justify-between gap-3 pb-3">
-                  <div className="flex items-center gap-2">
+                <div className="flex items-center justify-between gap-3 border-b border-admin-line px-5 py-3.5">
+                  <div className="flex items-center gap-2.5">
                     <h2
                       id="recent-projects-title"
                       className="font-display text-sm font-semibold tracking-tight text-admin-ink"
                     >
                       最近项目
                     </h2>
-                    <span className="font-mono text-xs tabular-nums text-admin-ink-muted">
+                    <span className="rounded-sm bg-admin-well px-1.5 py-0.5 font-mono text-xs leading-4 tabular-nums text-admin-ink-muted">
                       {projects.length}
                     </span>
                   </div>
@@ -522,10 +544,11 @@ export function AdminPage() {
                   </Button>
                 </div>
 
-                <div className="min-w-0 flex-1 border-y border-admin-line bg-admin-surface">
+                <div className="min-w-0 flex-1">
                   <ProjectList
                     projects={overviewProjects}
                     {...projectListHandlers}
+                    columnLabels
                     emptyTitle="还没有项目"
                     emptyDescription="创建第一条示例项目，即可在此查看状态与进度。"
                     emptyAction={
@@ -538,54 +561,67 @@ export function AdminPage() {
                 </div>
               </section>
 
+              {/* 与最近项目同为白卡：大面积中性面只用 surface 纸面 + 1px 边线 + 卡片影，
+                  well 只留给计数徽标 / 进度轨等小面积凹槽（无边框的 well 大面板会读成脏灰块） */}
               <section
                 aria-labelledby="activity-title"
-                className="flex min-w-0 flex-col border-t border-admin-line pt-4"
+                className="flex min-w-0 flex-col rounded-lg border border-admin-line bg-admin-surface shadow-admin-card"
               >
-                <div className="flex items-center justify-between gap-3 pb-3">
-                  <h2
-                    id="activity-title"
-                    className="font-display text-sm font-semibold tracking-tight text-admin-ink"
-                  >
-                    最近活动
-                  </h2>
+                <div className="flex items-center justify-between gap-3 border-b border-admin-line px-5 py-3.5">
+                  <div className="flex items-center gap-2.5">
+                    <h2
+                      id="activity-title"
+                      className="font-display text-sm font-semibold tracking-tight text-admin-ink"
+                    >
+                      最近活动
+                    </h2>
+                    <span className="rounded-sm bg-admin-well px-1.5 py-0.5 font-mono text-xs leading-4 tabular-nums text-admin-ink-muted">
+                      {activities.length}
+                    </span>
+                  </div>
                   <Button variant="ghost" size="sm" onClick={() => handleNavigate('activity')}>
                     全部
                     <ChevronRight aria-hidden className="size-3.5" />
                   </Button>
                 </div>
-                <ol className="flex-1 divide-y divide-admin-line border-y border-admin-line bg-admin-surface">
-                  {visibleActivities.map((item) => (
-                    <li key={item.id} className="flex items-start gap-3 px-4 py-3">
-                      <span
-                        aria-hidden
-                        className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-admin-well text-xs font-medium text-admin-ink"
-                      >
-                        {item.actor === '我' ? (
-                          <User className="size-3.5" />
-                        ) : (
-                          item.actor.slice(0, 1)
-                        )}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="wrap-anywhere text-sm leading-5 text-admin-ink">
-                          <span className="font-medium">{item.actor}</span>
-                          <span className="text-admin-ink-muted"> {item.action} </span>
-                          <span className="font-medium">{item.target}</span>
-                        </p>
-                        <p className="mt-0.5 text-xs text-admin-ink-muted">{item.time}</p>
-                      </div>
-                    </li>
-                  ))}
+                <ol className="min-w-0 flex-1 divide-y divide-admin-line">
+                  {visibleActivities.map((item) => {
+                    const targetProject = projectByName.get(item.target)
+                    return (
+                      <li key={item.id} className="flex items-start gap-3 px-5 py-3">
+                        <ActivityAvatar actor={item.actor} className="mt-0.5" />
+                        <div className="min-w-0">
+                          <p className="text-sm leading-5 wrap-anywhere text-admin-ink-muted">
+                            <span className="font-medium text-admin-ink">{item.actor}</span>
+                            {` ${item.action} `}
+                            {targetProject ? (
+                              <button
+                                type="button"
+                                onClick={() => handleOpenDetail(targetProject)}
+                                className="rounded-sm font-medium text-admin-ink underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-focus"
+                              >
+                                {item.target}
+                              </button>
+                            ) : (
+                              <span className="font-medium text-admin-ink">{item.target}</span>
+                            )}
+                          </p>
+                          <p className="mt-0.5 text-xs leading-4 tabular-nums text-admin-ink-subtle">
+                            {item.time}
+                          </p>
+                        </div>
+                      </li>
+                    )
+                  })}
                 </ol>
               </section>
             </div>
 
             <section
               aria-labelledby="guide-title"
-              className="mt-8 min-w-0 border-t border-admin-line pt-5"
+              className="mt-12 min-w-0 border-t border-admin-line pt-6 sm:mt-14"
             >
-              <div className="mb-3 flex items-center justify-between gap-3">
+              <div className="mb-2 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <h2
                     id="guide-title"
@@ -593,7 +629,7 @@ export function AdminPage() {
                   >
                     模板使用说明
                   </h2>
-                  <span className="font-mono text-xs text-admin-ink-muted">3 步</span>
+                  <span className="font-mono text-xs text-admin-ink-subtle">3 步</span>
                 </div>
                 <Button variant="ghost" size="sm" onClick={() => handleNavigate('workflows')}>
                   完整流程规范
@@ -603,7 +639,7 @@ export function AdminPage() {
               <Accordion
                 ariaLabel="模板使用说明"
                 headingAs="h3"
-                defaultOpenId="identity"
+                variant="flush"
                 items={GUIDE_ITEMS}
               />
             </section>
@@ -621,7 +657,7 @@ export function AdminPage() {
                   >
                     全部项目
                   </h2>
-                  <span className="text-xs font-medium tabular-nums text-admin-ink-muted">
+                  <span className="text-xs font-medium tabular-nums text-admin-ink-subtle">
                     {visibleProjects.length}
                   </span>
                 </div>
@@ -680,7 +716,7 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="ml-auto rounded-sm font-medium text-admin-accent-text underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-focus"
+                  className="ml-auto rounded-sm font-medium text-admin-primary-text underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-focus"
                 >
                   清除全部
                 </button>
@@ -699,7 +735,7 @@ export function AdminPage() {
                     className={cn(
                       'grid size-4 shrink-0 place-items-center rounded-sm border transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-focus',
                       allVisibleSelected || someVisibleSelected
-                        ? 'border-admin-accent bg-admin-accent text-admin-on-accent'
+                        ? 'border-admin-primary bg-admin-primary text-admin-on-primary'
                         : 'border-admin-line-strong bg-admin-field hover:border-admin-ink',
                     )}
                   >
@@ -761,6 +797,15 @@ export function AdminPage() {
         )}
       </div>
 
+      <WorkspaceCommandPalette
+        open={commandOpen}
+        onOpenChange={setCommandOpen}
+        view={activeNav}
+        onNavigate={handleNavigate}
+        onCreateProject={openCreateDialog}
+        onOpenSettings={() => setSettingsOpen(true)}
+      />
+
       <SettingsDialog
         open={settingsOpen}
         onOpenChange={setSettingsOpen}
@@ -769,7 +814,7 @@ export function AdminPage() {
         onReset={handleResetDemo}
       />
 
-      <ProjectFormDialog
+      <ProjectFormSheet
         open={editor !== null}
         mode={editor?.mode === 'edit' ? 'edit' : 'create'}
         initial={editingProject}

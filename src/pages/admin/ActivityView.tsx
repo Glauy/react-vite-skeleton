@@ -1,7 +1,23 @@
 import { History, User } from 'lucide-react'
 import { useFlip } from '@/hooks/useFlip'
 import { useMotion } from '@/hooks/useMotion'
+import { cn } from '@/lib/cn'
 import type { ActivityItem } from './adminData'
+
+/** 活动主体头像：本人用用户图标，其余取姓名首字；概览与「活动」视图共用同一形态 */
+export function ActivityAvatar({ actor, className }: { actor: string; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        'grid size-6 shrink-0 place-items-center rounded-full bg-admin-well text-xs font-medium text-admin-ink',
+        className,
+      )}
+    >
+      {actor === '我' ? <User className="size-3.5" /> : actor.slice(0, 1)}
+    </span>
+  )
+}
 
 interface ActivityViewProps {
   activities: readonly ActivityItem[]
@@ -64,7 +80,7 @@ export function ActivityView({
           >
             全部活动
           </h2>
-          <span className="font-mono text-xs tabular-nums text-admin-ink-muted">
+          <span className="font-mono text-xs tabular-nums text-admin-ink-subtle">
             {activities.length} 条
           </span>
         </div>
@@ -94,16 +110,7 @@ export function ActivityView({
                       data-flip-id={item.id}
                       className="flex items-start gap-3 px-4 py-3 sm:px-5"
                     >
-                      <span
-                        aria-hidden
-                        className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-admin-well text-xs font-medium text-admin-ink"
-                      >
-                        {item.actor === '我' ? (
-                          <User className="size-3.5" />
-                        ) : (
-                          item.actor.slice(0, 1)
-                        )}
-                      </span>
+                      <ActivityAvatar actor={item.actor} className="mt-0.5" />
                       <div className="min-w-0 flex-1 sm:flex sm:items-baseline sm:justify-between sm:gap-4">
                         <p className="wrap-anywhere text-sm leading-5 text-admin-ink">
                           <span className="font-medium">{item.actor}</span>
@@ -120,7 +127,7 @@ export function ActivityView({
                             <span className="font-medium">{item.target}</span>
                           )}
                         </p>
-                        <p className="mt-0.5 shrink-0 font-mono text-xs tabular-nums text-admin-ink-muted sm:mt-0">
+                        <p className="mt-0.5 shrink-0 font-mono text-xs tabular-nums text-admin-ink-subtle sm:mt-0">
                           {item.time}
                         </p>
                       </div>
