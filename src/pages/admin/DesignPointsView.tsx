@@ -419,13 +419,8 @@ export function DesignPointsView() {
     setLimit(RESULTS_PAGE_SIZE)
   }
 
-  // 体检条 / 构成图例是「全库口径」：点它时回到全部维度，避免图例计数与当前结果范围不一致
-  const applyGlobalFilter = (next: QuickFilter) => {
-    setDimension('all')
-    setQuickFilter(next)
-    setLimit(RESULTS_PAGE_SIZE)
-  }
-
+  // 库体检条是只读仪表：数字与分段条不承担筛选，筛选唯一入口是维度页签 + 胶囊行 + 搜索，
+  // 避免「同一筛选语义在图例和胶囊两套外观」造成四套并存的筛选系统
   const handleClearFilters = () => {
     setQuickFilter('all')
     setQuery('')
@@ -433,14 +428,13 @@ export function DesignPointsView() {
   }
 
   const hasFilters = quickFilter !== 'all' || queryText !== ''
-  const globalActive = dimension === 'all' && quickFilter !== 'all'
 
   const activeDim = dimension === 'all' ? null : DESIGN_DIMENSIONS.find((dim) => dim.id === dimension)
   const activeDimIndex = activeDim ? DESIGN_DIMENSIONS.indexOf(activeDim) : -1
 
   return (
     <div className="mt-5 min-w-0 space-y-6">
-      {/* 库体检：构成 / 提示词体检 / 审校进度 */}
+      {/* 库体检：构成 / 提示词体检 / 审校进度（只读仪表，筛选入口在下方工具栏） */}
       <section
         aria-label="设计点库体检"
         className="grid gap-5 rounded-lg border border-admin-line bg-admin-surface p-4 sm:grid-cols-2 xl:grid-cols-3 xl:gap-8 xl:p-5"
@@ -469,25 +463,13 @@ export function DesignPointsView() {
             ))}
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-            {FIDELITIES.map((fid) => {
-              const active = globalActive && quickFilter === fid
-              return (
-                <button
-                  key={fid}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => applyGlobalFilter(active ? 'all' : fid)}
-                  className={cn(
-                    'inline-flex items-center gap-1.5 rounded-sm transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-focus',
-                    active ? 'font-medium text-admin-ink' : 'text-admin-ink-muted hover:text-admin-ink',
-                  )}
-                >
-                  <span aria-hidden className={cn('size-2 rounded-full', FIDELITY_FILL[fid])} />
-                  {FIDELITY_META[fid].short}
-                  <span className="font-mono tabular-nums">{globalStats[fid]}</span>
-                </button>
-              )
-            })}
+            {FIDELITIES.map((fid) => (
+              <span key={fid} className="inline-flex items-center gap-1.5 text-admin-ink-muted">
+                <span aria-hidden className={cn('size-2 rounded-full', FIDELITY_FILL[fid])} />
+                {FIDELITY_META[fid].short}
+                <span className="font-mono tabular-nums">{globalStats[fid]}</span>
+              </span>
+            ))}
           </div>
         </div>
 
@@ -500,30 +482,16 @@ export function DesignPointsView() {
                 { id: 'prop-metaphor', label: '强道具隐喻', value: globalStats.propMetaphor },
                 { id: 'loop', label: '持续循环', value: globalStats.loop },
               ] as const
-            ).map((item) => {
-              const active = globalActive && quickFilter === item.id
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => applyGlobalFilter(active ? 'all' : item.id)}
-                  className={cn(
-                    'rounded-md px-3 py-2 text-left transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-focus',
-                    active
-                      ? 'bg-admin-primary-soft ring-1 ring-admin-primary'
-                      : 'bg-admin-well hover:bg-admin-subtle',
-                  )}
-                >
-                  <span className="block font-mono text-lg font-semibold leading-none tabular-nums text-admin-ink">
-                    {item.value}
-                  </span>
-                  <span className="mt-1.5 block text-xs leading-4 text-admin-ink-muted">
-                    {item.label}
-                  </span>
-                </button>
-              )
-            })}
+            ).map((item) => (
+              <div key={item.id} className="rounded-md bg-admin-well px-3 py-2">
+                <span className="block font-mono text-lg font-semibold leading-none tabular-nums text-admin-ink">
+                  {item.value}
+                </span>
+                <span className="mt-1.5 block text-xs leading-4 text-admin-ink-muted">
+                  {item.label}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -563,40 +531,19 @@ export function DesignPointsView() {
             />
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-            <button
-              type="button"
-              aria-pressed={globalActive && quickFilter === 'needs-work'}
-              onClick={() =>
-                applyGlobalFilter(globalActive && quickFilter === 'needs-work' ? 'all' : 'needs-work')
-              }
-              className={cn(
-                'inline-flex items-center gap-1.5 rounded-sm transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-focus',
-                globalActive && quickFilter === 'needs-work'
-                  ? 'font-medium text-admin-ink'
-                  : 'text-admin-ink-muted hover:text-admin-ink',
-              )}
-            >
-              待调/重写
-              <span className="font-mono tabular-nums">
-                {globalStats.tweak + globalStats.rewrite}
+            {(
+              [
+                { label: '合理', value: globalStats.pass, fill: 'bg-admin-success' },
+                { label: '待调', value: globalStats.tweak, fill: 'bg-admin-warning' },
+                { label: '重写', value: globalStats.rewrite, fill: 'bg-admin-danger' },
+              ] as const
+            ).map((item) => (
+              <span key={item.label} className="inline-flex items-center gap-1.5 text-admin-ink-muted">
+                <span aria-hidden className={cn('size-2 rounded-full', item.fill)} />
+                {item.label}
+                <span className="font-mono tabular-nums">{item.value}</span>
               </span>
-            </button>
-            <button
-              type="button"
-              aria-pressed={globalActive && quickFilter === 'passed'}
-              onClick={() =>
-                applyGlobalFilter(globalActive && quickFilter === 'passed' ? 'all' : 'passed')
-              }
-              className={cn(
-                'inline-flex items-center gap-1.5 rounded-sm transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-focus',
-                globalActive && quickFilter === 'passed'
-                  ? 'font-medium text-admin-ink'
-                  : 'text-admin-ink-muted hover:text-admin-ink',
-              )}
-            >
-              已通过
-              <span className="font-mono tabular-nums">{globalStats.pass}</span>
-            </button>
+            ))}
           </div>
         </div>
       </section>
@@ -665,7 +612,17 @@ export function DesignPointsView() {
 
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-admin-line pb-3">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
-            {FILTER_GROUPS.map((group, groupIndex) => (
+            {FILTER_GROUPS.map((group, groupIndex) => {
+              // 零值筛选组不渲染（如尚未审校时的「待调/重写 / 已通过」），已激活时保留避免筛选态凭空消失
+              if (
+                group.id === 'review' &&
+                reviewedTotal === 0 &&
+                quickFilter !== 'needs-work' &&
+                quickFilter !== 'passed'
+              ) {
+                return null
+              }
+              return (
               <div key={group.id} className="flex flex-wrap items-center gap-1.5">
                 {groupIndex > 0 ? (
                   <span aria-hidden className="mx-1 hidden h-4 w-px bg-admin-line sm:block" />
@@ -691,7 +648,8 @@ export function DesignPointsView() {
                   )
                 })}
               </div>
-            ))}
+              )
+            })}
           </div>
 
           <div className="flex items-center gap-3 text-xs text-admin-ink-muted">

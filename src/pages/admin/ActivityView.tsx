@@ -72,7 +72,7 @@ export function ActivityView({
       aria-labelledby="activity-log-title"
       className="mt-6 min-w-0 rounded-lg border border-admin-line bg-admin-surface"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-admin-line px-4 py-3.5 sm:px-5">
+      <div className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
         <div className="flex min-w-0 items-baseline gap-2.5">
           <h2
             id="activity-log-title"

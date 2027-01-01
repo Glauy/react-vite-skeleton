@@ -48,7 +48,8 @@ src/
 ├── data/                  模拟数据与静态业务数据
 ├── types/                 全局共享类型：theme（ThemeId / ThemeMode / ResolvedMode / SurfaceId / MotionPreference）
 └── styles/                设计系统
-    ├── index.css          唯一入口：引入 tailwindcss 与六个样式文件，声明 dark 变体
+    ├── index.css          唯一入口：引入 tailwindcss 与七个样式文件，声明 dark 变体
+    ├── fonts.css           离线自托管字体注册（@font-face 引入 assets/fonts，可变字体 + unicode-range 切片）
     ├── foundation.css     共享地基：字体栈 / 缓动原语、清空默认圆角、@theme inline 映射（契约 + Portal + Admin 工具类）
     ├── admin.css          Admin 表面令牌（--admin-*）+ :root 契约绑定（含动效契约）
     ├── portal.css         Portal 表面令牌（--portal-*）+ [data-surface='portal'] 契约改绑（含动效契约）
@@ -123,6 +124,7 @@ index.html                内联防闪烁脚本：React 挂载前恢复上次的
 
 ```css
 @import 'tailwindcss';
+@import './fonts.css';      /* 离线自托管字体（assets/fonts，家族名带 Variable 后缀） */
 @import './foundation.css'; /* 地基原语（字体栈 / 缓动原语）+ @theme inline 语义映射（契约 + Portal + Admin 工具类） */
 @import './admin.css';      /* Admin 表面令牌 + :root 契约绑定（含动效契约） */
 @import './portal.css';     /* Portal 表面令牌 + [data-surface='portal'] 契约改绑（含动效契约） */

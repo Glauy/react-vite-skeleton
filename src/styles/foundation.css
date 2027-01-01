@@ -33,13 +33,17 @@
 }
 
 :root {
-  /* 字体原语：组件不直接引用，只通过 font-* 工具类或表面令牌消费 */
-  --stack-sans: 'Inter', 'Noto Sans SC', ui-sans-serif, system-ui, -apple-system, 'PingFang SC',
-    'Microsoft YaHei', sans-serif;
-  --stack-grotesk: 'Space Grotesk', 'Inter', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
-  --stack-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  --stack-fraunces: 'Fraunces', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong',
-    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  /* 字体原语：组件不直接引用，只通过 font-* 工具类或表面令牌消费。
+   * Variable 家族来自本地自托管可变字体（styles/fonts.css），静态名仅作回退 */
+  --stack-sans: 'Inter Variable', 'Inter', 'Noto Sans SC Variable', 'Noto Sans SC',
+    ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --stack-grotesk: 'Space Grotesk Variable', 'Space Grotesk', 'Inter Variable', 'Inter',
+    'Noto Sans SC Variable', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
+  --stack-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo,
+    Consolas, monospace;
+  --stack-fraunces: 'Fraunces Variable', 'Fraunces', 'Noto Serif SC Variable', 'Noto Serif SC',
+    'Source Han Serif SC', 'Songti SC', 'STSong', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', serif;
 }
 
 /*

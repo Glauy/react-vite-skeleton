@@ -58,7 +58,7 @@ metadata:
 3. **情境 UX 与直接操纵（默认建议服从产品既有 IA）**：
    - **入口与锚点**：低频设置放侧栏底部弹窗、外观切换放右上紧凑浮层是常见默认，**但产品已有成熟入口或用户另有要求时从既有约定**。版本号/元说明不堆在折叠钮旁，同屏解释性提示 ≤1 处。窄轨折叠侧栏优先保留品牌或导航身份标识（如静止品牌图标、悬浮显出展开钮），按既有壳层实现。
    - **直接操纵工程自检**（属代码质量项，不充当视觉罪名）：拖拽抓取热区 ≥12px、`setPointerCapture` + `touch-none` + 拖拽期禁 `transition`；数值配置合并过滤非有限值防 `NaN`；记忆折叠前有效宽度；配 `role="separator"` 键盘替代。
-   - **8 状态与浮层**：适用状态 `default/hover/focus-visible/active/disabled/loading/error/success` 齐备；移动输入 ≥16px；浮层进退场与焦点陷阱/归还完整（`surface-component-playbook.md`）。
+   - **8 状态与浮层**：适用状态 `default/hover/focus-visible/active/disabled/loading/error/success` 齐备；移动输入 ≥16px；浮层进退场与焦点陷阱/归还完整（`surface-component-playbook.md`）。**新增创建 / 编辑 / 确认类浮层入口时，先按 `surface-component-playbook.md` 的「浮层选型决策表」定形态（Popover / ConfirmDialog / Dialog / Sheet / SectionedDialog / 独立页面），再实现**——形态由字段量、上下文依赖、时长与「做完回哪里」决定，不凭习惯。
 4. **局部 L2 参考**：仅当用户要求重做某平铺大区块构图时，按需查 1–2 张卡借槽位并用原则改造。
 5. **完稿终审**：执行**泳道 C**（含真实浏览器点击/拖拽/键盘实测）。
 

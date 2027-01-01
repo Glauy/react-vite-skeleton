@@ -12,13 +12,15 @@ import { cn } from '@/lib/cn'
 import { withViewTransition } from '@/lib/motion'
 import { ActivityAvatar, ActivityView } from './admin/ActivityView'
 import { BatchActionDock } from './admin/BatchActionDock'
+import { DesignCardPreview } from './admin/DesignCardPreview'
 import { DesignPointsView } from './admin/DesignPointsView'
 import { ProjectDetail } from './admin/ProjectDetail'
-import { ProjectFormSheet } from './admin/ProjectFormSheet'
+import { ProjectFormDialog } from './admin/ProjectFormDialog'
 import { ProjectList } from './admin/ProjectList'
 import { SettingsDialog } from './admin/SettingsDialog'
 import { StatusOverview } from './admin/StatusOverview'
 import { UndoNotice } from './admin/UndoNotice'
+import { DESIGN_POINT_CARDS, type DesignPointCard } from './admin/designPointsCatalog'
 import { WorkflowsView } from './admin/WorkflowsView'
 import { WorkspaceCommandPalette } from './admin/WorkspaceCommandPalette'
 import { WorkspaceSidebar } from './admin/WorkspaceSidebar'
@@ -42,6 +44,11 @@ import {
 } from './admin/adminData'
 
 const cardClass = 'rounded-lg border border-admin-line bg-admin-surface'
+
+/** 概览签名元素：主从检视台实机标本——Admin 表面唯一的「活组件」签名，来自设计点库 */
+const SIGNATURE_SPECIMEN: DesignPointCard | undefined = DESIGN_POINT_CARDS.find(
+  (card) => card.slug === 'op-master-detail-inspector',
+)
 
 interface PendingDelete {
   items: { project: Project; index: number }[]
@@ -402,7 +409,6 @@ export function AdminPage() {
       sidebar={({ collapsed, toggle }) => (
         <WorkspaceSidebar
           view={activeNav}
-          projectCount={projects.length}
           collapsed={collapsed}
           onToggleCollapse={toggle}
           onNavigate={handleNavigate}
@@ -494,12 +500,13 @@ export function AdminPage() {
                 <ArrowUpRight aria-hidden className="size-4" />
               </Link>
             </div>
-          ) : (
+          ) : view !== 'activity' ? (
             <Button ref={primaryActionRef} onClick={openCreateDialog}>
               <Plus aria-hidden className="size-4" />
               新建项目
             </Button>
-          )}
+          ) : null}
+          {/* 活动是纯记录视图，页头不放主 CTA——「每屏一个实心主按钮」的前提是它确实是该屏的主操作 */}
         </div>
 
         {detailProject ? (
@@ -522,7 +529,7 @@ export function AdminPage() {
                 aria-labelledby="recent-projects-title"
                 className="flex min-w-0 flex-col rounded-lg border border-admin-line bg-admin-surface shadow-admin-card xl:col-span-2"
               >
-                <div className="flex items-center justify-between gap-3 border-b border-admin-line px-5 py-3.5">
+                <div className="flex items-center justify-between gap-3 px-5 py-3.5">
                   <div className="flex items-center gap-2.5">
                     <h2
                       id="recent-projects-title"
@@ -567,7 +574,7 @@ export function AdminPage() {
                 aria-labelledby="activity-title"
                 className="flex min-w-0 flex-col rounded-lg border border-admin-line bg-admin-surface shadow-admin-card"
               >
-                <div className="flex items-center justify-between gap-3 border-b border-admin-line px-5 py-3.5">
+                <div className="flex items-center justify-between gap-3 px-5 py-3.5">
                   <div className="flex items-center gap-2.5">
                     <h2
                       id="activity-title"
@@ -619,35 +626,55 @@ export function AdminPage() {
 
             <section
               aria-labelledby="guide-title"
-              className="mt-12 min-w-0 border-t border-admin-line pt-6 sm:mt-14"
+              className="mt-12 grid min-w-0 gap-6 sm:mt-14 lg:grid-cols-3 lg:gap-8"
             >
-              <div className="mb-2 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <h2
-                    id="guide-title"
-                    className="font-display text-sm font-semibold tracking-tight text-admin-ink"
-                  >
-                    模板使用说明
-                  </h2>
-                  <span className="font-mono text-xs text-admin-ink-subtle">3 步</span>
+              <div className="min-w-0 lg:col-span-2">
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <h2
+                      id="guide-title"
+                      className="font-display text-sm font-semibold tracking-tight text-admin-ink"
+                    >
+                      模板使用说明
+                    </h2>
+                    <span className="font-mono text-xs text-admin-ink-subtle">3 步</span>
+                  </div>
+                  <Button variant="ghost" size="sm" onClick={() => handleNavigate('workflows')}>
+                    完整流程规范
+                    <ChevronRight aria-hidden className="size-3.5" />
+                  </Button>
                 </div>
-                <Button variant="ghost" size="sm" onClick={() => handleNavigate('workflows')}>
-                  完整流程规范
-                  <ChevronRight aria-hidden className="size-3.5" />
-                </Button>
+                <Accordion
+                  ariaLabel="模板使用说明"
+                  headingAs="h3"
+                  variant="flush"
+                  items={GUIDE_ITEMS}
+                />
               </div>
-              <Accordion
-                ariaLabel="模板使用说明"
-                headingAs="h3"
-                variant="flush"
-                items={GUIDE_ITEMS}
-              />
+              {/* 签名元素：1:1 可交互实机标本——只属于这个产品的活组件，静态截图给不了 */}
+              {SIGNATURE_SPECIMEN ? (
+                <figure className="hidden min-w-0 lg:block">
+                  <DesignCardPreview card={SIGNATURE_SPECIMEN} size="card" />
+                  <figcaption className="mt-2.5 flex items-baseline justify-between gap-2 px-1 text-xs">
+                    <span className="text-admin-ink-muted">
+                      实机标本 · {SIGNATURE_SPECIMEN.title}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleNavigate('design-points')}
+                      className="shrink-0 font-medium text-admin-primary-text underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-focus"
+                    >
+                      更多
+                    </button>
+                  </figcaption>
+                </figure>
+              ) : null}
             </section>
           </>
         ) : view === 'projects' ? (
           <section aria-labelledby="projects-title" className={cn(cardClass, 'mt-6 min-w-0')}>
             {/* 单行紧凑筛选工具条（op-filter-saved-view-toolbar）：搜索 + 分段切换 + 实时计数 */}
-            <div className="flex flex-col gap-3 border-b border-admin-line px-4 py-3.5 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-col gap-3 px-4 py-3.5 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex flex-wrap items-center gap-3">
                 <div className="flex items-center gap-2">
                   <h2
@@ -678,13 +705,16 @@ export function AdminPage() {
                   onChange={setFilter}
                   optionClassName="px-2 sm:px-3"
                 />
-                <p className="shrink-0 text-xs text-admin-ink-muted">
-                  显示{' '}
-                  <span className="font-medium tabular-nums text-admin-ink">
-                    {visibleProjects.length}
-                  </span>{' '}
-                  / <span className="tabular-nums">{projects.length}</span>
-                </p>
+                {/* 未筛选时与标题计数重复，只在筛掉部分项目时显示 */}
+                {visibleProjects.length !== projects.length ? (
+                  <p className="shrink-0 text-xs text-admin-ink-muted">
+                    显示{' '}
+                    <span className="font-medium tabular-nums text-admin-ink">
+                      {visibleProjects.length}
+                    </span>{' '}
+                    / <span className="tabular-nums">{projects.length}</span>
+                  </p>
+                ) : null}
               </div>
             </div>
 
@@ -814,7 +844,7 @@ export function AdminPage() {
         onReset={handleResetDemo}
       />
 
-      <ProjectFormSheet
+      <ProjectFormDialog
         open={editor !== null}
         mode={editor?.mode === 'edit' ? 'edit' : 'create'}
         initial={editingProject}

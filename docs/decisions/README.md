@@ -13,3 +13,4 @@
 | [0003](0003-motion-and-choreography.md) | 2026-12-29 | 动效作为独立第三层（UX → UI → Motion）：按表面绑定的动效契约、View Transition / 保活退场 / FLIP / 滚动揭示、减弱动效维度与骨架区域扩充 | 生效中 |
 | [0004](0004-overlay-primitives-and-flat-settings.md) | 2026-12-30 | 浮层原语族与扁平化设置窗口：`useModalOverlay` 模态内核、Dialog / ConfirmDialog / Sheet / SectionedDialog / CommandPalette 分工、`usePresence` 打开时序修复与 Admin 落地 | 生效中 |
 | [0005](0005-admin-paper-themes-reset.md) | 2026-12-30 | Admin 配色重置：三种纸面温度 × 三种主色（`sandstone` / `ivory` / `nordic-mist`）、共用明度骨架、主色与三级文字下限，并在 `check:ui` 落成结构护栏 | 生效中 |
+| [0006](0006-project-form-sheet-to-dialog.md) | 2027-01-01 | 项目表单从右侧抽屉改回居中 Dialog：带遮罩的模态 Sheet「保留上下文」收益为零且与属性面板心智冲突；`Sheet` 保留待非模态 / 长表单场景；浮层选型决策表补「模态 Sheet 退化」判定 | 生效中（0004 中项目表单部分被取代） |

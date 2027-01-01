@@ -1,0 +1,12 @@
+/*
+ * 离线自托管字体（fontsource-variable 提取，见 docs/reference/current-state.md）：
+ * 可变字体单文件覆盖整段字重；中文按 unicode-range 切片按需加载。
+ * 家族名带 Variable 后缀，字体栈在 foundation.css 中优先引用，静态名作为回退。
+ */
+@import '../assets/fonts/inter/inter.css';
+@import '../assets/fonts/space-grotesk/space-grotesk.css';
+@import '../assets/fonts/jetbrains-mono/jetbrains-mono.css';
+@import '../assets/fonts/noto-sans-sc/noto-sans-sc.css';
+@import '../assets/fonts/noto-serif-sc/noto-serif-sc.css';
+@import '../assets/fonts/fraunces/fraunces.css';
+@import '../assets/fonts/fraunces/fraunces-italic.css';

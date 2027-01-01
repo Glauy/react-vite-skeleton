@@ -125,7 +125,7 @@ export const INITIAL_PROJECTS: readonly Project[] = [
     name: '新成员引导',
     summary: '从脚手架到第一张页面的十分钟路径。',
     owner: '何',
-    updatedAt: '上周',
+    updatedAt: '7 天前',
     status: 'active',
     progress: 30,
   },
@@ -137,7 +137,7 @@ export const INITIAL_ACTIVITY_ITEMS: readonly ActivityItem[] = [
   { id: 'a2', actor: '周舟', action: '请求确认', target: '工作台首页改版', time: '1 小时前' },
   { id: 'a3', actor: '陈默', action: '创建了', target: '组件文档补全', time: '昨天 16:40' },
   { id: 'a4', actor: '苏禾', action: '归档了', target: '移动端适配', time: '3 天前' },
-  { id: 'a5', actor: '何川', action: '创建了', target: '新成员引导', time: '上周' },
+  { id: 'a5', actor: '何川', action: '创建了', target: '新成员引导', time: '7 天前' },
 ]
 
 export function matchesProjectQuery(

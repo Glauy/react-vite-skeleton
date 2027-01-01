@@ -4,11 +4,9 @@ import { ArrowUpRight, PanelLeftClose, PanelLeftOpen, Settings2 } from 'lucide-r
 import { BrandMark } from '@/components/common/BrandMark'
 import { cn } from '@/lib/cn'
 import { NAV_ITEMS, type ViewId } from './adminData'
-import { DESIGN_POINTS_TOTAL } from './designPointsCatalog'
 
 interface WorkspaceSidebarProps {
   view: ViewId
-  projectCount: number
   collapsed?: boolean
   onToggleCollapse?: () => void
   onNavigate: (view: ViewId) => void
@@ -18,10 +16,10 @@ interface WorkspaceSidebarProps {
 /**
  * 桌面端侧栏内容：品牌与折叠开关、工作台主导航、门户入口，以及贴底放置的「设置」弹窗入口。
  * 版本号统一收敛在「设置」弹窗中；当前项的底色由共享指示块随 view 平移（transform 过渡）。
+ * 导航不放实体计数徽标——徽标位语义是「待办」，实体总数留在各页头部。
  */
 export function WorkspaceSidebar({
   view,
-  projectCount,
   collapsed = false,
   onToggleCollapse,
   onNavigate,
@@ -67,7 +65,7 @@ export function WorkspaceSidebar({
     <div className="flex h-full flex-col">
       <div
         className={cn(
-          'flex h-14 shrink-0 items-center border-b border-admin-line',
+          'flex h-14 shrink-0 items-center',
           collapsed ? 'justify-center px-2' : 'justify-between gap-2 px-4',
         )}
       >
@@ -142,12 +140,6 @@ export function WorkspaceSidebar({
           {NAV_ITEMS.map((item) => {
             const active = item.id === view
             const Icon = item.icon
-            const collapsedLabel =
-              item.id === 'projects'
-                ? `${item.label}（${projectCount}）`
-                : item.id === 'design-points'
-                  ? `${item.label}（${DESIGN_POINTS_TOTAL}）`
-                  : item.label
             return (
               <li key={item.id}>
                 <button
@@ -156,8 +148,8 @@ export function WorkspaceSidebar({
                   }}
                   type="button"
                   aria-current={active ? 'page' : undefined}
-                  aria-label={collapsed ? collapsedLabel : undefined}
-                  title={collapsed ? collapsedLabel : undefined}
+                  aria-label={collapsed ? item.label : undefined}
+                  title={collapsed ? item.label : undefined}
                   onClick={() => onNavigate(item.id)}
                   className={cn(
                     'relative z-10 flex h-9 w-full items-center rounded-md text-sm transition-colors duration-fast',
@@ -168,27 +160,14 @@ export function WorkspaceSidebar({
                   )}
                 >
                   <Icon aria-hidden className="size-4 shrink-0" />
-                  {!collapsed ? (
-                    <>
-                      <span className="truncate">{item.label}</span>
-                      {item.id === 'projects' ? (
-                        <span className="ml-auto shrink-0 text-xs font-medium tabular-nums text-admin-ink-subtle">
-                          {projectCount}
-                        </span>
-                      ) : item.id === 'design-points' ? (
-                        <span className="ml-auto shrink-0 text-xs font-medium tabular-nums text-admin-ink-subtle">
-                          {DESIGN_POINTS_TOTAL}
-                        </span>
-                      ) : null}
-                    </>
-                  ) : null}
+                  {!collapsed ? <span className="truncate">{item.label}</span> : null}
                 </button>
               </li>
             )
           })}
         </ul>
 
-        <div className="mt-5 border-t border-admin-line pt-4">
+        <div className="mt-8">
           <p
             className={cn(
               'px-2.5 pb-2 text-xs font-medium tracking-wide text-admin-ink-muted',
@@ -213,7 +192,7 @@ export function WorkspaceSidebar({
         </div>
       </nav>
 
-      <div className={cn('shrink-0 border-t border-admin-line', collapsed ? 'p-2' : 'p-3')}>
+      <div className={cn('shrink-0', collapsed ? 'p-2' : 'p-3')}>
         <button
           type="button"
           aria-haspopup="dialog"

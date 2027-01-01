@@ -65,7 +65,7 @@ export function AppShell({
         data-resizing={sidebarState.isResizing ? 'true' : 'false'}
         style={{ width: `${sidebarState.renderedWidth}px` }}
         className={cn(
-          'sticky top-0 z-30 hidden h-dvh shrink-0 border-r border-admin-line bg-admin-sidebar lg:block',
+          'sticky top-0 z-30 hidden h-dvh shrink-0 bg-admin-sidebar lg:block',
           !sidebarState.isResizing && 'transition-width',
         )}
       >
@@ -110,7 +110,7 @@ export function AppShell({
       <div className="flex min-w-0 flex-1 flex-col">
         {header ? (
           <header
-            className={cn('z-20 border-b border-admin-line', stickyHeader && 'glass-bar sticky top-0')}
+            className={cn('z-20', stickyHeader && 'glass-bar sticky top-0')}
           >
             {header}
           </header>

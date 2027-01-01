@@ -229,7 +229,7 @@ export function WorkflowsView() {
         {announcement}
       </p>
 
-      {/* 1. 顶部控制条：左泳道切换、右门禁刻度（每段对应一个生效节点，通过即填主色） */}
+      {/* 1. 顶部控制条：左泳道切换、右门禁刻度（每段对应一个生效节点，通过即填状态绿——通过是离散状态，用状态色不用主色） */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <SegmentedControl
           ariaLabel="选择研发泳道"
@@ -256,7 +256,7 @@ export function WorkflowsView() {
                   aria-hidden
                   className={cn(
                     'h-1.5 w-5 rounded-full transition-colors duration-fast ease-enter',
-                    isNodePassed(node) ? 'bg-admin-primary' : 'bg-admin-well',
+                    isNodePassed(node) ? 'bg-admin-success' : 'bg-admin-well',
                   )}
                 />
               ))}
@@ -511,7 +511,7 @@ export function WorkflowsView() {
             </div>
 
             {selectedNode.kind === 'active' ? (
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-admin-line pt-4">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
                 <Button
                   variant={selectedAllChecked ? 'outline' : 'primary'}
                   size="sm"
@@ -547,7 +547,7 @@ export function WorkflowsView() {
       {/* 3. 下方参考区：开放台账（border-y + divide-y 单容器），不用一行一卡，也不再用整块灰底 */}
       <section
         aria-label="自动校验命令与精修基准"
-        className="mt-10 border-t border-admin-line pt-6"
+        className="mt-12"
       >
         <div className="grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-7">
@@ -617,7 +617,7 @@ export function WorkflowsView() {
               ))}
             </dl>
 
-            <dl className="mt-4 grid grid-cols-1 gap-3 border-t border-admin-line pt-4 sm:grid-cols-3">
+            <dl className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {VERIFICATION_MATRIX.map((row) => (
                 <div key={row.axis} className="min-w-0">
                   <dt className="text-xs font-medium text-admin-ink">{row.axis}</dt>

@@ -69,12 +69,20 @@
 
 | 2026-12-31 | 状态色 / 主色 / 进度色角色分离（用户追问「专门定义了状态色，怎么还混在一起」）：根因① `STATUS_META.active.tone` 用 `primary` 而非 `success`，状态列绕过状态家族，主色同时充当主按钮 / 选中 / 状态 / 进度条 / KPI 五种语义，'进行中' 蓝点与同行进度蓝条同色相邻；根因② nordic `success` 为避开翡翠主色被压成 h118 橄榄黄绿（#535f0f），与琥珀 `warning`（h83）明度几乎相同（L 46.0 vs 46.6）、色相差仅 35°，状态色彼此不分。改动：① `active → success`；② 行进度条与平均进度条改中性 `ink` 填充（`well` 轨道），分布条 / 图例与状态徽标同色（`success` / `warning` / `line-strong`），主色只剩主操作、选中、链接；③ nordic `success` 改草绿 h123（浅 #4a5f00 / 暗 #a6c750，与主色差 33°、与琥珀差 41°）；④ `check:ui` 新增两条护栏——状态色两两色相差 ≥ 40°（或明度差 ≥ 15）、`STATUS_META` tone 禁用 `primary`，均已做反向注入验证会拦截；⑤ 同步 `themes.md` §1/§3/§6/§7/§10、`design-system.md` §1/§4/§6/§12、`AGENTS.md` §4。`npm run build` 通过（8 组主题、788 组对比度、源码守卫、`tsc`、构建）；无头 Edge 实测三套浅色计算色：状态字色 = `success`（rgb(37,93,52) / rgb(74,95,0) / rgb(37,93,56)），进度填充 = `ink`（rgb(24,19,13) / rgb(16,20,25)），主按钮 = `primary`（rgb(29,59,130) / rgb(2,86,49) / rgb(166,71,1)），三色互不重叠，截图复核通过 |
 
+| 2027-01-01 | 管理端全视图复审后的收敛优化（按 professional-interface-design-prompt 审查清单）：① 流程页门禁刻度由 `bg-admin-primary` 改 `bg-admin-success`——通过是离散状态，与节点轨「已通过」/ 勾选成功同色，消除同屏双编码（`design-system.md` §6 同步）；② 设计点页「库体检」条回归只读仪表（构成图例、提示词体检块、审校图例移除点击 / aria-pressed / 悬停，审校图例改三色圆点与分段条一一对应），筛选唯一入口收敛为维度页签 + 胶囊行 + 搜索；③ 零值筛选组隐藏（审校组无标记时不渲染，已激活时保留）；④ 活动页头撤下「新建项目」主 CTA（纯记录视图），概览 / 项目保留；⑤ 侧栏导航移除实体计数徽标（项目 5 / 设计点 222），计数留在页面头部，折叠态补 aria-label；⑥ 项目与活动数据的「上周」改「7 天前」对齐相对时间阶梯；⑦ 项目页「显示 x / y」仅在筛掉部分项目时显示。`npm run build` 通过（8 组主题、788 组对比度、tsc）；无头 Edge 实测概览 / 项目 / 活动 / 流程 / 设计点五视图零运行时异常。「实机标本缩略图像占位图」经核实不成立：`getPreviewFidelity` 由 `hasFeaturedSpecimen` 推导，实机预览是 1:1 可交互组件真实渲染 |
+
+| 2027-01-01 | 项目表单从抽屉改回居中 Dialog（用户质疑「侧边面板是属性面板 / 数据展示的语义，新建项目放侧边不规范」——质疑成立）：核实发现 0004 改用 Sheet 的理由「保留列表上下文」实际不成立——该 Sheet 带遮罩 + 模糊 + 完整模态内核，底下列表不可操作，只剩右锚定几何，读作属性面板而行为是模态；且表单仅 4 字段，按浮层选型决策表（≤5 字段且不需参照上下文）应属居中模态。`ProjectFormSheet.tsx` → `ProjectFormDialog.tsx`（`Dialog size="md"`，props 与表单不变，仅几何与语义归位）；决策表补「Sheet 上下文收益只在非模态时成立，带遮罩的模态 Sheet 退化为右锚定对话框」判定；`design-system.md` Sheet 条目改写适用场景；新增决策 0006（0004 标注部分被取代）；备选的非模态侧边面板留作字段量增长后的升级路径。`npm run build` 通过；无头 Edge 实测点开「新建项目」：居中 Dialog、初始焦点落名称输入框、无 sheet-panel、零运行时异常 |
+
+| 2027-01-01 | Admin 去「传统平铺感」chrome 减线（用户指认「一眼传统平铺、像模板不像专业设计」；查证 skill 已有材质手册与反默认检查，病因在执行层——材质手册警告的「发丝线无差别铺满」恰在当前页面发生）：① 壳层去线——侧栏右边线、顶栏下边线、侧栏品牌行与分区内部边线全部移除，靠 `sidebar` 明度台阶分界；② 卡内去线——最近项目 / 最近活动 / 活动视图卡头下线、项目工具条下线、概览说明区上通线、流程检视面底栏上线与参考区 `border-y` 移除，分组改靠间距与面阶；保留四处合法边线语义：卡片轮廓、输入控件描边、行扫读线（`divide-y` / 列标签行 / 多选条）、吸顶与面板结构分界（活动吸顶头、流程左右轨 `border-l`）；③ 签名元素——概览说明区右侧（lg 起）嵌入 `op-master-detail-inspector` 1:1 可交互实机标本预览 + 图注与「更多」入口，Admin 表面首个签名时刻；④ skill 反廉价手册镜头 3 新增「边线预算」定量镜头（首屏同级 1px 通线 > 6 条判 MAJOR）与经典病因处方；`design-system.md` §6 增补边线预算与签名元素规格。浅 / 暗（nordic-mist）与 sandstone 流程页截图复核零异常，`npm run build` 通过 |
+
+| 2027-01-01 | 字体离线自托管落地（用户要求代为下载）：从 npm registry 拉 fontsource-variable 6.0 六个 tarball（绕开 Google Fonts 与 npm peer 冲突，零依赖——不安装包、不动锁文件），按 CSS 实际引用裁剪至 23MB（Inter 356K / Space Grotesk 72K / JetBrains Mono 112K / Fraunces 384K / Noto Sans SC 9.2M / Noto Serif SC 13M，woff2 + @font-face 存 `src/assets/fonts/<family>/`）；新增 `src/styles/fonts.css` 统一注册并在 `index.css` 首位引入，`foundation.css` 四条字体栈在静态名前插入 Variable 家族（`--stack-fraunces` 回退尾改为 serif），`index.html` 移除 Google Fonts preconnect 与 stylesheet。`npm run build` 通过（字体切片全部进 dist）；无头 Edge 实测 `document.fonts` 231 面、`fonts.ready` 后 18 面加载，Inter / Space Grotesk / JetBrains Mono / Noto Sans SC Variable 四家族均在渲染中使用 |
+
 ## 已知限制
 
 1. 示例数据不持久化，刷新页面即重置。
 2. 样式只能使用已注册的令牌：页面按表面用 `portal-*` / `admin-*`，共享原语用契约角色类；Tailwind 默认调色板已在 `foundation.css` 清空；跨表面混用与未登记任意值由 `check:ui` 拦截。
 3. 纯前端 SPA 无 SSR / 预渲染：`index.html` 的 title / description / robots 是 Portal 默认值，`/admin` 的 `noindex, nofollow` 在运行时 JS 写入；没有 canonical、OG image 与结构化数据（无生产域名与分享图 assets）。
-4. 外部 Google Fonts 样式表是渲染阻塞资源（`display=swap` 只作用于字体文件）；字体不可用时回退系统栈，布局依赖字体度量可能略有偏移。
+4. 字体已离线自托管（`src/assets/fonts/`，fontsource-variable 6.0 提取，`src/styles/fonts.css` 注册 231 个带 `unicode-range` 的 `@font-face`）：Inter / Space Grotesk / JetBrains Mono / Noto Sans SC / Noto Serif SC / Fraunces 全部为可变字体，中文按切片按需加载；`index.html` 不再请求 Google Fonts。
 5. 单语言 `zh-CN`，无语言切换与 RTL；日期时间为相对中文文案。
 6. `md+` 列表名称 / 说明单行截断并保留 `title` 全文，`<md` 与 200% 缩放换行；键盘 / 触屏查看完整长名称需通过编辑弹窗（或读屏直接读取 DOM 全文）。
 7. 单用户本地模式，无角色 / 权限、加载中 / 离线 / 部分失败状态（同步本地示例数据）。

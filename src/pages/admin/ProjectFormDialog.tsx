@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/Button'
+import { Dialog } from '@/components/ui/Dialog'
 import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
-import { Sheet } from '@/components/ui/Sheet'
 import { Textarea } from '@/components/ui/Textarea'
 import type { Project, ProjectFormValues, ProjectStatus } from './adminData'
 
-interface ProjectFormSheetProps {
-  /** 受控开关：关闭后 Sheet 保持挂载跑完退场过渡，再卸载 */
+interface ProjectFormDialogProps {
+  /** 受控开关：关闭后 Dialog 保持挂载跑完退场过渡，再卸载 */
   open: boolean
   mode: 'create' | 'edit'
   initial: Project | null
@@ -16,17 +16,20 @@ interface ProjectFormSheetProps {
 }
 
 /**
- * 新建 / 编辑项目表单，以右侧抽屉（Sheet）承载：不打断列表上下文，又比确认框容纳更多字段。
+ * 新建 / 编辑项目表单，以居中模态（Dialog）承载：4 个字段、单列即可、无需参照底层内容，
+ * 属于「短任务强聚焦」的典型模态场景（见 surface-component-playbook 浮层选型决策表）。
+ * 曾用带遮罩的右侧 Sheet：遮罩 + 模糊下「保留列表上下文」收益为零，
+ * 只剩右锚定的几何形状，读作属性面板而行为是模态，语义错位（决策 0006 拍板改回 Dialog）。
  * 常驻挂载、按 open 打开：打开瞬间用传入的初始值重置字段，
- * 关闭时保留最后一次内容直到 Sheet 退场结束；焦点归还由 Sheet 的模态内核负责。
+ * 关闭时保留最后一次内容直到退场结束；焦点归还由 Dialog 的模态内核负责。
  */
-export function ProjectFormSheet({
+export function ProjectFormDialog({
   open,
   mode,
   initial,
   onClose,
   onSubmit,
-}: ProjectFormSheetProps) {
+}: ProjectFormDialogProps) {
   const [name, setName] = useState(initial?.name ?? '')
   const [status, setStatus] = useState<ProjectStatus>(initial?.status ?? 'active')
   const [progress, setProgress] = useState(String(initial?.progress ?? 0))
@@ -75,7 +78,7 @@ export function ProjectFormSheet({
   }
 
   return (
-    <Sheet
+    <Dialog
       open={open}
       onOpenChange={(next) => {
         if (!next) onClose()
@@ -191,6 +194,6 @@ export function ProjectFormSheet({
           </span>
         </div>
       </form>
-    </Sheet>
+    </Dialog>
   )
 }
